@@ -1472,8 +1472,8 @@
       "url_label_ja": "紹介ページを開く",
       "url_label_en": "Open book page",
       "relation": "related",
-      "note_ja": "本書にツールは登場しません。各節の話題を手を動かして試せるツールを著者が選びました。カードには、関係する節を示しています。",
-      "note_en": "These tools do not appear in the book. The author chose them so you can try each section's topic hands-on; each card shows the related section.",
+      "note_ja": "本書にツールは登場しません。各節の話題を手を動かして試せるツールを著者が選びました。カードには、関係する章や節を示しています。",
+      "note_en": "These tools do not appear in the book. The author chose them so you can try each section's topic hands-on; each card shows the related chapter or section.",
       "pages_note_ja": "ページ番号は紙版（翔泳社、2017年8月）のものです。",
       "pages_note_en": "Page numbers refer to the print edition (Shoeisha, August 2017).",
       "ids": [
