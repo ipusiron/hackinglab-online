@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T07:32:23Z",
+  "generated_at": "2026-12-01T23:03:34Z",
   "tools": [
     {
       "id": "day001",
@@ -5750,6 +5750,54 @@
         }
       },
       "added": "2026-11-28"
+    },
+    {
+      "id": "day131",
+      "slug": "ropework-crossing-trainer",
+      "title": "Ropework Crossing Trainer",
+      "subtitle_ja": "ロープが交わる所の上下を1手ずつ追い、よく似た別の結びを見分ける",
+      "subtitle_en": "Follow each crossing step by step, and tell look-alike knots apart",
+      "description_ja": "ロープが交わる所（交点）に番号を振り、どちらのロープが上を通るかを1手ずつ追うツール。もやい結び・本結び・ハンドカフノットを手順ごとに結び、上下の並びで確かめる。カウボーイ・ボーライン・縦結び・泥棒結びと並べて違う所に印を付け、図は360度回して裏からも見られる。フリーハンドで描いた線は、両端を引いて結び目が残るかを交点の上下から計算して判定する。座学のカードで、用語・確かめ方・錠前と封印・結び目の数学を読める。計算はページの中だけで行う。日英対応。",
+      "description_en": "A tool that numbers the places where a rope crosses itself (crossings) and follows, step by step, which rope passes over at each. Tie the bowline, the square knot and the handcuff knot step by step and check them by their order of over and under. It sets the cowboy bowline, the granny knot and the thief knot beside them and marks where they differ, and the diagrams can be rotated through 360 degrees to see them from the back. For a line drawn freehand, it works out from the crossings whether a knot remains when both ends are pulled. Reference cards cover terms, how to check a knot, locks and seals, and the mathematics of knots. Everything is calculated in the page. Japanese and English UI.",
+      "category_ja": [
+        "物理的セキュリティ",
+        "防災",
+        "プレッパー"
+      ],
+      "category_en": [
+        "Physical Security",
+        "Disaster Preparedness",
+        "Prepping / Survival"
+      ],
+      "tags": [
+        "ropework",
+        "knots",
+        "bowline",
+        "square-knot",
+        "handcuff-knot",
+        "knot-theory",
+        "tamper-evidence",
+        "preparedness",
+        "education"
+      ],
+      "category_ids": [
+        "physical-security",
+        "disaster-prevention",
+        "prepper"
+      ],
+      "difficulty": 1,
+      "repo_url": "https://github.com/ipusiron/ropework-crossing-trainer",
+      "demo_url": "https://ipusiron.github.io/ropework-crossing-trainer/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "top"
+        },
+        "en": {
+          "status": "top"
+        }
+      },
+      "added": "2026-12-02"
     }
   ]
 }
