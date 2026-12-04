@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T23:03:34Z",
+  "generated_at": "2026-12-04T14:16:36Z",
   "tools": [
     {
       "id": "day001",
@@ -5798,6 +5798,50 @@
         }
       },
       "added": "2026-12-02"
+    },
+    {
+      "id": "day132",
+      "slug": "aeneas-thread-cipher",
+      "title": "Aeneas Thread Cipher",
+      "subtitle_ja": "糸を通し、ほどいて古代の暗号を学ぶ",
+      "subtitle_en": "Learn an ancient cipher by threading and unthreading a disk",
+      "description_ja": "文字に対応する穴へ糸を通し、最後からほどくと逆順になる仕組みを体験します。入力整理、補助穴、シフト暗号との組み合わせ、史料と復元の違いを学べます。",
+      "description_en": "Thread character holes and see why unthreading reads a message in reverse. Explore input preparation, auxiliary holes, added shifts, and the distinction between historical sources and reconstructions.",
+      "category_ja": [
+        "古典暗号",
+        "符号化"
+      ],
+      "category_en": [
+        "Classical Cryptography",
+        "Encoding"
+      ],
+      "tags": [
+        "aeneas",
+        "classical-cipher",
+        "thread",
+        "greek-alphabet",
+        "reverse-text",
+        "caesar-cipher"
+      ],
+      "category_ids": [
+        "classic-crypto",
+        "encoding"
+      ],
+      "difficulty": 1,
+      "repo_url": "https://github.com/ipusiron/aeneas-thread-cipher",
+      "demo_url": "https://ipusiron.github.io/aeneas-thread-cipher/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use"
+        }
+      },
+      "added": "2026-12-04"
     }
   ]
 }
