@@ -1531,7 +1531,8 @@
         "day061",
         "day087",
         "day131",
-        "day133"
+        "day133",
+        "day134"
       ],
       "chapters": [
         {
@@ -1543,6 +1544,11 @@
           "key": "ch04",
           "label_ja": "第4章　ピンタンブラー錠",
           "label_en": "Ch. 4: Pin tumbler locks"
+        },
+        {
+          "key": "ch10",
+          "label_ja": "第10章　ディスクディテイナー錠",
+          "label_en": "Ch. 10: Disc detainer locks"
         },
         {
           "key": "ch15",
@@ -1589,6 +1595,12 @@
         "day133": [
           {
             "ch": "ch04",
+            "pages": []
+          }
+        ],
+        "day134": [
+          {
+            "ch": "ch10",
             "pages": []
           }
         ]

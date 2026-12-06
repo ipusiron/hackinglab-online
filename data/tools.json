@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T03:03:33Z",
+  "generated_at": "2026-12-06T11:13:59Z",
   "tools": [
     {
       "id": "day001",
@@ -5871,6 +5871,47 @@
       "difficulty": 2,
       "repo_url": "https://github.com/ipusiron/pin-tumbler-explorer",
       "demo_url": "https://ipusiron.github.io/pin-tumbler-explorer/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use"
+        }
+      },
+      "added": "2026-12-06"
+    },
+    {
+      "id": "day134",
+      "slug": "disc-detainer-explorer",
+      "title": "Disc Detainer Explorer",
+      "subtitle_ja": "鍵とディスクの動きでわかるディスクディテイナー錠の仕組み",
+      "subtitle_en": "Explore how keys and rotating discs operate a disc-detainer lock",
+      "description_ja": "鍵とディスクを動かし、中央孔への接触、ゲートの整列、サイドバーの退避、内筒が回る条件を学びます。5つのタブに3Dの鍵、ドラッグ操作、アニメーション、図解と確認問題を備えています。",
+      "description_en": "Move a key and discs to explore contact inside the central opening, aligned gates, sidebar retraction and plug rotation. Five tabs provide a 3D key viewer, dragging, animation, illustrated explanations and review questions.",
+      "category_ja": [
+        "物理的セキュリティ"
+      ],
+      "category_en": [
+        "Physical Security"
+      ],
+      "tags": [
+        "disc-detainer",
+        "lock-mechanism",
+        "physical-security",
+        "sidebar",
+        "shear-line",
+        "interactive-learning"
+      ],
+      "category_ids": [
+        "physical-security"
+      ],
+      "difficulty": 2,
+      "repo_url": "https://github.com/ipusiron/disc-detainer-explorer",
+      "demo_url": "https://ipusiron.github.io/disc-detainer-explorer/",
       "hub": true,
       "readme_usage": {
         "ja": {
