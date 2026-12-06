@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T14:24:58Z",
+  "generated_at": "2026-12-06T03:03:33Z",
   "tools": [
     {
       "id": "day001",
@@ -5842,6 +5842,47 @@
         }
       },
       "added": "2026-12-04"
+    },
+    {
+      "id": "day133",
+      "slug": "pin-tumbler-explorer",
+      "title": "Pin Tumbler Explorer",
+      "subtitle_ja": "鍵とピンの動きでわかる錠前の仕組み",
+      "subtitle_en": "Explore how keys, pins and a lock work together",
+      "description_ja": "ピンタンブラー錠に鍵を挿入し、鍵山に沿うピンの動きと内筒が回る条件を学びます。3本の鍵の比較、鍵とピックのドラッグ、テンションと穴のずれの模式図、9枚の座学カードと5問の確認問題を備えています。",
+      "description_en": "Insert a key to follow the pins and learn when the plug can turn. Compare three keys, drag a key or pick, explore a simplified tension and hole-offset model, and study nine illustrated cards with five questions.",
+      "category_ja": [
+        "物理的セキュリティ"
+      ],
+      "category_en": [
+        "Physical Security"
+      ],
+      "tags": [
+        "pin-tumbler",
+        "lock-mechanism",
+        "physical-security",
+        "shear-line",
+        "key-bitting",
+        "interactive-learning"
+      ],
+      "category_ids": [
+        "physical-security"
+      ],
+      "difficulty": 2,
+      "repo_url": "https://github.com/ipusiron/pin-tumbler-explorer",
+      "demo_url": "https://ipusiron.github.io/pin-tumbler-explorer/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use"
+        }
+      },
+      "added": "2026-12-06"
     }
   ]
 }
