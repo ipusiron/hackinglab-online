@@ -1512,6 +1512,89 @@
       }
     },
     {
+      "slug": "kagiake-no-kyokasho",
+      "kind": "book",
+      "title_ja": "ハッカーの学校　鍵開けの教科書",
+      "title_en": "Hacker School: The Lockpicking Textbook",
+      "label_ja": "鍵開けの教科書",
+      "label_en": "Lockpicking Textbook",
+      "url": "https://akademeia.info/?page_id=299",
+      "url_label_ja": "サポートページを開く",
+      "url_label_en": "Open support page",
+      "relation": "related",
+      "note_ja": "本書にツールは登場しません。各章の話題を手を動かして試せるツールを著者が選びました。カードには、関係する章を示しています。",
+      "note_en": "These tools do not appear in the book. The author chose them so you can try each chapter's topic hands-on; each card shows the related chapter.",
+      "pages_note_ja": "ページ番号は紙版（データハウス）のものです。初版と第2版で同じです。",
+      "pages_note_en": "Page numbers refer to the print edition (Data House) and are the same in the first and second editions.",
+      "ids": [
+        "day050",
+        "day061",
+        "day087",
+        "day131",
+        "day133"
+      ],
+      "chapters": [
+        {
+          "key": "ch01",
+          "label_ja": "第1章　錠前の定義",
+          "label_en": "Ch. 1: What a lock is"
+        },
+        {
+          "key": "ch04",
+          "label_ja": "第4章　ピンタンブラー錠",
+          "label_en": "Ch. 4: Pin tumbler locks"
+        },
+        {
+          "key": "ch15",
+          "label_ja": "第15章　金庫",
+          "label_en": "Ch. 15: Safes"
+        },
+        {
+          "key": "ch16",
+          "label_ja": "第16章　その他の解錠技術",
+          "label_en": "Ch. 16: Other opening techniques"
+        }
+      ],
+      "refs": {
+        "day050": [
+          {
+            "ch": "ch15",
+            "pages": [
+              "451"
+            ]
+          }
+        ],
+        "day061": [
+          {
+            "ch": "ch01",
+            "pages": []
+          }
+        ],
+        "day087": [
+          {
+            "ch": "ch01",
+            "pages": []
+          }
+        ],
+        "day131": [
+          {
+            "ch": "ch01",
+            "pages": []
+          },
+          {
+            "ch": "ch16",
+            "pages": []
+          }
+        ],
+        "day133": [
+          {
+            "ch": "ch04",
+            "pages": []
+          }
+        ]
+      }
+    },
+    {
       "slug": "security-tools-100",
       "kind": "series",
       "title_ja": "「生成AIで作るセキュリティツール100」プロジェクト",
