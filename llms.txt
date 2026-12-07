@@ -1,0 +1,167 @@
+# Hacking Lab Online（ハッキング・ラボ・オンライン）
+
+> IPUSIRONが「生成AIで作るセキュリティツール100／200」プロジェクトで作った、ブラウザーで試せるセキュリティ学習ツールの索引サイト。暗号・認証・Webセキュリティ・鍵開け・物理的セキュリティなどを、インストールなしで体験しながら学べる。各ツールはIPUSIRONの著書の章と対応づけてある。
+> A bilingual (Japanese/English) hub of browser-based security learning tools built by IPUSIRON, a Japanese author of security technology books. Each tool runs in the browser without installation and is mapped to chapters of the author's books.
+
+## Pages
+
+- [Home](https://hackinglab.online/): 検索・絞り込み・進捗の記録ができるツール一覧 / Searchable tool catalog with progress tracking
+- [Tool list without JavaScript](https://hackinglab.online/list.html): 全ツールと書籍ごとの対応表 / All tools and their book chapters
+- [Discover](https://hackinglab.online/discover.html): はじめての3本 / Three tools to start with
+- [Updates](https://hackinglab.online/updates.html): 追加と更新の記録 / Site updates
+
+## Author
+
+- IPUSIRON: セキュリティ技術書作家。著書に『ハッキング・ラボのつくりかた』『暗号技術のすべて』『ハッカーの学校 鍵開けの教科書』など / Author of Japanese security books
+- [Blog: Security Akademeia](https://akademeia.info/)
+- [GitHub](https://github.com/ipusiron)
+
+## Books and projects
+
+- [生成AI時代の暗号技術入門 AIエージェントで挑む古典暗号の自動解析](https://akademeia.info/?page_id=50528): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-genai-crypto
+- [Claude Code暗号解読決戦 ミジンコ vs. AIエージェント](https://akademeia.info/?page_id=49831): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-claudecode-cryptanalysis
+- [生成AIで作るセキュリティツール100](https://akademeia.info/?page_id=44531): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-security-tools-100-book
+- [サイバー忍者入門 忍者・スパイ・軍隊・ハッカーに学ぶフルスタック・ハッキング](https://akademeia.info/?page_id=44656): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-cyber-ninja
+- [エアギャップ・ブリッジ 隔離環境のデータ入力技法](https://akademeia.info/?page_id=53563): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-airgap-input
+- [エアギャップ・ブリッジ 隔離環境のデータ出力技法](https://akademeia.info/?page_id=53554): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-airgap-output
+- [暗号技術のすべて](https://akademeia.info/?page_id=157): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-ango-gijutsu-no-subete
+- [ハッカーの学校 鍵開けの教科書](https://akademeia.info/?page_id=299): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-kagiake-no-kyokasho
+- [「生成AIで作るセキュリティツール100」プロジェクト](https://akademeia.info/?page_id=42163): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-security-tools-100
+- [「生成AIで作るセキュリティツール200」プロジェクト](https://akademeia.info/?page_id=44607): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-security-tools-200
+
+## Tools
+
+- [Day001 Password Checker](https://ipusiron.github.io/password-checker/): リアルタイムでパスワードの強度を評価 / Real-time password strength evaluation
+- [Day002 Hash Identifier](https://ipusiron.github.io/hash-detector/): ハッシュ種別判定ツール / Hash Algorithm Identification Tool
+- [Day003 Caesar Cipher Wheel Tool](https://ipusiron.github.io/caesar-cipher-wheel/): 視覚的な暗号円盤でシーザー暗号を学ぶ / Learn Caesar cipher with a visual cipher disk
+- [Day004 Japanese Caesar Cipher](https://ipusiron.github.io/japanese-caesar-cipher/): ひらがな専用シーザー暗号ツール / Caesar Cipher Tool for Japanese Hiragana
+- [Day005 ROT13 Encoder](https://ipusiron.github.io/rot13-encoder/): インタラクティブな置換表で学ぶROT13暗号 / Learn ROT13 cipher with interactive substitution tables
+- [Day006 Hacking Scene Simulator](https://ipusiron.github.io/hacking-scene-simulator/): 映画・取材用ハッキング画面シミュレーター / Realistic Hacking Screen Simulator for Filming
+- [Day007 画像Exifチェッカー](https://ipusiron.github.io/image-exif-checker/): 画像に潜む個人情報を可視化・削除 / Visualize and remove hidden metadata from images
+- [Day008 Caesar Cipher Breaker](https://ipusiron.github.io/caesar-cipher-breaker/): シーザー暗号総当たり解読ツール / Caesar Cipher Brute-force Decryption Tool
+- [Day009 Frequency Analyzer](https://ipusiron.github.io/frequency-analyzer/): 頻度分析ツール / Frequency Analysis Tool for Classical Cipher Decryption
+- [Day010 Scytale Cipher Visualizer](https://ipusiron.github.io/scytale-cipher-visualizer/): スキュタレー暗号ビジュアライザー / Ancient Spartan Transposition Cipher Simulator
+- [Day011 OSM Infrastructure Viewer](https://ipusiron.github.io/osm-infra-viewer/): OSMインフラ可視化ツール / OpenStreetMap Infrastructure Visualization Tool
+- [Day012 Uesugi Cipher Tool](https://ipusiron.github.io/uesugi-cipher/): 字変四十八方式の上杉暗号を体験 / Experience the Uesugi Cipher with Jihen 48 Method
+- [Day013 WhereShot](https://ipusiron.github.io/whereshot/): 撮影時刻・場所解析ツール / Capture Time & Place Analyzer
+- [Day014 Shinobi Iroha Cipher](https://ipusiron.github.io/shinobi_iroha_cipher/): 『万川集海』に登場する忍者の暗号「忍びいろは暗号」を再現 / Recreating the Ninja Cipher from 'Bansenshukai'
+- [Day015 DoH Watcher](https://colab.research.google.com/github/ipusiron/doh-watcher/blob/main/doh_watcher.ipynb): DNS over HTTPS の効果を実測して比べる教育ツール / Measure and compare the effect of DNS over HTTPS
+- [Day016 IOC Hunter](https://ipusiron.github.io/ioc-hunter/): ログから侵害の痕跡を自動検出・可視化 / Automatically detect and visualize Indicators of Compromise from logs
+- [Day017 Vigenere Cipher Tool](https://ipusiron.github.io/vigenere-cipher-tool/): 古典暗号を学ぶインタラクティブツール / Interactive tool for learning classical cryptography
+- [Day018 Cipher Climb](https://ipusiron.github.io/cipherclimb/): ヒルクライミング解読ツール / Hill Climbing Decryption Tool
+- [Day019 PassCloud](https://ipusiron.github.io/passcloud/): パスワードのワードクラウド可視化ツール / Password Word Cloud Visualization Tool
+- [Day020 Dork Watcher](https://ipusiron.github.io/dork-watcher/): Google Hacking支援ツール / Google Hacking Assistant Tool
+- [Day021 ImageDiffSec](https://ipusiron.github.io/image-diff-sec/): 2画像のピクセル差分検出ツール / Pixel-level Image Difference Detection Tool
+- [Day022 DancingMen CipherLab](https://ipusiron.github.io/dancingmen-cipherlab/): ドイルの踊る人形暗号ツール / Sherlock Holmes Dancing Men Cipher Tool
+- [Day023 WeirdString Inspector](https://ipusiron.github.io/weirdstring-inspector/): Unicode異常文字検出ツール / Unicode Anomaly Character Detector
+- [Day024 Grille CipherLab](https://ipusiron.github.io/grille-cipherlab/): 回転グリル暗号の可視化ツール / Rotating Grille Cipher Visualization Tool
+- [Day025 MorseTree Visualizer](https://ipusiron.github.io/morse-tree-visualizer/): モールス信号を視覚化する学習ツール / Interactive Morse Code Learning Tool with Tree and Chart Visualization
+- [Day026 CDN Trainer](https://ipusiron.github.io/cdn-trainer/): セキュアなCDN構成を学べる体験型ツール / Interactive tool for learning secure CDN configurations
+- [Day027 Playfair CipherLab](https://ipusiron.github.io/playfair-cipherlab/): ビジュアルで学ぶプレイフェア暗号ツール / Visual Learning Tool for Playfair Cipher
+- [Day028 RepeatSeq Analyzer](https://ipusiron.github.io/repeatseq-analyzer/): 反復文字列の特定ツール / Repeated Sequence Detection Tool
+- [Day029 OTP Animation](https://ipusiron.github.io/otp-animation/): OTP（One-Time Pad）のアニメーションツール / One-Time Pad Encryption Animation Tool
+- [Day030 Modular Text Divider](https://ipusiron.github.io/modular-text-divider/): テキスト列分割ツール / Periodic Column Divider for Cryptanalysis
+- [Day031 Git Secrets Playground](https://ipusiron.github.io/git-secrets-playground/): Git情報漏洩シミュレーター / Git Information Leak Simulator
+- [Day032 Pigpen CipherLab](https://ipusiron.github.io/pigpen-cipherlab/): ピッグペン暗号ビジュアル学習ツール / Visual Learning Tool for Pigpen Cipher
+- [Day033 ClipThreat Studio](https://ipusiron.github.io/clipthreat-studio/): クリップボード悪用攻撃の体験ツール / Clipboard Exploitation Attack Demonstration Tool
+- [Day034 RailFence CipherLab](https://ipusiron.github.io/railfence-cipherlab/): レールフェンス暗号学習ツール / Rail Fence Cipher Learning Tool
+- [Day035 Anti-MailSpoofing School](https://ipusiron.github.io/anti-mailspoofing-school/): メールなりすまし対策学習ツール / Email Spoofing Defense Learning Tool
+- [Day036 Hidden Message Challenge](https://ipusiron.github.io/hidden-message-challenge/): 分置式暗号文解読チャレンジツール / Concealment Cipher Decryption Challenge Tool
+- [Day037 QuickROT47](https://ipusiron.github.io/quick-rot47/): ROT47変換ツール / ROT47 Encoder/Decoder
+- [Day038 LocalStorage Playground](https://ipusiron.github.io/localstorage-playground/): Webストレージの危険性体験ツール / Interactive Web Storage Security Learning Tool
+- [Day039 URLPurifier](https://ipusiron.github.io/urlpurifier/): URL浄化ツール / URL Cleaning Tool
+- [Day040 MagicSign Inspector](https://ipusiron.github.io/magic-sign-inspector/): ファイルシグネチャ（マジックナンバー）可視化・検証ツール / File Signature Magic Number Visualization and Verification Tool
+- [Day041 Mic Gain Logger](https://ipusiron.github.io/mic-gain-logger/): マイク音量ロガー / Microphone Gain Logger
+- [Day042 Classic JS Obfuscator](https://ipusiron.github.io/classic-js-obfuscator/): 古典暗号JavaScript難読化ツール / Classical Cipher JavaScript Obfuscation Tool
+- [Day043 Columnar CipherLab](https://ipusiron.github.io/columnar-cipherlab/): 縦列転置式暗号ツール / Columnar Transposition Cipher Tool
+- [Day044 Cipher Clairvoyance](https://ipusiron.github.io/cipher-clairvoyance/): 暗号化方式推定ツール / Classical Cipher Identification Tool
+- [Day045 Anagram Hunter](https://ipusiron.github.io/anagram-hunter/): 辞書の署名で探すアナグラム探索ツール / Anagram Search Tool with Dictionary Signatures
+- [Day046 AlphaLoom](https://ipusiron.github.io/alphaloom/): 列ごとの候補文字から鍵を探すツール / Key Candidate Finder from Column-wise Letters
+- [Day047 IC Learning Visualizer](https://ipusiron.github.io/ic-learning-visualizer/): 一致指数をビジュアル理解するツール / Visual learning tool for Index of Coincidence
+- [Day048 Token Entropy Estimator](https://ipusiron.github.io/token-entropy-estimator/): エントロピーによるトークン強度の見積もりツール / Token Strength Estimation via Entropy
+- [Day049 Affine CipherLab](https://ipusiron.github.io/affine-cipherlab/): アフィン暗号学習ツール / Affine Cipher Learning Tool
+- [Day050 DialSafe Simulator](https://ipusiron.github.io/dialsafe-simulator/): 金庫ダイヤルシミュレーター / Safe Dial Lock Simulator
+- [Day051 Involution Studio](https://ipusiron.github.io/involution-studio/): インボリューション総合体験ハブツール / Comprehensive Involution Experience Hub
+- [Day052 BaseXX Visualizer](https://ipusiron.github.io/basexx-visualizer/): Base32/58/64/91比較ツール / Base32/58/64/91 Encoding Comparison Tool
+- [Day053 JWT Inspector](https://ipusiron.github.io/jwt-inspector/): JWTのデコード・作成・署名検証ラボ / JWT Decoder, Signer and Security Lab
+- [Day054 Canary File Generator](https://ipusiron.github.io/canary-file-generator/): 教育用カナリア／ハニーファイル生成ツール / Educational Canary/Honey File Generator
+- [Day055 Bacon CipherLab](https://ipusiron.github.io/bacon-cipherlab/): ベーコン暗号の体験ツール / Interactive Bacon's Cipher Learning Tool
+- [Day056 HashViz](https://ipusiron.github.io/hashviz/): 教育用ハッシュ関数ビジュアライザー / Educational Hash Function Visualizer
+- [Day057 Perceptron OTP Visualizer](https://ipusiron.github.io/perceptron-otp-visualizer/): パーセプトロンOTP可視化ツール / Perceptron-based OTP Encryption Visualizer
+- [Day058 Invisible Clicks](https://ipusiron.github.io/invisible-clicks/): クリックジャッキング攻撃体験ツール / Clickjacking Attack Experience Tool
+- [Day059 Asset Inventory Helper](https://ipusiron.github.io/asset-inventory-helper/): ソフトウェア資産の棚卸し支援ツール / Software Asset Inventory Support Tool
+- [Day060 Reverse Brute-force Demo](https://ipusiron.github.io/reverse-bruteforce-demo/): リバースブルートフォース攻撃デモツール / Password Spraying Attack Visualization Tool
+- [Day061 Seal Tamper Lab](https://ipusiron.github.io/seal-tamper-lab/): 封印シールのセキュリティ教育ツール / Educational Tool for Tamper-Evident Seal Security
+- [Day062 Port Scan Visualizer](https://ipusiron.github.io/port-scan-visualizer/): ポートスキャン手法可視化ツール / Port Scanning Technique Visualizer
+- [Day063 KeyPress Pattern Analyzer](https://ipusiron.github.io/keypress-pattern-analyzer/): キーストローク解析ツール / Keystroke Dynamics Analyzer
+- [Day064 PatternLock Security Trainer](https://ipusiron.github.io/patternlock-security-trainer/): パターンロック強度測定ツール / Android Pattern Lock Security Analyzer
+- [Day065 IDOR Clinic](https://ipusiron.github.io/idor-clinic/): IDOR体験ツール / Interactive IDOR Learning Simulator
+- [Day066 GrayNinja](https://ipusiron.github.io/GrayNinja/): グレイコードのエンコーダー・ディスク可視化ツール / Gray Code Encoder Disc Visualization Tool
+- [Day067 Polybius CipherLab](https://ipusiron.github.io/polybius-cipherlab/): ポリュビオス暗号ツール / Polybius Cipher Visualization Tool
+- [Day068 PathEscape](https://ipusiron.github.io/path-escape/): ディレクトリートラバーサル体験ツール / Directory Traversal Training Tool
+- [Day069 Trevanion CipherLab](https://ipusiron.github.io/trevanion-cipherlab/): トレヴァニオン暗号の可視化・学習ツール / Visual learning tool for Trevanion Cipher
+- [Day070 VisualCryptography CipherLab](https://ipusiron.github.io/visual-cryptography-cipherlab/): 視覚暗号の仕組みを2枚のシェアで学べる体験ツール / A hands-on web tool to learn Visual Cryptography with 2-sheet overlays
+- [Day071 Strip CipherLab](https://ipusiron.github.io/strip-cipherlab/): ストリップ暗号の構造と考え方を直感的に学ぶ教育ツール / Interactive educational tool for understanding strip cipher structure
+- [Day072 Zigzag CipherLab](https://ipusiron.github.io/zigzag-cipherlab/): ジグザグ暗号ツール / Zigzag Cipher Visualization Tool
+- [Day073 InfoQuantity Academy](https://ipusiron.github.io/infoquantity-academy/): 情報量の基礎学習ツール / Interactive Information Theory Learning Tool
+- [Day074 QR Risk Radar](https://ipusiron.github.io/qr-risk-radar/): QRコードリスク分析ツール / QR Code Risk Analysis Tool
+- [Day075 CAPTCHA Art Generator](https://ipusiron.github.io/captcha-art-generator/): CAPTCHAアート生成ツール / CAPTCHA Art Generator
+- [Day076 Crypto Emoji Translator](https://ipusiron.github.io/crypto-emoji-translator/): 古典暗号や符号化を絵文字で可視化する教育ツール / Educational tool to visualize classical ciphers with emojis
+- [Day077 Browser Fingerprint Mirror](https://ipusiron.github.io/browser-fingerprint-mirror/): ブラウザー指紋ミラー / See what your browser reveals, and how stable it is
+- [Day078 Beaufort CipherLab](https://ipusiron.github.io/beaufort-cipherlab/): ビューフォート暗号ツール / Beaufort Cipher Learning Tool
+- [Day079 LeetForge](https://ipusiron.github.io/leetforge/): リートコンバーター / Leet Speak Converter
+- [Day080 Porta CipherLab](https://ipusiron.github.io/porta-cipherlab/): ポルタの二文字式暗号ツール / Porta's Digraphic Cipher Lab
+- [Day081 Emotion-Based Scam Detector](https://ipusiron.github.io/emotion-based-scam-detector/): メッセージの感情トリガー検出ツール / Emotional trigger detector for phishing and scam messages
+- [Day082 Global Cultural Scam Atlas GCSA](https://ipusiron.github.io/global-cultural-scam-atlas/): 文化文脈に基づく攻撃事例のデータベース / An educational database of scams exploiting cultural contexts
+- [Day083 Intrusion Path Mapper](https://ipusiron.github.io/intrusion-path-mapper/): 侵入経路マッピングツール / Attack Path Visualization & Simulation Tool
+- [Day084 Mirror CipherLab](https://ipusiron.github.io/mirror-cipherlab/): ミラー系暗号化・難読化ツール / Mirror Cipher Visualization Tool
+- [Day085 CamoForge](https://ipusiron.github.io/camoforge/): 迷彩パターン生成ツール / A camouflage pattern generator
+- [Day086 Epigraph Chronogrammer](https://ipusiron.github.io/epigraph-chronogrammer/): クロノグラム解析・生成ツール / Chronogram Analyzer & Generator
+- [Day087 Physical Key Ledger](https://ipusiron.github.io/physical-key-ledger/): 物理鍵管理台帳 / Physical Key Management Ledger
+- [Day088 PIN Threat Simulator](https://ipusiron.github.io/pin-threat-simulator/): PIN認証攻撃シミュレーター / PIN Authentication Attack Simulator
+- [Day089 KeyWalk Analyzer](https://ipusiron.github.io/keywalk-analyzer/): キーボード依存パスワード分析ツール / Keyboard-Dependent Password Analysis Tool
+- [Day090 FontOrigin Analyzer](https://ipusiron.github.io/fontorigin-analyzer/): 文書出所解析ツール / Document Origin Forensic Analyzer
+- [Day091 Reverse Logo Hunt](https://ipusiron.github.io/reverse-logo-hunt/): ロゴを逆引きして企業マップ化するOSINTツール / OSINT tool for reverse logo lookup and corporate relationship mapping
+- [Day092 Browser Permission Radar](https://ipusiron.github.io/browser-permission-radar/): ブラウザー権限可視化ツール / Browser Permission Visualization Tool
+- [Day093 Hill CipherLab](https://ipusiron.github.io/hill-cipherlab/): ヒル暗号ツール / Hill Cipher Educational Tool
+- [Day094 ToySPN Builder](https://ipusiron.github.io/toyspn-builder/): SPN体験ミニツール / Interactive SPN Block Cipher Learning Tool
+- [Day095 Permutation CipherLab](https://ipusiron.github.io/permutation-cipherlab/): 転置式暗号ツール / Permutation Cipher Visualization Tool
+- [Day096 RollingStock Planner](https://ipusiron.github.io/rollingstock-planner/): 防災備蓄管理ツール / Disaster Preparedness Stock Management Tool
+- [Day097 Classical Cipher Structure Trainer](https://ipusiron.github.io/classical-cipher-structure-trainer/): 古典暗号の構造理解の教育ツール / Educational Tool for Understanding Classical Cipher Structures
+- [Day098 OpsLoadout](https://ipusiron.github.io/ops-loadout/): 緊急脱出キットのチェックリストツール / Operations Packing Checklist Tool
+- [Day099 Book Code Builder](https://ipusiron.github.io/book-code-builder/): 書籍暗号支援ツール / Historical Book Code Simulator
+- [Day100 CORS Playground](https://ipusiron.github.io/cors-playground/): SOP・CORS・プリフライトの学習ツール / Interactive learning tool for SOP, CORS, and Preflight requests
+- [Day101 Color Hack Box](https://ipusiron.github.io/color-hack-box/): 色の三要素を体感する学習ツール / Interactive tool to learn hue, saturation & lightness
+- [Day102 QRCrashTest](https://ipusiron.github.io/qrcrashtest/): QRコード耐性テストツール / QR code crash-test visualization tool
+- [Day103 Acrostic CipherLab](https://ipusiron.github.io/acrostic-cipherlab/): アクロスティック解読ツール / Laboratory for Acrostic & Positional Extraction
+- [Day104 StegoGrid Explorer](https://ipusiron.github.io/stegogrid-explorer/): 縦・横・斜め・逆方向から隠し単語を探索するグリッド解析ツール / Explore hidden words in text grids from all directions
+- [Day105 Substitution Mapping Mixer](https://ipusiron.github.io/substitution-mapping-mixer/): 換字式暗号の手動解析ワークベンチ / Manual substitution-cipher mapping workbench
+- [Day106 Substitution Cipher Analysis Workbench](https://ipusiron.github.io/substitution-cipher-analysis-workbench/): 手動による換字式暗号解析支援ツール / A manual analysis workbench for solving substitution ciphers
+- [Day107 Alphabet Shift Spectrum](https://ipusiron.github.io/alphabet-shift-spectrum/): 26シフト頻度可視化ツール / 26-Shift Frequency Visualizer
+- [Day108 Cypher Enigma Simulator](https://ipusiron.github.io/cypher-enigma-simulator/): 暗号解読ゲーム「Cypher」用の簡易エニグマシミュレーター / Simplified Enigma simulator for the Cypher puzzle game
+- [Day109 Gematria CipherLab](https://ipusiron.github.io/gematria-cipherlab/): ゲマトリア計算トレースツール / Gematria Calculation Trace Tool
+- [Day110 Semantic Candidate Ranker](https://ipusiron.github.io/semantic-candidate-ranker/): 平文候補の意味類似度比較ツール / Semantic Similarity Comparison for Plaintext Candidates
+- [Day111 Softmax Confidence Meter](https://ipusiron.github.io/softmax-confidence-meter/): softmax分布集中度メーター / Softmax Distribution Concentration Meter
+- [Day112 Async RPC Failure Simulator](https://github.com/ipusiron/async-rpc-failure-simulator): 非同期RPCにおける設計誤りの再現シミュレーター / Failure Mode Simulator for Asynchronous RPC Designs
+- [Day113 HIDBeam](https://github.com/ipusiron/hid-beam): Wi-Fi HIDキーボードブリッジ / Wi-Fi Controlled HID Keyboard Bridge
+- [Day114 Hex Dump Trainer](https://ipusiron.github.io/hex-dump-trainer/): 16進ダンプを自分で読む演習 / Learn to Read Hex Dumps
+- [Day115 PostMirror](https://ipusiron.github.io/postmirror/): 郵便物のバーコードから住所の何が読めるかを確かめる / See What the Barcode on Your Mail Reveals
+- [Day116 Codabar Lens](https://ipusiron.github.io/codabar-lens/): NW-7の画像点検と仕組みの学習 / Inspect and learn NW-7 barcodes
+- [Day117 Hash Chain Tamper Trainer](https://ipusiron.github.io/hash-chain-tamper-trainer/): ハッシュチェーンの改変と作り直しを学ぶ / Learn tampering and rechaining
+- [Day118 SHA-256 Byte Inspector](https://ipusiron.github.io/sha256-byte-inspector/): SHA-256に渡すバイト列と計算の中身を見る / See the bytes and every step of SHA-256
+- [Day119 Ultrasonic Reach Meter](https://ipusiron.github.io/ultrasonic-reach-meter/): 端末の到達と耳の上限を分けて確かめる / Separate device reach from your hearing limit
+- [Day120 Airborne Tone Link](https://ipusiron.github.io/airborne-tone-link/): 音で短文を送り、通信路を可視化 / Send short text through sound and visualize the channel
+- [Day121 DTMFusion](https://ipusiron.github.io/dtmfusion/): 電話の音を鳴らし、回路で見て、番号へ戻す / Play telephone tones, trace the circuit, recover the digits
+- [Day122 Photon Flicker Link](https://ipusiron.github.io/photon-flicker-link/): 光で短文を送り、カメラとグラフで通信を観察 / Send short text through light and observe the camera signal
+- [Day123 ShamirSharing CipherLab](https://ipusiron.github.io/shamir-sharing-cipherlab/): 座標平面とバイトで追うシャミアの秘密分散 / Shamir secret sharing with coordinate planes and bytes
+- [Day124 Scatter Seeds](https://ipusiron.github.io/scatter-seeds/): 秘密を紙の共有に分けて備える / Split a secret into paper shares for recovery
+- [Day125 Overlay QR Shares](https://ipusiron.github.io/overlay-qr-shares/): 紙を重ねて戻す秘密のQR / Recover a secret QR by overlaying printed shares
+- [Day126 BlakleySharing CipherLab](https://ipusiron.github.io/blakley-sharing-cipherlab/): 超平面の交点と秘密候補で学ぶBlakleyの秘密分散 / Learn Blakley secret sharing through intersections and candidate secrets
+- [Day127 Account Domino Mapper](https://ipusiron.github.io/account-domino-mapper/): アカウントの連鎖と閉め出しを比べる教材 / Account takeover chains and lockouts, side by side
+- [Day128 Vision Trap Atlas](https://ipusiron.github.io/vision-trap-atlas/): 目の罠を見て、押して確かめる図鑑 / An atlas of visual traps to see and try
+- [Day129 Alfa Bravo Desk](https://ipusiron.github.io/alfa-bravo-desk/): 聞き違えない綴りの伝え方を、読み上げて確かめる通話表ツール / Spell it out with the NATO phonetic alphabet, find it in text, and hear it
+- [Day130 Sixteen Gate Lattice](https://ipusiron.github.io/sixteen-gate-lattice/): 2つの条件から作れる16の論理演算を、厳しさの順に1枚の図で見る / See all 16 two-input logic operations on one diagram, from loosest to strictest
+- [Day131 Ropework Crossing Trainer](https://ipusiron.github.io/ropework-crossing-trainer/): ロープが交わる所の上下を1手ずつ追い、よく似た別の結びを見分ける / Follow each crossing step by step, and tell look-alike knots apart
+- [Day132 Aeneas Thread Cipher](https://ipusiron.github.io/aeneas-thread-cipher/): 糸を通し、ほどいて古代の暗号を学ぶ / Learn an ancient cipher by threading and unthreading a disk
+- [Day133 Pin Tumbler Explorer](https://ipusiron.github.io/pin-tumbler-explorer/): 鍵とピンの動きでわかる錠前の仕組み / Explore how keys, pins and a lock work together
+- [Day134 Disc Detainer Explorer](https://ipusiron.github.io/disc-detainer-explorer/): 鍵とディスクの動きでわかるディスクディテイナー錠の仕組み / Explore how keys and rotating discs operate a disc-detainer lock

@@ -5,6 +5,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { buildUpdatesPage } = require("./updates_page.js");
+const { buildRobots, buildSitemap, buildLlms } = require("./discovery_files.js");
 const HB = require("../js/books.js");
 const HU = require("../js/url.js");
 const ROOT = path.resolve(__dirname, "..");
@@ -128,7 +129,8 @@ function main(args) {
   const toolsData = JSON.parse(fs.readFileSync(path.join(ROOT, "data/tools.json"), "utf8"));
   const booksData = JSON.parse(fs.readFileSync(path.join(ROOT, "data/books.json"), "utf8"));
   const updatesData = JSON.parse(fs.readFileSync(path.join(ROOT, "data/updates.json"), "utf8"));
-  const outputs = [["list.html", buildPage(toolsData, booksData)], ["updates.html", buildUpdatesPage(toolsData, updatesData)]];
+  const outputs = [["list.html", buildPage(toolsData, booksData)], ["updates.html", buildUpdatesPage(toolsData, updatesData)],
+    ["robots.txt", buildRobots()], ["sitemap.xml", buildSitemap()], ["llms.txt", buildLlms(toolsData, booksData)]];
   for (const [name, output] of outputs) {
     const destination = path.join(ROOT, name);
     const previous = fs.existsSync(destination) ? fs.readFileSync(destination, "utf8") : null;
