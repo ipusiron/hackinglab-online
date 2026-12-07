@@ -1,4 +1,5 @@
 "use strict";
+const AN = require("./analytics.js");
 
 // Only catalog first-listing dates are generated. Site improvements are curated
 // separately with a published source; neither is a tool's last-modified date.
@@ -59,10 +60,10 @@ function buildUpdatesPage(toolsData, updatesData) {
     "    <title>更新情報｜ハッキング・ラボ・オンライン</title>",
     '    <meta name="description" content="ハッキング・ラボ・オンラインの主な改良と、最近追加されたツールを確認できます。">',
     '    <link rel="canonical" href="https://hackinglab.online/updates.html">',
-    '    <meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\'; img-src \'self\'; base-uri \'none\'; form-action \'none\'; object-src \'none\'">',
+    `    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' ${AN.BEACON_ORIGIN}; style-src 'self'; img-src 'self'; connect-src ${AN.REPORT_ORIGIN}; base-uri 'none'; form-action 'none'; object-src 'none'">`,
     '    <link rel="icon" href="./favicon/HLO.ico" sizes="any">',
     '    <link rel="stylesheet" href="./css/updates.css">',
-    '    <script src="./js/lang.js"></script>', '    <script src="./js/updates.js"></script>',
+    '    <script src="./js/lang.js"></script>', '    <script src="./js/updates.js"></script>', `    ${AN.TAG}`,
     "  </head>", "  <body>",
     `    <a class="skip-link" href="#main-content">${bilingual("本文へ", "Skip to content")}</a>`,
     '    <header class="updates-header">',

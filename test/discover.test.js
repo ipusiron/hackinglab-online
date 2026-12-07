@@ -3,6 +3,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const AN = require("../scripts/analytics.js");
 const ROOT = path.resolve(__dirname, "..");
 const read = file => fs.readFileSync(path.join(ROOT, file), "utf8");
 const decode = value => value.replaceAll("&amp;", "&");
@@ -50,7 +51,7 @@ test("DC2: public social previews are real 1200 by 630 PNG files", () => {
 });
 
 test("DC3: discovery remains a local, readable page with opt-in media", () => {
-  const html = read("discover.html");
+  const html = read("discover.html").replace(AN.TAG, "");
   assert.match(html, /default-src 'none'/);
   assert.match(html, /media-src 'self'/);
   assert.doesNotMatch(html, /unsafe-inline|\son\w+\s*=|\sstyle\s*=/i);

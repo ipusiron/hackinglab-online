@@ -21,7 +21,7 @@
     <meta name="twitter:image:alt" content="ハッキング・ラボ・オンライン：手を動かして仕組みを知る、IPUSIRONのセキュリティツール" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+      content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
 
     <!-- Favicon -->
@@ -51,6 +51,8 @@
     <script src="./js/share.js" defer fetchpriority="high"></script>
     <script src="./js/main.js" defer fetchpriority="high"></script>
     <script src="./js/lang.js"></script>
+    <!-- Cloudflare Web Analytics（Cookieとブラウザー内の保存を使わない。scripts/analytics.js と同じタグ） -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcabd0c28fc54bf09726ad356da60f3e"}'></script>
   </head>
   <body>
     <!-- ヘッダー：サイト名＋サブタイトル＋言語切替＋ヘルプ -->
@@ -675,6 +677,7 @@
         <section aria-labelledby="help-storage">
           <h3 id="help-storage" tabindex="-1"><span class="label-ja">記録の残り方</span><span class="label-en">How your records are saved</span></h3>
           <p><span class="label-ja">進捗と「あとで試す」はこのブラウザーの中にだけ保存し、サーバーには送りません。</span><span class="label-en">Your progress and Try later list are saved only in this browser and are never sent to a server.</span></p>
+          <p id="help-analytics"><span class="label-ja">このサイトは、ページが見られた回数と、どのサイトから来たかを Cloudflare Web Analytics で数えています。Cookieやブラウザー内の保存は使いません。進捗・「あとで試す」・検索や入力した内容を集める仕組みではありません。</span><span class="label-en">This site counts page views and referring sites with Cloudflare Web Analytics. It uses no cookies or browser storage, and it is not used to collect your progress, Try later list, searches or anything you type.</span></p>
           <p><span class="label-ja">別のブラウザーや端末、プライベートウィンドウには引き継がれません。</span><span class="label-en">It does not carry over to other browsers, other devices, or private windows.</span></p>
           <p><span class="label-ja">ブラウザーでこのサイトのデータを消すと、進捗と「あとで試す」も消えます。</span><span class="label-en">Clearing this site&#x27;s data in your browser erases your progress and Try later list.</span></p>
           <p><span class="label-ja">サイトのデータの保存を止めている設定や、保存の容量がいっぱいのときは、ページを閉じると進捗と「あとで試す」が消えます（そのときは画面の下に知らせが出ます）。</span><span class="label-en">If your browser blocks site data or its storage is full, your progress and Try later changes are lost when you close the page (a notice appears at the bottom of the screen).</span></p>
