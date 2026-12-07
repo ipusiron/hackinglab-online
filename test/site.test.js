@@ -7,6 +7,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const AN = require("../scripts/analytics.js");
 const zlib = require("node:zlib");
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
@@ -15,7 +16,8 @@ const { createSafeStorage } = require("../js/storage.js");
 const { nextTabIndex } = require("../js/tabs.js");
 
 const ROOT = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+// The analytics beacon is checked by test/analytics.test.js; the app checks below exclude it.
+const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8").replace(AN.TAG, "");
 const mainJs = fs.readFileSync(path.join(ROOT, "js/main.js"), "utf8");
 const css = fs.readFileSync(path.join(ROOT, "css/style.css"), "utf8");
 const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
@@ -166,7 +168,7 @@ test("H8: CSP が meta にあり、インラインのスクリプト・style 属
   assert.ok(m, "CSP の meta がない");
   const csp = m[1];
   assert.match(csp, /default-src 'none'/);
-  assert.match(csp, /script-src 'self'(;|$)/);
+  assert.match(csp, /script-src 'self' https:\/\/static\.cloudflareinsights\.com(;|$)/);
   assert.match(csp, /style-src 'self'(;|$)/);
   assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|\*/);
   assert.doesNotMatch(html, /<script(?![^>]*\ssrc=)[^>]*>/, "インラインの script がある");
@@ -408,7 +410,7 @@ test("H20: 最初に一覧を描いた時刻は performance.mark で1回だけ�
   // 測った値を読み出して送る処理がない。CSP の connect-src も 'self' だけ
   assert.doesNotMatch(mainJs, /sendBeacon|XMLHttpRequest|getEntries(?:ByName|ByType)?\(/);
   const csp = html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/)[1];
-  assert.match(csp, /connect-src 'self'(;|$)/);
+  assert.match(csp, /connect-src 'self' https:\/\/cloudflareinsights\.com(;|$)/);
 });
 
 // ---- 検索と絞り込み・一覧の表示 ----

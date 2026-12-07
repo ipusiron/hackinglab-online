@@ -3,6 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const AN = require("../scripts/analytics.js");
 const { spawnSync } = require("node:child_process");
 const HB = require("../js/books.js");
 const { COPY, escapeHtml, safeUrl, buildPage } = require("../scripts/build_pages.js");
@@ -52,8 +53,8 @@ test("SL4: both languages, notes and references remain in HTML without scripts, 
       for (const ref of HB.formatRef(book, tool.id, lang)) assert.ok(html.includes(escapeHtml(ref)), ref);
     }
   }
-  assert.doesNotMatch(html, /<script\b|\bstyle=|\bon[a-z]+=|\blabel-(?:ja|en)\b/i);
-  assert.match(html, /default-src 'none'; style-src 'self'/);
+  assert.doesNotMatch(html.replace(AN.TAG, ""), /<script\b|\bstyle=|\bon[a-z]+=|\blabel-(?:ja|en)\b/i);
+  assert.match(html, /default-src 'none'; script-src https:\/\/static\.cloudflareinsights\.com; style-src 'self'/);
   assert.match(html, /<span lang="ja">/); assert.match(html, /<span lang="en">/);
 });
 
@@ -97,7 +98,7 @@ test("SL6: source text cannot create markup; unsafe catalog URLs fail generation
   assert.ok(result.includes(escapeHtml(payload)));
   assert.ok(result.includes('href="https://akademeia.info/?a=1&amp;b=2"'));
   assert.ok(!result.includes(payload));
-  assert.doesNotMatch(result, /<script\b/i);
+  assert.doesNotMatch(result.replace(AN.TAG, ""), /<script\b/i);
   tools.tools[0].demo_url = "https://evil.test/";
   assert.throws(() => buildPage(tools, books), /Unsafe demo URL/);
 });

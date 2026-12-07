@@ -3,6 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const AN = require("../scripts/analytics.js");
 const vm = require("node:vm");
 const { validDate, recentTools, validateUpdates, buildUpdatesPage } = require("../scripts/updates_page.js");
 const root = path.resolve(__dirname, "..");
@@ -70,7 +71,7 @@ test("updates: text content is escaped and local card links preserve language an
 test("updates: static bilingual content and restrictive resources require no data fetch", () => {
   assert.match(html, /lang="ja"/); assert.match(html, /lang="en"/);
   assert.match(html, /default-src 'none'; script-src 'self'/);
-  assert.doesNotMatch(html, /<script(?! src=)|\son\w+=|<style/i);
+  assert.doesNotMatch(html.replace(AN.TAG, ""), /<script(?! src=)|\son\w+=|<style/i);
   assert.doesNotMatch(source, /\bfetch\s*\(|XMLHttpRequest|innerHTML|hlo_records/);
   for (const match of html.matchAll(/(?:src|href)="(\.\/(?:js|css|favicon)\/[^"?#]+)"/g)) assert.ok(fs.existsSync(path.join(root, match[1])));
   const css = fs.readFileSync(path.join(root, "css/updates.css"), "utf8");

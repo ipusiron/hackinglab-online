@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
+const AN = require("../../scripts/analytics.js");
 const ROOT = path.resolve(__dirname, "../..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (_, e) => {
@@ -246,7 +247,8 @@ async function runPage({ search = "", storageFailure = "none", dataOverrides = {
   };
   Object.defineProperty(context, "localStorage", { get() { calls.getter++; if (storageFailure === "getter") throw new Error("storage denied"); return store; } });
   context.window = context; vm.createContext(context);
-  const scripts = document.querySelectorAll("script[src]");
+  // The Cloudflare Web Analytics beacon is not part of the app; it is checked by test/analytics.test.js.
+  const scripts = document.querySelectorAll("script[src]").filter((s) => s.getAttribute("src") !== AN.BEACON_ORIGIN + "/beacon.min.js");
   assert.ok(scripts.length > 0, "No external scripts connected in index.html");
   // Parser-blocking lang.js runs before deferred main.js, despite appearing after it in HTML.
   for (const script of [...scripts.filter((s) => !s.hasAttribute("defer")), ...scripts.filter((s) => s.hasAttribute("defer"))]) {
