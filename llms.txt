@@ -163,5 +163,5 @@
 - [Day130 Sixteen Gate Lattice](https://ipusiron.github.io/sixteen-gate-lattice/): 2つの条件から作れる16の論理演算を、厳しさの順に1枚の図で見る / See all 16 two-input logic operations on one diagram, from loosest to strictest
 - [Day131 Ropework Crossing Trainer](https://ipusiron.github.io/ropework-crossing-trainer/): ロープが交わる所の上下を1手ずつ追い、よく似た別の結びを見分ける / Follow each crossing step by step, and tell look-alike knots apart
 - [Day132 Aeneas Thread Cipher](https://ipusiron.github.io/aeneas-thread-cipher/): 糸を通し、ほどいて古代の暗号を学ぶ / Learn an ancient cipher by threading and unthreading a disk
-- [Day133 Pin Tumbler Explorer](https://ipusiron.github.io/pin-tumbler-explorer/): 鍵とピンの動きでわかる錠前の仕組み / Explore how keys, pins and a lock work together
+- [Day133 Pin Tumbler Explorer](https://ipusiron.github.io/pin-tumbler-explorer/): 鍵とピンの動きでわかる錠前の仕組み / Explore how keys, pins, and a lock work together
 - [Day134 Disc Detainer Explorer](https://ipusiron.github.io/disc-detainer-explorer/): 鍵とディスクの動きでわかるディスクディテイナー錠の仕組み / Explore how keys and rotating discs operate a disc-detainer lock

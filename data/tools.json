@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T11:13:59Z",
+  "generated_at": "2026-12-07T18:25:55Z",
   "tools": [
     {
       "id": "day001",
@@ -5848,9 +5848,9 @@
       "slug": "pin-tumbler-explorer",
       "title": "Pin Tumbler Explorer",
       "subtitle_ja": "鍵とピンの動きでわかる錠前の仕組み",
-      "subtitle_en": "Explore how keys, pins and a lock work together",
-      "description_ja": "ピンタンブラー錠に鍵を挿入し、鍵山に沿うピンの動きと内筒が回る条件を学びます。3本の鍵の比較、鍵とピックのドラッグ、テンションと穴のずれの模式図、9枚の座学カードと5問の確認問題を備えています。",
-      "description_en": "Insert a key to follow the pins and learn when the plug can turn. Compare three keys, drag a key or pick, explore a simplified tension and hole-offset model, and study nine illustrated cards with five questions.",
+      "subtitle_en": "Explore how keys, pins, and a lock work together",
+      "description_ja": "ピンタンブラー錠が合う鍵で開く理由と、鍵がなくても開く理由を、動く図で確かめる教材です。図の中の鍵とピックを自分で動かせます。1か所だけ形の違う鍵との見比べ、穴のずれを上から見た図、10枚の座学カードと5問の確認問題があります。",
+      "description_en": "A teaching tool with moving diagrams that shows why a pin tumbler lock opens with the right key and why it can open with no key. Move the key and the pick in the diagrams yourself, compare a key that differs at one cut, look at the hole offsets from above, and study ten illustrated cards with five questions.",
       "category_ja": [
         "物理的セキュリティ"
       ],
