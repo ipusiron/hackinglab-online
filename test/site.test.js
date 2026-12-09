@@ -171,7 +171,8 @@ test("H8: CSP が meta にあり、インラインのスクリプト・style 属
   assert.match(csp, /script-src 'self' https:\/\/static\.cloudflareinsights\.com(;|$)/);
   assert.match(csp, /style-src 'self'(;|$)/);
   assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|\*/);
-  assert.doesNotMatch(html, /<script(?![^>]*\ssrc=)[^>]*>/, "インラインの script がある");
+  // 構造化データ（type="application/ld+json"）は実行されないデータなので除く
+  assert.doesNotMatch(html, /<script(?![^>]*\ssrc=)(?![^>]*\stype="application\/ld\+json")[^>]*>/, "インラインの script がある");
   assert.doesNotMatch(html, /\sstyle="/, "style 属性がある");
   assert.doesNotMatch(html, /\son[a-z]+="/, "イベント属性がある");
   // 読み込むスクリプトはすべて同一オリジン
@@ -339,7 +340,7 @@ function matchParen(src, pos) {
 
 test("H16: 描く前に言語を決める js/lang.js だけは defer なしで head に置き、ほかの script はすべて defer（async なし）で books → search → storage → records → tabs → url → main の順に、lang.js より前に fetchpriority=\"high\" で置く", () => {
   const headEnd = html.indexOf("</head>");
-  const tags = [...html.matchAll(/<script\b[^>]*>/g)].map((m) => ({ tag: m[0], at: m.index, src: (m[0].match(/\ssrc="([^"]+)"/) || [])[1] }));
+  const tags = [...html.matchAll(/<script\b[^>]*>/g)].filter((m) => !/\stype="application\/ld\+json"/.test(m[0])).map((m) => ({ tag: m[0], at: m.index, src: (m[0].match(/\ssrc="([^"]+)"/) || [])[1] }));
   for (const t of tags) {
     assert.doesNotMatch(t.tag, /\sasync[\s>=]/, `async は実行の順番を保たない（main.js が books.js より先に動くと書籍の絞り込みが消える）: ${t.tag}`);
     assert.ok(t.at < headEnd, `script が head の外にある: ${t.tag}`);
@@ -924,4 +925,21 @@ test("H37: 「はじめ方」の開閉は、利用者が開閉したらその形
   // 開いただけ・見ただけでは残さない（開いて見せた「はじめ方」が、読む前に次から閉じてしまわない）
   assert.equal((blankComments(mainJs).match(/markStartSeen\(\)/g) || []).length, 8 + 1, "Genre, shared panel/all, demo, starter progress and book entries plus existing book/dashboard/progress actions and declaration");
   assert.equal((blankComments(mainJs).match(/setItem\(START_KEY/g) || []).length, 2, "開閉を覚えるのは、開閉の見出しを押したときと markStartSeen の2か所だけ");
+});
+
+test("H35: 構造化データ（JSON-LD）は head に1つだけ置き、人物（IPUSIRON）とサイトを結ぶ。人物の @id はブログと同じ値にする", () => {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(blocks.length, 1);
+  assert.ok(blocks[0].index < html.indexOf("</head>"));
+  const graph = JSON.parse(blocks[0][1])["@graph"];
+  const person = graph.find((n) => n["@type"] === "Person");
+  const site = graph.find((n) => n["@type"] === "WebSite");
+  assert.equal(person["@id"], "https://akademeia.info/#person");
+  assert.equal(person.name, "IPUSIRON");
+  for (const url of person.sameAs) assert.equal(new URL(url).protocol, "https:", url);
+  assert.ok(person.sameAs.includes("https://github.com/ipusiron"));
+  assert.equal(site.url, "https://hackinglab.online/");
+  assert.equal(site.author["@id"], person["@id"]);
+  // 実行される内容や HTML を閉じる文字列を入れない
+  assert.doesNotMatch(blocks[0][1], /<\/|<!--/);
 });

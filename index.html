@@ -53,6 +53,50 @@
     <script src="./js/lang.js"></script>
     <!-- Cloudflare Web Analytics（Cookieとブラウザー内の保存を使わない。scripts/analytics.js と同じタグ） -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcabd0c28fc54bf09726ad356da60f3e"}'></script>
+    <!-- 構造化データ（JSON-LD）。実行されないデータなので、CSP の script-src と script の順番の決まりの対象外。
+         人物の @id はブログ（akademeia.info）の All in One SEO と同じ値にして、同じ人物として結びつける。 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://akademeia.info/#person",
+          "name": "IPUSIRON",
+          "alternateName": "イプシロン",
+          "description": "セキュリティ技術書作家。『ハッキング・ラボのつくりかた』『暗号技術のすべて』『ハッカーの学校』シリーズなどの著者。",
+          "url": "https://akademeia.info/?page_id=31",
+          "sameAs": [
+            "https://akademeia.info/",
+            "https://x.com/ipusiron",
+            "https://github.com/ipusiron",
+            "https://www.amazon.co.jp/stores/author/B004LTB8PC",
+            "https://www.docswell.com/user/ipusiron",
+            "https://hack.booth.pm/",
+            "https://techbookfest.org/organization/40250001"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://hackinglab.online/#website",
+          "url": "https://hackinglab.online/",
+          "name": "ハッキング・ラボ・オンライン",
+          "alternateName": "Hacking Lab Online",
+          "description": "IPUSIRONが生成AIで作った、ブラウザーで試せるセキュリティ学習ツールの索引サイト。各ツールを著書の章と対応づけている。",
+          "inLanguage": [
+            "ja",
+            "en"
+          ],
+          "author": {
+            "@id": "https://akademeia.info/#person"
+          },
+          "publisher": {
+            "@id": "https://akademeia.info/#person"
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <!-- ヘッダー：サイト名＋サブタイトル＋言語切替＋ヘルプ -->
