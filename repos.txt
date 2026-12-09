@@ -137,3 +137,4 @@ https://github.com/ipusiron/ropework-crossing-trainer
 https://github.com/ipusiron/aeneas-thread-cipher
 https://github.com/ipusiron/pin-tumbler-explorer
 https://github.com/ipusiron/disc-detainer-explorer
+https://github.com/ipusiron/wafer-tumbler-explorer
