@@ -21,6 +21,10 @@
 - The beacon uses no cookies or browser storage and Cloudflare does not log query strings. Do not add other analytics, custom events, or code that sends progress, saved tools, search terms or inputs. CSP allows only `https://static.cloudflareinsights.com` (script-src) and `https://cloudflareinsights.com` (connect-src) as external origins; `test/analytics.test.js` checks this.
 - The test page harness skips the beacon; app-order and app-safety tests remove the exact tag before checking.
 
+### Structured data
+
+- `index.html` has one JSON-LD block (Person and WebSite) before `</head>`. It is a non-executed data block, so the inline-script and script-order checks (H8, H16) skip only `type="application/ld+json"`. The Person `@id` is `https://akademeia.info/#person`, the same value the blog's All in One SEO outputs, so both sites describe one author. Keep `sameAs` to the owner's public HTTPS profiles; H35 checks the block.
+
 ### IndexNow
 
 - After each Pages deployment, the `indexnow` job runs `scripts/indexnow.js` once and sends the sitemap pages to `https://api.indexnow.org/indexnow`. It is `continue-on-error` and never retried; a failed notice leaves the deployment as is.
