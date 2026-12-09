@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T18:25:55Z",
+  "generated_at": "2026-12-09T14:15:12Z",
   "tools": [
     {
       "id": "day001",
@@ -5847,10 +5847,10 @@
       "id": "day133",
       "slug": "pin-tumbler-explorer",
       "title": "Pin Tumbler Explorer",
-      "subtitle_ja": "鍵とピンの動きでわかる錠前の仕組み",
-      "subtitle_en": "Explore how keys, pins, and a lock work together",
-      "description_ja": "ピンタンブラー錠が合う鍵で開く理由と、鍵がなくても開く理由を、動く図で確かめる教材です。図の中の鍵とピックを自分で動かせます。1か所だけ形の違う鍵との見比べ、穴のずれを上から見た図、10枚の座学カードと5問の確認問題があります。",
-      "description_en": "A teaching tool with moving diagrams that shows why a pin tumbler lock opens with the right key and why it can open with no key. Move the key and the pick in the diagrams yourself, compare a key that differs at one cut, look at the hole offsets from above, and study ten illustrated cards with five questions.",
+      "subtitle_ja": "錠前の仕組みと解錠を動かして学ぶシミュレーター",
+      "subtitle_en": "Simulate how a lock works and how it is opened",
+      "description_ja": "ピンタンブラー錠の仕組みと、ピッキング・ピックガン・バンピングによる解錠を、動く図で確かめるシミュレーターです。合う鍵で開く理由と、鍵がなくても開く理由がわかります。図の中の鍵とピックを自分で動かせます。ピックガンで5本のピンを一度にたたく実験、電動ピックガンでたたく動きを自動でくり返す実験、バンプキーをたたく実験、アンチピッキングピンをピックで押し上げる実験、1か所だけ形の違う鍵との見比べ、穴のずれを上から見た図、27枚の座学カードと22問の確認問題があります。",
+      "description_en": "A simulator with moving diagrams of how a pin tumbler lock works and how it is opened by picking, a pick gun, and bumping. It shows why the lock opens with the right key and why it can open with no key. Move the key and the pick in the diagrams yourself, strike all five pins at once with a pick gun, repeat the strike by itself with an electric pick gun, strike a bump key, push up an anti-picking pin with the pick, compare a key that differs at one cut, look at the hole offsets from above, and study twenty-seven illustrated cards with twenty-two questions.",
       "category_ja": [
         "物理的セキュリティ"
       ],
@@ -5863,7 +5863,10 @@
         "physical-security",
         "shear-line",
         "key-bitting",
-        "interactive-learning"
+        "interactive-learning",
+        "lock-picking",
+        "pick-gun",
+        "bump-key"
       ],
       "category_ids": [
         "physical-security"
@@ -5924,6 +5927,48 @@
         }
       },
       "added": "2026-12-06"
+    },
+    {
+      "id": "day135",
+      "slug": "wafer-tumbler-explorer",
+      "title": "Wafer Tumbler Explorer",
+      "subtitle_ja": "鍵と板の動きでわかるディスクタンブラー錠の仕組み",
+      "subtitle_en": "How a key moves the wafers in a lock",
+      "description_ja": "ディスクタンブラー錠（英語ではwafer tumbler lock）の仕組みを、鍵と板の動きで確かめるシミュレーターです。合う鍵を入れると5枚の板が内筒の中にそろい、内筒が回ります。図の中の鍵を自分で動かせます。鍵山が1か所だけ低い鍵・高い鍵との見比べ、リバーシブルの鍵と片側ずつ刻んだ鍵を裏返して差す実験、鍵穴から見える板の端の観察、自分で鍵山を変えた鍵の試しができます。",
+      "description_en": "A simulator of how a wafer tumbler lock (called a disc tumbler lock in Japanese) works, shown by how a key moves its wafers. With the right key, all five wafers line up inside the plug and the plug turns. Move the key in the diagram yourself, compare keys with one cut too low or too high, insert a reversible key and a key cut on one edge per wafer upside down, look at the ends of the wafers through the keyway, and try a key with cuts you choose.",
+      "category_ja": [
+        "物理的セキュリティ"
+      ],
+      "category_en": [
+        "Physical Security"
+      ],
+      "tags": [
+        "wafer-tumbler",
+        "disc-tumbler",
+        "lock-mechanism",
+        "physical-security",
+        "shear-line",
+        "key-bitting",
+        "interactive-learning"
+      ],
+      "category_ids": [
+        "physical-security"
+      ],
+      "difficulty": 2,
+      "repo_url": "https://github.com/ipusiron/wafer-tumbler-explorer",
+      "demo_url": "https://ipusiron.github.io/wafer-tumbler-explorer/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use"
+        }
+      },
+      "added": "2026-12-09"
     }
   ]
 }
