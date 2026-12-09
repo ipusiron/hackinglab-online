@@ -28,9 +28,9 @@ test("DC1: discovery assets, downloads and local links exist in the public deplo
       if (url.hash) assert.ok(ids.includes(url.hash.slice(1)), `Focused tool is outside its collection: ${url.hash}`);
     }
   }
-  assert.match(deploy, /cp index\.html list\.html discover\.html updates\.html print\.html 404\.html robots\.txt sitemap\.xml llms\.txt CNAME _site\//);
+  assert.match(deploy, /cp index\.html list\.html discover\.html updates\.html print\.html 404\.html robots\.txt sitemap\.xml llms\.txt [0-9a-f]{32}\.txt CNAME _site\//);
   assert.match(deploy, /cp -R css js data favicon assets _site\//);
-  assert.match(deploy, /find index\.html list\.html discover\.html updates\.html print\.html 404\.html robots\.txt sitemap\.xml llms\.txt CNAME css js data favicon assets -type l/);
+  assert.match(deploy, /find index\.html list\.html discover\.html updates\.html print\.html 404\.html robots\.txt sitemap\.xml llms\.txt [0-9a-f]{32}\.txt CNAME css js data favicon assets -type l/);
 });
 
 test("DC2: public social previews are real 1200 by 630 PNG files", () => {

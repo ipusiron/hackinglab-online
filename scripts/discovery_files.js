@@ -4,6 +4,18 @@
 // They tell search engines and AI crawlers where the public pages and tools are.
 const SITE = "https://hackinglab.online";
 const PAGES = Object.freeze(["/", "/list.html", "/discover.html", "/updates.html"]);
+// IndexNow key. It is public by design: the same value is served as /<key>.txt to prove ownership.
+const INDEXNOW_KEY = "c6c47446fdf595007f607dce7b050441";
+
+// Body for https://api.indexnow.org/indexnow, listing the same pages as the sitemap.
+function buildIndexNow() {
+  return {
+    host: new URL(SITE).hostname,
+    key: INDEXNOW_KEY,
+    keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`,
+    urlList: PAGES.map(p => SITE + p)
+  };
+}
 
 function buildRobots() {
   return ["User-agent: *", "Allow: /", "", `Sitemap: ${SITE}/sitemap.xml`, ""].join("\n");
@@ -54,4 +66,4 @@ function buildLlms(toolsData, booksData) {
   return lines.join("\n");
 }
 
-module.exports = { SITE, PAGES, buildRobots, buildSitemap, buildLlms, plain };
+module.exports = { SITE, PAGES, INDEXNOW_KEY, buildIndexNow, buildRobots, buildSitemap, buildLlms, plain };

@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { SITE, PAGES, buildRobots, buildSitemap, buildLlms, plain } = require("../scripts/discovery_files.js");
+const { SITE, PAGES, INDEXNOW_KEY, buildIndexNow, buildRobots, buildSitemap, buildLlms, plain } = require("../scripts/discovery_files.js");
 
 const root = path.resolve(__dirname, "..");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
@@ -52,4 +52,18 @@ test("DF6: deployment and catalog refresh include the discovery files", () => {
   for (const name of ["robots.txt", "sitemap.xml", "llms.txt"]) assert.ok(copy && copy.trim().split(/\s+/).includes(name), name);
   const update = read(".github/workflows/update-tools.yml");
   for (const line of update.split(/\r?\n/).filter(line => /git (diff|add)/.test(line))) assert.ok(line.includes("llms.txt"), line);
+});
+
+test("DF7: IndexNow key file proves ownership and the notice lists the sitemap pages", () => {
+  assert.match(INDEXNOW_KEY, /^[0-9a-f]{32}$/);
+  assert.equal(read(`${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
+  const body = buildIndexNow();
+  assert.equal(body.host, "hackinglab.online");
+  assert.equal(body.keyLocation, `${SITE}/${INDEXNOW_KEY}.txt`);
+  assert.deepEqual(body.urlList, PAGES.map(p => SITE + p));
+  const deploy = read(".github/workflows/deploy-pages.yml");
+  const copy = deploy.split(/\r?\n/).find(line => line.trim().startsWith("cp ") && line.includes("_site/") && line.includes("index.html"));
+  assert.ok(copy.trim().split(/\s+/).includes(`${INDEXNOW_KEY}.txt`));
+  assert.match(deploy, /\n  indexnow:\n    needs: deploy\n/);
+  assert.match(deploy, /\n    continue-on-error: true\n/);
 });

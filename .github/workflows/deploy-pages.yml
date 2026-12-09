@@ -60,9 +60,9 @@ jobs:
         run: node --test --test-name-pattern='CT4:' test/catalog.test.js
       - name: Prepare public files
         run: |
-          test -z "$(find index.html list.html discover.html updates.html print.html 404.html robots.txt sitemap.xml llms.txt CNAME css js data favicon assets -type l -print -quit)"
+          test -z "$(find index.html list.html discover.html updates.html print.html 404.html robots.txt sitemap.xml llms.txt c6c47446fdf595007f607dce7b050441.txt CNAME css js data favicon assets -type l -print -quit)"
           mkdir _site
-          cp index.html list.html discover.html updates.html print.html 404.html robots.txt sitemap.xml llms.txt CNAME _site/
+          cp index.html list.html discover.html updates.html print.html 404.html robots.txt sitemap.xml llms.txt c6c47446fdf595007f607dce7b050441.txt CNAME _site/
           cp -R css js data favicon assets _site/
           test -z "$(find _site -type l -print -quit)"
       - uses: actions/configure-pages@v5
@@ -86,3 +86,21 @@ jobs:
       - name: Deploy tested artifact
         id: deployment
         uses: actions/deploy-pages@v4
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    # The notice is a courtesy to search engines; the deployment has already succeeded.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Notify IndexNow
+        run: node scripts/indexnow.js

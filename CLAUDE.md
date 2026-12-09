@@ -21,6 +21,11 @@
 - The beacon uses no cookies or browser storage and Cloudflare does not log query strings. Do not add other analytics, custom events, or code that sends progress, saved tools, search terms or inputs. CSP allows only `https://static.cloudflareinsights.com` (script-src) and `https://cloudflareinsights.com` (connect-src) as external origins; `test/analytics.test.js` checks this.
 - The test page harness skips the beacon; app-order and app-safety tests remove the exact tag before checking.
 
+### IndexNow
+
+- After each Pages deployment, the `indexnow` job runs `scripts/indexnow.js` once and sends the sitemap pages to `https://api.indexnow.org/indexnow`. It is `continue-on-error` and never retried; a failed notice leaves the deployment as is.
+- The key in `scripts/discovery_files.js` is public by design and must equal the root `<key>.txt` file, which the deployment copies. Send only public page URLs; never progress, search terms or tool inputs. `test/discovery_files.test.js` (DF7) checks the key file, payload and job.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ### Recording an experiment and resuming learning
