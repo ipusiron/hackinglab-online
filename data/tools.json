@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T14:15:12Z",
+  "generated_at": "2026-12-11T13:42:27Z",
   "tools": [
     {
       "id": "day001",
@@ -5934,8 +5934,8 @@
       "title": "Wafer Tumbler Explorer",
       "subtitle_ja": "鍵と板の動きでわかるディスクタンブラー錠の仕組み",
       "subtitle_en": "How a key moves the wafers in a lock",
-      "description_ja": "ディスクタンブラー錠（英語ではwafer tumbler lock）の仕組みを、鍵と板の動きで確かめるシミュレーターです。合う鍵を入れると5枚の板が内筒の中にそろい、内筒が回ります。図の中の鍵を自分で動かせます。鍵山が1か所だけ低い鍵・高い鍵との見比べ、リバーシブルの鍵と片側ずつ刻んだ鍵を裏返して差す実験、鍵穴から見える板の端の観察、自分で鍵山を変えた鍵の試しができます。",
-      "description_en": "A simulator of how a wafer tumbler lock (called a disc tumbler lock in Japanese) works, shown by how a key moves its wafers. With the right key, all five wafers line up inside the plug and the plug turns. Move the key in the diagram yourself, compare keys with one cut too low or too high, insert a reversible key and a key cut on one edge per wafer upside down, look at the ends of the wafers through the keyway, and try a key with cuts you choose.",
+      "description_ja": "ディスクタンブラー錠（英語ではwafer tumbler lock）の仕組みを、鍵と板の動きで確かめるシミュレーターです。合う鍵を入れると5枚の板が内筒の中にそろい、内筒が回ります。図の中の鍵を自分で動かせます。鍵山が1か所だけ低い鍵・高い鍵との見比べ、リバーシブルの鍵と片側ずつ刻んだ鍵を裏返して差す実験、鍵穴から見える板の端の観察、自分で鍵山を変えた鍵の試しができます。テンションレンチ（ダブルサイドテンション）と4本のピック（フック・ハーフダイヤモンド・ボール・ダイヤモンド）で、鍵を使わずに板を1枚ずつそろえたり、まとめてかいたりして開ける動きも試せます。錠前の板を1か所変えてもとの鍵で開くかを比べたり、錠前と鍵の作り方を変えて鍵違い数を数えたりもできます。",
+      "description_en": "A simulator of how a wafer tumbler lock (called a disc tumbler lock in Japanese) works, shown by how a key moves its wafers. With the right key, all five wafers line up inside the plug and the plug turns. Move the key in the diagram yourself, compare keys with one cut too low or too high, insert a reversible key and a key cut on one edge per wafer upside down, look at the ends of the wafers through the keyway, and try a key with cuts you choose. It also lets you open the lock without a key with a double-sided tension wrench and four picks (hook, half diamond, ball, diamond), lining up the wafers one at a time or raking them. You can also change one wafer of the lock to see whether the original key still opens it, and count the key differs for different designs of lock and key.",
       "category_ja": [
         "物理的セキュリティ"
       ],
