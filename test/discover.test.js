@@ -119,7 +119,9 @@ test("DC5: comparison uses two public demos, local sample images and native cont
     assert.ok(article.includes('data-demo-link href="' + tool.demo_url + '" target="_blank" rel="noopener"'));
     assert.ok(article.includes('<details class="experiment-check" id="check-' + id + '">'));
     const options = [...article.matchAll(/<input type="radio" name="(\w+)" id="([\w-]+)"( checked)?>/g)];
-    assert.equal(options.length, id === "day102" ? 2 : 3);
+    const ids = id === "day102" ? ["qr-original", "qr-line", "qr-wide"] : ["nw7-original", "nw7-top", "nw7-gap"];
+    assert.deepEqual(options.map(option => option[2]), ids);
+    assert.equal(options.find(option => option[3])?.[2], ids[1]);
     assert.equal(options.filter(option => option[3]).length, 1);
     assert.equal(new Set(options.map(option => option[1])).size, 1);
     for (const [, , name] of options) {
@@ -133,4 +135,26 @@ test("DC5: comparison uses two public demos, local sample images and native cont
     for (const lang of ["ja", "en"]) assert.ok(article.includes('data-alt-' + lang + '="'));
   }
   assert.ok(html.includes('href="./index.html?tools=day102,day116"'));
+});
+
+test("DC6: QR samples pair the short and thick strokes with a bilingual result disclosure", () => {
+  const html = read("compare.html");
+  const card = html.match(/<article class="sample" aria-labelledby="day102">([\s\S]*?)<\/article>/)[1];
+  const [exercise, results] = card.split('<details class="experiment-check" id="check-day102">');
+  assert.ok(results);
+  assert.doesNotMatch(exercise, /FAIL|読み取り不可|cannot decode/);
+  for (const text of ["20px", "20 px", "60px", "60 px", "ダメージをリセット", "Reset Damage"]) {
+    assert.ok(exercise.includes(text), text);
+  }
+  for (const text of ["元のURL", "original URL", "FAIL（読み取り不可）", "FAIL (cannot decode)", "誤り訂正", "error correction"]) {
+    assert.ok(results.includes(text), text);
+  }
+  const samples = [...exercise.matchAll(/<img [^>]*src="\.\/assets\/discover\/(qr-[a-z]+\.png)"[^>]*>/g)];
+  assert.equal(samples.length, 3);
+  for (const [img] of samples) {
+    assert.match(img, /data-alt-ja="[^"]+"/);
+    assert.match(img, /data-alt-en="[^"]+"/);
+  }
+  const images = samples.map(([, file]) => fs.readFileSync(path.join(ROOT, "assets/discover", file)).toString("base64"));
+  assert.equal(new Set(images).size, 3);
 });
