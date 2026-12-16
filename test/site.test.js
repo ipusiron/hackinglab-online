@@ -815,6 +815,15 @@ test("H34: ヘッダーを固定するのは広くて高い画面だけ。狭い
   assert.ok(small && normal && Number(small) < Number(normal), "480px 未満で題字を小さくしていない");
 });
 
+test("H35c: フッターは高さの違う項目を行ごとに中央にそろえ、新着リンクは折り返しても左端をそろえる", () => {
+  const footer = bodyOf(".footer-inner");
+  assert.match(footer, /align-items:\s*center/);
+  assert.match(footer, /flex-wrap:\s*wrap/);
+  const updates = bodyOf("#updates-link");
+  assert.match(updates, /min-height:\s*2\.75rem/);
+  assert.doesNotMatch(updates, /margin-(?:inline-start|left):/);
+});
+
 test("H35: 狭い画面（767px まで）と指で操作する端末では、ヘッダー・タブ・カード・ダッシュボード・フッターの押せる部品を 44px（2.75rem）以上にし、「?」の丸の指定より後ろに書く。ヘルプの「×」はどの幅でも 44px", () => {
   const blocks = mediaBlocks(/max-width:\s*767\.98px\),\s*\(pointer:\s*coarse/);
   assert.equal(blocks.length, 1, "@media (max-width: 767.98px), (pointer: coarse) が1つでない（マウスで使う 768px 以上の画面は今の大きさのまま）");

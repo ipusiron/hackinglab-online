@@ -1132,7 +1132,6 @@ html[lang="en"] #lang-en {
 .tool-preparation { margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.6; }
 .tool-preparation p { margin: 0.35rem 0; }
 .selection-print-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 0.65rem; overflow-wrap: anywhere; }
-#updates-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-inline-start: 0.5rem; }
 #help-report summary, #help-report > a { min-height: 2.75rem; padding-block: 0.6rem; }
 #help-report > a { display: inline-flex; align-items: center; }
 
@@ -1583,12 +1582,17 @@ html[lang="en"] #lang-en {
   margin: 0 auto;
   padding: 0.75rem 1rem;
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
   justify-content: space-between;
   font-size: 0.8rem;
   color: var(--text-muted);
 }
+
+/* 次の行に回った「新着・改良を見る」の左に余白を残さない。 */
+#last-updated-value { margin-inline-end: 0.5rem; }
+#updates-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 /* --------------------------------
  * ヘルプモーダル（hidden対応）
