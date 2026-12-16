@@ -581,11 +581,6 @@ html[lang="en"] #lang-en {
  * ================================ */
 
 .start-guide {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  column-gap: 1rem;
   margin-bottom: 1rem;
   padding: 0.3rem 0.875rem;
   background-color: var(--surface-bg);
@@ -593,15 +588,21 @@ html[lang="en"] #lang-en {
   border-radius: 0.75rem;
   overflow-wrap: anywhere;
 }
-.start-discover {
-  display: flex;
-  flex-wrap: wrap;
+
+/* Both experiments stay above the disclosure, including when it opens. */
+.start-experiments {
+  display: grid;
   align-items: center;
   column-gap: 0.75rem;
-  margin: 0;
   font-size: 0.875rem;
   color: var(--text-detail);
 }
+.start-experiments strong { padding-block: 0.25rem; }
+@media (max-width: 23rem) {
+  #search-row { margin-block: 0.5rem; }
+  .start-guide { padding-block: 0; margin-bottom: 0.5rem; }
+}
+.start-discover, .start-compare { margin: 0; min-width: 0; }
 .start-discover a, .start-compare a {
   display: inline-flex;
   align-items: center;
@@ -612,9 +613,20 @@ html[lang="en"] #lang-en {
   font-weight: 600;
   font-size: 0.9375rem;
 }
-.start-compare { margin: 0 0 0.25rem; }
+@media (min-width: 23rem) {
+  .start-experiments { grid-template-columns: max-content minmax(0, 1fr); }
+  .start-compare { grid-column: 2; }
+}
+@media (min-width: 38rem) {
+  .start-experiments {
+    grid-template-columns: max-content auto auto;
+    justify-content: start;
+    column-gap: 1.25rem;
+  }
+  .start-compare { grid-column: auto; }
+}
 
-#start-here { min-width: 0; }
+#start-here { border-top: 1px solid var(--border); }
 #start-here > summary {
   min-height: 2.75rem;
   align-content: center;
@@ -623,15 +635,6 @@ html[lang="en"] #lang-en {
   cursor: pointer;
 }
 .start-here-body { padding-block: 0.25rem 0.5rem; }
-@media (max-width: 47.99rem) {
-  #start-here { flex-basis: 100%; border-top: 1px solid var(--border); }
-}
-html.js-ready #start-here[open],
-html[data-start="open"]:not(.js-ready) #start-here[open] {
-  flex-basis: 100%;
-  border-top: 1px solid var(--border);
-}
-
 /* 初回は画面幅を問わず閉じる。保存された「開く」とJSなしの場合だけ先に中身を見せる。
    main.js が届かないときは、従来通り25秒後に案内とリンクを利用できるようにする。 */
 @media (scripting: enabled) {
@@ -657,13 +660,6 @@ html[data-start="open"]:not(.js-ready) #start-here[open] {
     overflow: visible;
     visibility: visible;
   }
-}
-
-.start-here-lead {
-  margin: 0.2rem 0 0.5rem;
-  font-size: 0.9rem;
-  color: var(--text-detail);
-  line-height: 1.5;
 }
 
 .start-here-entries {
@@ -1710,7 +1706,6 @@ html.help-open.keep-gutter {
 /* 押しても動かない部品を出さない：言語の切り替え（JA・EN）とヘルプ（?）、タブ（ツール一覧・学習ダッシュボード）、
    絞り込み欄。一覧も JS が描くので、読み込み中のための高さも、一覧のための1画面分の高さも取らない */
 @media (scripting: none) {
-  #start-here[open] { flex-basis: 100%; }
   .header-controls,
   #tab-nav,
   #search-row,
@@ -2011,8 +2006,8 @@ body { padding-bottom: var(--storage-notice-h, 0px); }
 .book-banner-badge + .book-banner-badge { margin-left: 0.4rem; }
 html[data-filter-start="closed"]:not(.js-ready) #tool-filters { display: none; }
 
-.start-here-body h2 { font-size: 1.05rem; margin: 1rem 0 0.6rem; }
-.start-basic, .start-first-tools, #start-books-panel { overflow-wrap: anywhere; }
+#start-books-heading { font-size: 1.05rem; margin: 1rem 0 0.6rem; }
+.start-first-tools, #start-books-panel { overflow-wrap: anywhere; }
 .start-here-entries button, .start-demo, #start-book-links a {
   display: inline-flex;
   align-items: center;
@@ -2030,7 +2025,11 @@ html[data-filter-start="closed"]:not(.js-ready) #tool-filters { display: none; }
 }
 .start-here-entries button { justify-content: center; cursor: pointer; }
 @media (max-width: 27rem) {
-  .start-here-entries button { flex: 1 1 auto; }
+  .start-here-entries button {
+    flex: 1 1 auto;
+    font-size: 0.875rem;
+    padding-inline: 0.25rem;
+  }
 }
 .start-here-entries button:disabled, .start-demo[aria-disabled="true"] { opacity: 0.65; cursor: default; }
 #start-book-links a[aria-current="true"] {
@@ -2053,6 +2052,13 @@ html[data-filter-start="closed"]:not(.js-ready) #tool-filters { display: none; }
   max-width: 100%;
   margin-block: 0.75rem;
 }
+@media (min-width: 32rem) {
+  .start-genre-control {
+    grid-template-columns: max-content minmax(0, 20rem);
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
 .start-genre-control label { font-weight: 500; }
 #start-genre {
   width: 100%;
@@ -2068,7 +2074,21 @@ html[data-filter-start="closed"]:not(.js-ready) #tool-filters { display: none; }
   font-size: 1rem;
 }
 #start-genre option { background: var(--field-bg); color: var(--text); }
+/* A narrow or magnified select can clip its value. Keep a wrapping copy
+   then, and only announce it when the selected topic already fits. */
+#start-first-panel { container-type: inline-size; }
 .start-genre-status { margin-block: 0.5rem; overflow-wrap: anywhere; }
+@container (min-width: 16em) {
+  .start-genre-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 .start-first-tools { padding-inline-start: 1.5rem; }
 .start-first-tools[hidden] { display: none; }
 .start-first-tools li { margin-block: 1rem; }

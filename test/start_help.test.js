@@ -130,7 +130,7 @@ test("SH3: every starter group has three public catalog links in order, in both 
     for (const [group, ids] of Object.entries(starterGroups)) {
       chooseGenre(p,group);
       const label=el(p,"start-genre").options.find(o=>o.value===group).textContent;
-      assert.ok(el(p,"start-genre-status").textContent.includes(label),"Full selected topic is missing from the visible text");
+      assert.ok(el(p,"start-genre-status").textContent.includes(label),"Full selected topic is missing from the live region");
       assert.deepEqual(visibleDemos(p).map(a=>a.dataset.toolId),ids);
       assert.equal(p.document.querySelectorAll(".start-first-tools").filter(list=>!list.hidden).length,1);
       for (const link of visibleDemos(p)) { const tool=data.tools.find(t=>t.id===link.dataset.toolId);
@@ -266,7 +266,7 @@ test("SH11: help has nine ordered sections, retains progress/storage deep links,
   assert.deepEqual(dialog.querySelectorAll("h3").map(n=>n.id),["help-usage","help-stuck","help-progress","help-later","help-storage","help-list","help-keyboard","help-approach","help-admin"]);
   el(p,"help-button").focus();el(p,"help-button").click(); assert.equal(el(p,"help-modal").hidden,false);assert.equal(p.document.activeElement,el(p,"help-body"));
   p.document.dispatch("keydown",{key:"Escape"});assert.equal(el(p,"help-modal").hidden,true);assert.equal(p.document.activeElement,el(p,"help-button"));
-  assert.match(el(p,"help-storage").closest("section").textContent,/click, tap, or type/);assert.match(el(p,"help-storage").closest("section").textContent,/More experiments, picks and books.*open or closed/);
+  assert.match(el(p,"help-storage").closest("section").textContent,/click, tap, or type/);assert.match(el(p,"help-storage").closest("section").textContent,/Picks and books.*open or closed/);
   assert.match(el(p,"help-approach").closest("section").textContent,/Most tools live on GitHub Pages/);
   assert.match(el(p,"help-list").closest("section").textContent,/They do not show a learning order/);
 });
@@ -402,7 +402,7 @@ test("SH17: genre selection preserves focused select, open panel, list filters, 
 test("SH18: genre and demo focus survive language and panel changes, and a fresh visit restores the saved genre", async () => {
   const p=await runPage(), select=el(p,"start-genre");
   el(p,"start-here").open=true;
-  assert.match(el(p,"start-genre-status").textContent,/おすすめ（分野横断）/);
+  assert.match(el(p,"start-genre-status").textContent,/分野横断/);
   assert.equal(el(p,"start-genre-status").classList.contains("visually-hidden"),false);
   select.focus();chooseGenre(p,"physical");
   assert.equal(p.values.get("hlo_start_here"),"closed");assert.equal(el(p,"start-here").open,true);

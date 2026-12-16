@@ -867,7 +867,7 @@ function setupStaticUI() {
 // Keep controls and focused links across language changes.
 let startBooksSource = null;
 const START_GENRES = {
-  recommended: ["おすすめ（分野横断）", "Recommended (mixed topics)"],
+  recommended: ["分野横断", "Mixed topics"],
   crypto: ["暗号", "Cryptography"],
   web: ["Web", "Web"],
   physical: ["物理的セキュリティ", "Physical security"],
@@ -889,7 +889,7 @@ function updateStartGenre() {
   document.querySelectorAll(".start-first-tools[data-start-genre]").forEach((list) => {
     list.hidden = list.dataset.startGenre !== startGenre;
   });
-  // Keep the full selection readable when the native select clips long text.
+  // Announce every choice and repeat it visually when a narrow select may clip it.
   const label = START_GENRES[startGenre][currentLang === "ja" ? 0 : 1];
   const message = currentLang === "ja" ? `${label}の3本` : `3 tools: ${label}`;
   const status = document.getElementById("start-genre-status");
