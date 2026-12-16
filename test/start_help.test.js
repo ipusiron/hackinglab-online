@@ -59,59 +59,55 @@ test("starter progress hides during loading and preserves effective failed write
   p.evaluate('setLoadState("error")');assert.ok(starterProgress(p).every(n=>n.hidden));
 });
 
-test("SH1: initial and saved Start decisions stay independent of the visit-local first panel", async () => {
+test("SH1: the recommendation disclosure restores only an explicit preference", async () => {
   for (const [width, search, saved, open] of [[1280,"",null,false],[320,"",null,false],[1280,"","open",true],[1280,"?book=genai-crypto","open",false],[1280,"?book=genai-crypto",null,false],[1280,"?tools=3,8",null,false],[320,"","open",true],[1280,"","closed",false]]) {
     const p=await runPage({width,search,storedValues:saved ? {hlo_start_here:saved}: {}});
-    assert.equal(el(p,"start-here").open,open);
-    assert.equal(el(p,"start-first-panel").hidden,false); assert.equal(el(p,"start-books-panel").hidden,true);
+    assert.equal(el(p,"start-here").hidden,!open);
+    assert.equal(el(p,"start-first-button").getAttribute("aria-expanded"),String(open));
+    assert.equal(el(p,"start-first-panel").hidden,!open); assert.equal(el(p,"start-books-panel").hidden,true);
     assert.equal(p.values.get("hlo_start_here"),saved || undefined);
   }
 });
 
 test("SH2: panel choice keeps the current Start open, URL/history and focused controls; language keeps chosen panel", async () => {
   const time=clock(), p=await runPage({clock:time}); const href=p.context.location.href, length=p.context.history.length;
-  const summary=el(p,"start-here").querySelector("summary");
-  summary.click(); await time.advance(0,p);
+  el(p,"start-first-button").click(); await time.advance(0,p);
+  assert.equal(p.values.get("hlo_start_here"),"open");
   const book=el(p,"start-books-button"); book.focus(); book.click();
   assert.equal(el(p,"start-first-heading").parentElement,el(p,"start-first-panel"));
-  assert.equal(el(p,"start-here").open,true); assert.equal(el(p,"start-first-panel").hidden,true); assert.equal(el(p,"start-books-panel").hidden,false);
+  assert.equal(el(p,"start-here").hidden,false); assert.equal(el(p,"start-first-panel").hidden,true); assert.equal(el(p,"start-books-panel").hidden,false);
   assert.equal(book.getAttribute("aria-expanded"),"true"); assert.equal(p.document.activeElement,book);
-  assert.equal(p.values.get("hlo_start_here"),"open");
+  assert.equal(p.values.get("hlo_start_here"),"closed");
   const bookLinks=el(p,"start-book-links").querySelectorAll("a"); bookLinks[0].focus(); p.evaluate('currentLang="en"; updateLanguageUI()');
   assert.deepEqual(el(p,"start-book-links").querySelectorAll("a"),bookLinks); assert.equal(p.document.activeElement,bookLinks[0]);
   assert.equal(el(p,"start-books-panel").hidden,false);
   const first=el(p,"start-first-button"); first.focus(); first.click();
   assert.equal(el(p,"start-first-panel").hidden,false); assert.equal(el(p,"start-books-panel").hidden,true);
   assert.equal(p.document.activeElement,first); assert.equal(p.context.location.href,href); assert.equal(p.context.history.length,length);
-  summary.click(); await time.advance(0,p);
+  first.click(); await time.advance(0,p);
+  assert.equal(el(p,"start-here").hidden,true);
   assert.equal(p.values.get("hlo_start_here"),"closed");
 });
 
-test("Start entry selection includes all tools, closes both guides and survives language changes", async () => {
+test("Direct choices are exclusive, toggle closed and preserve genre, links, focus and history", async () => {
   const p=await runPage(), demos=links(p);
-  el(p,"start-here").open=true;
-  const selected = name => {
-    for (const item of ["first", "books", "all"]) {
-      const button=el(p,`start-${item}-button`);
-      assert.equal(button.getAttribute("aria-pressed"),String(item===name));
-      if(item!=="all") {
-        assert.equal(button.getAttribute("aria-expanded"),String(item===name));
-        assert.equal(el(p,`start-${item}-panel`).hidden,item!==name);
-      } else assert.equal(button.hasAttribute("aria-expanded"),false);
-    }
-  };
-  selected("first"); chooseGenre(p,"web");
   const href=p.context.location.href, length=p.context.history.length;
-  for (const name of ["all", "all", "first", "books", "all", "books", "first"]) {
-    const button=el(p,`start-${name}-button`); button.focus();button.click();
-    selected(name);
+  assert.equal(el(p,"start-all-button").hidden,true);
+  for (const [name,shown] of [["first","first"], ["books","books"], ["books",""], ["first","first"], ["first",""]]) {
+    const button=el(p,"start-"+name+"-button");
+    button.focus();button.click();
     assert.equal(p.document.activeElement,button);
-    assert.equal(el(p,"start-here").open,true);
+    if (shown==="first") chooseGenre(p,"web");
+    for (const language of ["en","ja"]) {
+      el(p,"lang-"+language).click();
+      assert.equal(el(p,"start-here").hidden,!shown);
+      for (const item of ["first","books"]) {
+        assert.equal(el(p,"start-"+item+"-button").getAttribute("aria-expanded"),String(item===shown));
+        assert.equal(el(p,"start-"+item+"-panel").hidden,item!==shown);
+      }
+    }
     assert.equal(p.context.location.href,href);assert.equal(p.context.history.length,length);
     assert.equal(el(p,"start-genre").value,"web");assert.deepEqual(links(p),demos);
-    for(const language of ["en","ja"]) {
-      el(p,`lang-${language}`).click();selected(name);
-    }
   }
   assert.equal(p.values.get("hlo_start_genre"),"web");
   assert.equal(p.values.get("hlo_start_here"),"closed");
@@ -152,8 +148,8 @@ test("SH4: loading and required failure disable entries and remove demo navigati
   for (const b of buttons(pending)) assert.equal(b.disabled,true);
   for (const a of links(pending)) { assert.equal(a.hasAttribute("href"),false); assert.equal(a.dispatch("click").defaultPrevented,true); }
   el(pending,"start-all-button").dispatch("click"); assert.equal(pending.context.history.length,1);
-  assert.equal(el(pending,"start-first-button").getAttribute("aria-pressed"),"true");
-  assert.equal(el(pending,"start-all-button").getAttribute("aria-pressed"),"false");
+  assert.equal(el(pending,"start-first-button").getAttribute("aria-expanded"),"false");
+  assert.equal(el(pending,"start-all-button").hidden,true);
   await pending.releaseData(); for (const b of buttons(pending)) assert.equal(b.disabled,false);
   assert.equal(el(pending,"start-genre").disabled,false);
   const p=await runPage({allowLoadFailure:true,fetchResponse(name,_,attempt) { if(name==="data/tools.json"&&attempt===1)return {ok:false,status:503}; }});
@@ -176,7 +172,7 @@ test("SH5: optional book failure cannot disable the first three or all-tools nav
     for(const [group,ids] of Object.entries(starterGroups)) { chooseGenre(p,group);assert.deepEqual(visibleDemos(p).map(a=>a.dataset.toolId),ids); }
     assert.equal(links(p).every(a=>a.hasAttribute("href")),true);
     el(p,"start-all-button").click(); assert.equal(el(p,"filter-search-input").value,"");
-    assert.equal(el(p,"start-all-button").getAttribute("aria-pressed"),"true");
+    assert.equal(el(p,"start-all-button").hidden,true);
     assert.equal(el(p,"start-first-panel").hidden,true);assert.equal(el(p,"start-books-panel").hidden,true);
     assert.equal(el(p,"tool-list").querySelectorAll(".tool-card").length,tools.filter(t=>t.hub!==false).length);
   }
@@ -207,7 +203,6 @@ test("SH7: book links use all existing short names, language-safe URLs and modif
 
 test("Book shortcuts mark only the current book and keep links through language, history and clear", async () => {
   const p = await runPage({ search: "?book=" + books[0].slug });
-  el(p,"start-here").open = true;
   el(p,"start-books-button").click();
   const list = el(p,"start-book-links"), links = list.querySelectorAll("a");
   const check = index => {
@@ -231,11 +226,11 @@ test("Book shortcuts mark only the current book and keep links through language,
 
 test("SH8: all-tools clears book/category/search/progress/set/hash with one push and Back restores the preceding view", async () => {
   for(const search of ["?book=genai-crypto&cat=classic-crypto&q=day003&lang=en","?tools=3,8&lang=en#day003"]) {
-    const p=await runPage({search}); el(p,"start-here").open=true;
+    const p=await runPage({search}); el(p,"start-first-button").click();
     const progress=el(p,"filter-progress");progress.value="0";progress.dispatch("change");
     const before=p.context.location.href,length=p.context.history.length,all=el(p,"start-all-button"); all.focus();all.click();
     assert.equal(p.context.history.length,length+1); assert.equal(p.context.location.search,"?lang=en");assert.equal(p.context.location.hash,"");
-    assert.equal(el(p,"filter-book").value,"");assert.equal(progress.value,"all"); assert.equal(p.document.activeElement,all);assert.equal(el(p,"start-here").open,true);
+    assert.equal(el(p,"filter-book").value,"");assert.equal(progress.value,"all"); assert.equal(p.document.activeElement,el(p,"start-first-button"));assert.equal(el(p,"start-here").hidden,true);
     await p.back(); assert.equal(p.context.location.href,before);
   }
 });
@@ -266,7 +261,7 @@ test("SH11: help has nine ordered sections, retains progress/storage deep links,
   assert.deepEqual(dialog.querySelectorAll("h3").map(n=>n.id),["help-usage","help-stuck","help-progress","help-later","help-storage","help-list","help-keyboard","help-approach","help-admin"]);
   el(p,"help-button").focus();el(p,"help-button").click(); assert.equal(el(p,"help-modal").hidden,false);assert.equal(p.document.activeElement,el(p,"help-body"));
   p.document.dispatch("keydown",{key:"Escape"});assert.equal(el(p,"help-modal").hidden,true);assert.equal(p.document.activeElement,el(p,"help-button"));
-  assert.match(el(p,"help-storage").closest("section").textContent,/click, tap, or type/);assert.match(el(p,"help-storage").closest("section").textContent,/Picks and books.*open or closed/);
+  assert.match(el(p,"help-storage").closest("section").textContent,/click, tap, or type/);assert.match(el(p,"help-storage").closest("section").textContent,/Author’s top 3.*open or closed/);
   assert.match(el(p,"help-approach").closest("section").textContent,/Most tools live on GitHub Pages/);
   assert.match(el(p,"help-list").closest("section").textContent,/They do not show a learning order/);
 });
@@ -296,7 +291,7 @@ test("SH13: all-tools Forward restores cleared non-URL progress even when no scr
   assert.equal(p.context.location.href,allHref);assert.equal(p.context.history.length,length+1);
   assert.equal(progress.value,"all");assert.equal(el(p,"filter-book").value,"");assert.equal(el(p,"filter-search-input").value,"");
   assert.equal(el(p,"tool-list").querySelectorAll(".tool-card").length,tools.filter(t=>t.hub!==false).length);
-  assert.equal(p.document.activeElement,all);
+  assert.equal(p.document.activeElement,el(p,"start-first-button"));
 });
 
 
@@ -376,7 +371,7 @@ test("SH16: reopening help resets its body scroll and every close path restores 
 
 test("SH17: genre selection preserves focused select, open panel, list filters, URL, history and stored records", async () => {
   const p=await runPage({search:"?book=genai-crypto&cat=classic-crypto&q=day003",storedValues:{hlo_start_here:"open",later_day003:"1",progress_caesar:"2"}});
-  el(p,"start-here").open=true;
+  el(p,"start-first-button").click();
   const progress=el(p,"filter-progress");progress.value="0";progress.dispatch("change");
   const later=el(p,"filter-later");later.checked=true;later.dispatch("change");
   const href=p.context.location.href, history=p.context.history.length, disk=[...p.values];
@@ -386,7 +381,7 @@ test("SH17: genre selection preserves focused select, open panel, list filters, 
   assert.ok(p.document.querySelector('label[for="start-genre"]'));
   for(const group of Object.keys(starterGroups)) {
     select.focus();chooseGenre(p,group);
-    assert.equal(p.document.activeElement,select);assert.equal(el(p,"start-here").open,true);
+    assert.equal(p.document.activeElement,select);assert.equal(el(p,"start-here").hidden,false);
     assert.equal(el(p,"start-first-panel").hidden,false);assert.equal(el(p,"start-books-panel").hidden,true);
     assert.equal(p.context.location.href,href);assert.equal(p.context.history.length,history);
     assert.equal(p.evaluate("JSON.stringify(filters)"),fields);assert.deepEqual(el(p,"tool-list").children,cards);
@@ -401,11 +396,11 @@ test("SH17: genre selection preserves focused select, open panel, list filters, 
 
 test("SH18: genre and demo focus survive language and panel changes, and a fresh visit restores the saved genre", async () => {
   const p=await runPage(), select=el(p,"start-genre");
-  el(p,"start-here").open=true;
+  el(p,"start-first-button").click();
   assert.match(el(p,"start-genre-status").textContent,/分野横断/);
   assert.equal(el(p,"start-genre-status").classList.contains("visually-hidden"),false);
   select.focus();chooseGenre(p,"physical");
-  assert.equal(p.values.get("hlo_start_here"),"closed");assert.equal(el(p,"start-here").open,true);
+  assert.equal(p.values.get("hlo_start_here"),"open");assert.equal(el(p,"start-here").hidden,false);
   assert.deepEqual([...p.values.keys()],["hlo_start_here","hlo_start_genre"]);
   assert.equal(el(p,"start-genre-status").getAttribute("aria-live"),"polite");
   assert.match(el(p,"start-genre-status").textContent,/物理的セキュリティ/);
@@ -425,7 +420,7 @@ test("SH19: only the five saved genres restore, without rewriting storage or ove
     const expected=Object.hasOwn(starterGroups,saved) ? saved : "recommended";
     assert.equal(el(p,"start-genre").value,expected);
     assert.deepEqual(visibleDemos(p).map(a=>a.dataset.toolId),starterGroups[expected]);
-    assert.equal(el(p,"start-here").open,false);
+    assert.equal(el(p,"start-here").hidden,true);
     assert.equal(p.values.get("hlo_start_genre"),saved);assert.equal(p.storageCalls.write,0);
   }
 });
@@ -469,6 +464,7 @@ for(const language of ["ja","en"]) {
   test(`SH23 ${language}: all fifteen named progress links reach the native control without changing records`, async () => {
     const tool=tools.find(t=>t.id==="day003");
     const p=await runPage({search:`?lang=${language}`,storedValues:{[`progress_${tool.slug}`]:"2",later_day003:"1"}});
+    el(p,"start-first-button").click();
     const nodes=starterProgress(p),ids=nodes.map(link=>link.id),records=recordValues(p);
     assert.equal(nodes.length,15);assert.equal(new Set(ids).size,15);
     for(const [group,toolIds] of Object.entries(starterGroups)) {
@@ -498,6 +494,7 @@ for(const language of ["ja","en"]) {
     assert.ok(id,"Fixture needs a starter that occurs in multiple chapters");
     const tool=tools.find(t=>t.id===id),cat=tool.category_ids[0];
     const p=await runPage({search:`?lang=${language}&book=${book.slug}&cat=${cat}&q=${id}`,storedValues:{[`progress_${tool.slug}`]:"2",[`later_${id}`]:"1"}});
+    el(p,"start-first-button").click();
     chooseGenre(p,"crypto");
     const filter=el(p,"filter-progress");filter.value="2";filter.dispatch("change");
     const later=el(p,"filter-later");later.checked=true;later.dispatch("change");
@@ -515,7 +512,7 @@ for(const language of ["ja","en"]) {
 test("SH25: progress navigation clears only conflicts; Back restores every condition and the originating duplicate link", async () => {
   const tool=tools.find(t=>t.id==="day050"),cat=tool.category_ids[0];
   const p=await runPage({search:`?book=genai-crypto&cat=${cat}&q=no-starter-can-match-this&lang=en`,storedValues:{progress_caesar:"2",later_day003:"1"}});
-  el(p,"start-here").open=true;chooseGenre(p,"physical");
+  el(p,"start-first-button").click();chooseGenre(p,"physical");
   const progress=el(p,"filter-progress");progress.value="3";progress.dispatch("change");
   const later=el(p,"filter-later");later.checked=true;later.dispatch("change");
   const link=progressLink(p,"physical",tool.id),before=p.context.location.href,length=p.context.history.length,records=recordValues(p);
@@ -543,7 +540,7 @@ test("SH25: progress navigation clears only conflicts; Back restores every condi
 
 test("SH26: ordinary hashes keep heading focus; repeated progress activation focuses the control without another history entry", async () => {
   const p=await runPage({search:"?lang=en#day003"}),link=progressLink(p,"recommended","day003"),records=recordValues(p);
-  el(p,"start-here").open=true;
+  el(p,"start-first-button").click();
   assert.equal(p.document.activeElement,el(p,"day003").querySelector(".tool-title"));
   const length=p.context.history.length;
   for(const fields of [{},{detail:0},{}]) {
@@ -559,7 +556,7 @@ test("SH26: ordinary hashes keep heading focus; repeated progress activation foc
 
 test("SH27: progress links preserve native modified/middle activation and respect an already cancelled click", async () => {
   const p=await runPage({search:"?q=day008"}),link=progressLink(p,"recommended","day003");
-  el(p,"start-here").open=true;
+  el(p,"start-first-button").click();
   const href=p.context.location.href,length=p.context.history.length,records=recordValues(p),writes=p.storageCalls.write;
   el(p,"filter-search-input").focus();const focused=p.document.activeElement;
   for(const fields of [{ctrlKey:true},{metaKey:true},{shiftKey:true},{altKey:true},{button:1},{defaultPrevented:true}]) {
@@ -579,12 +576,12 @@ test("SH28: loading and nonpublic starters cannot navigate; retry reuses the sam
   assert.ok(failedNodes.every(link=>link.hidden&&!link.hasAttribute("href")));
   for(const link of failedNodes)assert.equal(link.dispatch("click").defaultPrevented,true);
   el(failed,"retry-data").click();await failed.flush();assert.deepEqual(starterProgress(failed),failedNodes);
-  el(failed,"start-here").open=true;
+  el(failed,"start-first-button").click();
   await activateProgressLink(failed,failedNodes[0]);assert.equal(failed.document.activeElement,progressControl(failed,failedNodes[0].dataset.toolId));
   const data=JSON.parse(read("data/tools.json"));
   data.tools=data.tools.filter(t=>t.id!=="day003");data.tools.find(t=>t.id==="day050").hub=false;data.tools.find(t=>t.id==="day077").demo_url="";
   const p=await runPage({dataOverrides:{"data/tools.json":data}});
-  el(p,"start-here").open=true;
+  el(p,"start-first-button").click();
   for(const id of ["day003","day050"])for(const link of starterProgress(p).filter(link=>link.dataset.toolId===id)) {
     assert.equal(link.hidden,true);assert.equal(link.hasAttribute("href"),false);assert.equal(link.dispatch("click").defaultPrevented,true);
   }
@@ -594,7 +591,7 @@ test("SH28: loading and nonpublic starters cannot navigate; retry reuses the sam
 
 test("SH29: progress links preserve node identity and focused source across language, storage and record import", async () => {
   const tool=tools.find(t=>t.id==="day003"),p=await runPage({search:"?q=day003",confirmResult:true});
-  el(p,"start-here").open=true;
+  el(p,"start-first-button").click();
   const nodes=starterProgress(p),link=progressLink(p,"recommended",tool.id),control=progressControl(p,tool.id);
   chooseProgress(control,1);link.focus();el(p,"lang-en").click();
   assert.equal(p.document.activeElement,link);assert.deepEqual(starterProgress(p),nodes);
@@ -616,7 +613,7 @@ test("SH29: progress links preserve node identity and focused source across lang
 
 test("SH30: a starter inside a shared set keeps its order; an outside starter leaves the set and Back restores it", async () => {
   const p=await runPage({search:"?tools=8,3&lang=en"}),records=recordValues(p);
-  el(p,"start-here").open=true;
+  el(p,"start-first-button").click();
   const inside=progressLink(p,"recommended","day003");
   await activateProgressLink(p,inside);
   assert.deepEqual(p.document.querySelectorAll(".tool-card").map(card=>card.dataset.toolId),["day008","day003"]);
@@ -632,7 +629,7 @@ test("SH30: a starter inside a shared set keeps its order; an outside starter le
 
 test("SH31: progress activation waits for rapid category cancellation and keeps a single restorable destination", async () => {
   const p=await runPage({search:"?lang=en",storedValues:{progress_caesar:"2",later_day008:"1"}}),records=recordValues(p);
-  el(p,"start-here").open=true;
+  el(p,"start-first-button").click();
   const progress=el(p,"filter-progress");progress.value="3";progress.dispatch("change");
   const category=el(p,"filter-category"),link=progressLink(p,"recommended","day003");
   category.value="authentication";category.dispatch("change");
@@ -651,7 +648,7 @@ test("SH31: progress activation waits for rapid category cancellation and keeps 
 test("SH32: a queued progress activation yields to later keyboard, pointer or wheel interaction", async () => {
   for(const action of ["keydown","pointerdown","wheel"]) {
     const p=await runPage(),records=recordValues(p),category=el(p,"filter-category"),link=progressLink(p,"recommended","day003");
-    el(p,"start-here").open=true;
+    el(p,"start-first-button").click();
     category.value="authentication";category.dispatch("change");
     category.value="";category.dispatch("change");
     assert.ok(p.evaluate("!!droppingPush"));assert.equal(link.dispatch("click").defaultPrevented,true);
@@ -667,7 +664,7 @@ test("SH32: a queued progress activation yields to later keyboard, pointer or wh
 
 test("SH33: clearing a conflicting search retains post-layout correction and saves the final progress-control location", async () => {
   const p=await runPage({search:"?q=no-starter-can-match-this&lang=en"}),records=recordValues(p);
-  el(p,"start-here").open=true;const link=progressLink(p,"recommended","day003");
+  el(p,"start-first-button").click();const link=progressLink(p,"recommended","day003");
   const before=p.document.scrollCalls?.length || 0;
   assert.equal(link.dispatch("click").defaultPrevented,true);
   const control=progressControl(p,"day003"),card=control.closest(".tool-card");
@@ -690,7 +687,7 @@ test("SH33: clearing a conflicting search retains post-layout correction and sav
 
 test("SH34: progress-control layout correction yields to later user scrolling or focus changes", async () => {
   for(const action of ["wheel","focus"]) {
-    const p=await runPage({search:"?q=no-starter-can-match-this"});el(p,"start-here").open=true;
+    const p=await runPage({search:"?q=no-starter-can-match-this"});el(p,"start-first-button").click();
     const link=progressLink(p,"recommended","day003");link.dispatch("click");
     const control=progressControl(p,"day003"),card=control.closest(".tool-card"),remove=card.classList.remove;
     control.getBoundingClientRect=()=>({top:-p.context.scrollY,bottom:44-p.context.scrollY});
@@ -711,7 +708,7 @@ for(const language of ["ja","en"]) {
   test(`SH35 ${language}: Forward to a now-excluded progress card preserves filters and offers visible empty-result recovery`, async () => {
     const tool=tools.find(t=>t.id==="day003");
     const p=await runPage({search:`?lang=${language}&book=genai-crypto&cat=classic-crypto&q=day003`,storedValues:{later_day008:"1"}});
-    el(p,"start-here").open=true;chooseGenre(p,"crypto");
+    el(p,"start-first-button").click();chooseGenre(p,"crypto");
     const progress=el(p,"filter-progress");progress.value="0";progress.dispatch("change");
     const source=progressLink(p,"crypto",tool.id),origin=p.context.location.href;
     await activateProgressLink(p,source);
@@ -745,7 +742,7 @@ for(const language of ["ja","en"]) {
 
 async function savedStarterReadingPosition() {
   const timer=clock(),p=await runPage({search:"?q=day077",clock:timer,storedValues:{later_day008:"1"}});
-  el(p,"start-here").open=true;
+  el(p,"start-first-button").click();
   const source=progressLink(p,"recommended","day077"),card=p.document.querySelector(".tool-card"),control=progressControl(p,"day077");
   el(p,"site-header").getBoundingClientRect=()=>({top:0,bottom:80,height:80});
   el(p,"tool-list").getBoundingClientRect=()=>({top:1500-p.context.scrollY});

@@ -167,7 +167,7 @@ test("P10: search precedes one bilingual introduction with both experiments outs
   const html = read("index.html");
   const ids = ['id="search-row"', 'id="filter-search-input"', 'id="search-recovery"', 'id="filter-toggle"',
     'id="tool-filters"', 'class="start-guide"', 'class="start-discover"', 'class="start-compare"',
-    'id="start-here"', 'id="start-first-button"', 'id="tool-list"'];
+    'id="start-first-button"', 'id="start-books-button"', 'id="start-here"', 'id="book-banner"', 'id="tool-list"'];
   let previous = -1;
   for (const id of ids) {
     const at = html.indexOf(id);
@@ -176,7 +176,7 @@ test("P10: search precedes one bilingual introduction with both experiments outs
   }
   const p = await runPage({width: 1366});
   const guide = el(p, "start-here");
-  assert.equal(guide.open, false);
+  assert.equal(guide.hidden, true);
   for (const lang of ["ja", "en"]) {
     for (const [type, path] of [["discover", "discover"], ["compare", "compare"]]) {
       const area = p.document.querySelector(".start-" + type);
@@ -195,13 +195,15 @@ test("P10: search precedes one bilingual introduction with both experiments outs
 
 test("P11: the compact guide and help use the same labels in both languages", async () => {
   const p = await runPage({width: 320});
-  const summary = el(p, "start-here").querySelector("summary");
+  const row = p.document.querySelector(".start-here-entries");
+  assert.equal(el(p,"start-here").querySelector("summary"),null);
   const usage = el(p, "help-usage").closest("section");
-  for (const [lang, title, choice] of [["ja", "おすすめ・書籍から選ぶ", "作者のおすすめ3本"], ["en", "Picks and books", "Author’s top 3"]]) {
+  for (const [lang, title, choice] of [["ja", "探す", "作者のおすすめ3本"], ["en", "Browse", "Author’s top 3"]]) {
     const text = node => node.querySelector(".label-" + lang).textContent.trim();
-    assert.equal(text(summary), title);
+    assert.equal(text(row), title);
     assert.equal(text(el(p, "start-first-button")), choice);
     assert.ok(usage.textContent.includes(title));
+    assert.ok(usage.textContent.includes(text(el(p,"start-books-button"))));
     for (const type of ["discover", "compare"]) {
       const label = p.document.querySelector(".start-" + type).querySelector("a.label-" + lang).textContent.trim();
       assert.ok(usage.textContent.includes(label.replace(/ →$/, "")));

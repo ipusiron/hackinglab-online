@@ -84,11 +84,10 @@ test("RB2: the guide starts closed at every width unless saved open, including b
   const media = cssNoComments.match(/@media \(scripting: enabled\)\s*\{([\s\S]*?)\n\}/);
   assert.ok(media);
   assert.match(media[1], /html:not\(\[data-start="open"\]\):not\(\.js-ready\) #start-here > \.start-here-body\s*\{[^}]*max-height:\s*0[^}]*animation:\s*hlo-unhide\b/);
-  assert.match(media[1], /html:not\(\[data-start="open"\]\):not\(\.js-ready\) #start-here > summary\s*\{[^}]*list-style-type:\s*disclosure-closed/);
-  assert.match(openTag("start-here"), /\sopen[\s>]/, "Keep the links accessible when scripts are disabled");
+  assert.doesNotMatch(openTag("start-here"), /\shidden[\s>]/, "Keep starter text accessible without scripts");
   const s = fnBody("setupStaticUI");
-  assert.match(s, /startHere\.open = document\.documentElement\.getAttribute\("data-start"\) === "open";/);
-  assert.ok(s.indexOf("startHere.open =") < s.indexOf('classList.add("js-ready")'));
+  assert.match(s, /showStartPanel\(document\.documentElement\.getAttribute\("data-start"\) === "open" \? "first" : ""\)/);
+  assert.ok(s.indexOf("showStartPanel(") < s.indexOf('classList.add("js-ready")'));
   assert.match(cssNoComments, /html\[data-filter-start="closed"\]:not\(\.js-ready\) #tool-filters\s*\{\s*display:\s*none/);
   assert.doesNotMatch(cssNoComments, /data-filter-start[^\n{]*#search-row\b/);
 });

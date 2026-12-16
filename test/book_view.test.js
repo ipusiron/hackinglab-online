@@ -214,12 +214,27 @@ test("BV10: tools and single hashes have priority over book notices, including e
   await p.back(); assert.equal(notice(p).hidden, false);
 });
 
-test("BV11: all nine banner links retain their role and new-tab contract, related badges are separate from book type", async () => {
+test("BV11: all banner links retain their role and new-tab contract, related badges are separate from book type", async () => {
   for (const book of books) for (const lang of ["ja","en"]) {
     const p = await runPage({ search: `?book=${book.slug}&lang=${lang}` });
     const link = p.document.querySelector(".book-banner-link");
     assert.equal(link.href, book.url); assert.equal(link.target, "_blank"); assert.match(link.rel, /\bnoopener\b/);
-    assert.equal(link.textContent, book["url_label_"+lang] + (lang === "ja" ? "（新しいタブ）" : " (new tab)"));
+    const label = link.getAttribute("aria-label") || link.textContent;
+    const expected = book.kind === "series" ? book["url_label_"+lang]
+      : book.url_label_ja === "サポートページを開く" ? (lang === "ja" ? "サポート" : "Support")
+      : (lang === "ja" ? "書籍紹介" : "Book details");
+    assert.equal(label, expected + (lang === "ja" ? "（新しいタブ）" : " (new tab)"));
+    assert.ok(link.textContent.includes(expected));
+    const purchase = el(p,"book-banner").querySelector('[data-part="purchase"]');
+    if (book.kind === "book") {
+      assert.ok(purchase);
+      const url = new URL(purchase.href);
+      assert.equal(url.origin + url.pathname + url.search, book.url);
+      assert.match(decodeURIComponent(url.hash), /^#i-\d+:~:text=購入したい方へ,-.+$/);
+      assert.equal(purchase.target, "_blank"); assert.match(purchase.rel, /\bnoopener\b/);
+      assert.ok(purchase.textContent.includes(lang === "ja" ? "購入先を見る" : "Where to buy"));
+      assert.match(purchase.getAttribute("aria-label"), lang === "ja" ? /新しいタブ/ : /new tab/);
+    } else assert.equal(purchase, null);
     const badges = p.document.querySelectorAll(".book-banner-badge");
     assert.equal(badges.length, book.relation === "related" ? 2 : 1);
     if (book.relation === "related") assert.equal(badges[0].textContent, lang === "ja" ? "書籍" : "Book (in Japanese)");
@@ -399,4 +414,19 @@ test("Chapter links count retained cards per section and keep the whole-book tot
   chooseProgress(cards(p)[0].querySelector(".tool-progress-select"), 0);
   assert.ok(stats().every(s => s === "0 in progress · 1 not started"));
   assert.equal(new Set(cards(p).map(c => c.dataset.toolId)).size, 1);
+});
+
+test("BV20: purchase follows the book even with zero results, preserves other filters and ignores unreviewed destinations", async () => {
+  const p = await runPage({search: "?book=genai-crypto&q=no-matching-title"});
+  const purchase = () => el(p,"book-banner").querySelector('[data-part="purchase"]');
+  assert.equal(cards(p).length,0);
+  assert.ok(purchase().href.startsWith(books[0].url + "#"));
+  assert.equal(el(p,"start-all-button").hidden,false);
+  p.document.querySelector(".book-banner-clear").click();
+  assert.equal(purchase(),null);
+  assert.equal(el(p,"filter-search-input").value,"no-matching-title");
+  await p.back();
+  assert.ok(purchase().href.startsWith(books[0].url + "#"));
+  assert.equal(p.evaluate('bookPurchaseUrl({kind:"book",slug:"genai-crypto",url:"https://example.org/"})'),"");
+  assert.equal(p.evaluate('bookPurchaseUrl({kind:"book",slug:"unknown",url:"https://akademeia.info/?page_id=1"})'),"");
 });

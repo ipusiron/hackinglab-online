@@ -110,6 +110,7 @@ test("DF7: Day links clear only a conflicting limit; starter progress lands with
   }
   const starter = visible.find((t) => t.id === "day050"); assert.ok(starter.difficulty > 1);
   const p = await runPage({ search: "?maxDifficulty=1" });
+  el(p, "start-first-button").click();
   const link = el(p, "start-progress-recommended-day050"); link.focus(); link.click(); await p.flush();
   assert.equal(limit(p), null); assert.equal(p.document.activeElement.closest(".tool-card").dataset.toolId, starter.id);
   assert.equal(p.document.activeElement.dataset.part, "progress"); assert.equal(p.values.get(`progress_${starter.slug}`), undefined);

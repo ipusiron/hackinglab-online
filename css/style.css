@@ -589,59 +589,75 @@ html[lang="en"] #lang-en {
   overflow-wrap: anywhere;
 }
 
-/* Both experiments stay above the disclosure, including when it opens. */
-.start-experiments {
+/* Both rows use the same label column. Links navigate, buttons disclose a panel. */
+.start-experiments, .start-here-entries {
   display: grid;
-  align-items: center;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  align-items: start;
   column-gap: 0.75rem;
-  font-size: 0.875rem;
   color: var(--text-detail);
+  font-size: 0.9375rem;
 }
-.start-experiments strong { padding-block: 0.25rem; }
-@media (max-width: 23rem) {
-  #search-row { margin-block: 0.5rem; }
-  .start-guide { padding-block: 0; margin-bottom: 0.5rem; }
+.start-here-entries { border-top: 1px solid var(--border); }
+.start-experiments > strong, .start-here-entries > strong {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.start-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  min-width: 0;
 }
 .start-discover, .start-compare { margin: 0; min-width: 0; }
-.start-discover a, .start-compare a {
+.start-choices a, .start-choices button {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
+  min-width: 44px;
   max-width: 100%;
   color: var(--link);
-  text-underline-offset: 0.2em;
+  font: inherit;
   font-weight: 600;
-  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
-@media (min-width: 23rem) {
-  .start-experiments { grid-template-columns: max-content minmax(0, 1fr); }
-  .start-compare { grid-column: 2; }
-}
-@media (min-width: 38rem) {
-  .start-experiments {
-    grid-template-columns: max-content auto auto;
-    justify-content: start;
-    column-gap: 1.25rem;
-  }
-  .start-compare { grid-column: auto; }
-}
-
-#start-here { border-top: 1px solid var(--border); }
-#start-here > summary {
-  min-height: 2.75rem;
-  align-content: center;
-  font-size: 0.875rem;
-  color: var(--text-detail);
+.start-choices button {
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.start-choices button[aria-expanded]::after {
+  content: "";
+  margin-inline-start: 0.4em;
+  border: 0.32em solid transparent;
+  border-bottom: 0;
+  border-top: 0.45em solid currentColor;
+}
+.start-choices button[aria-expanded="true"] {
+  color: var(--heading);
+  text-decoration-thickness: 0.15em;
+}
+.start-choices button[aria-expanded="true"]::after { transform: rotate(180deg); }
+.start-choices :is(a, button):hover { text-decoration-thickness: 0.15em; }
+@media (max-width: 32rem) {
+  .start-experiments, .start-here-entries { font-size: 0.875rem; column-gap: 0.25rem; }
+  .start-choices { column-gap: 0.875rem; }
+}
+@media (max-width: 23rem) {
+  #search-row { margin-block: 0.5rem; }
+  .start-guide { padding-block: 0; margin-bottom: 0.5rem; }
+  .start-experiments, .start-here-entries { grid-template-columns: minmax(0, 1fr); }
+  .start-experiments > strong, .start-here-entries > strong { min-height: 1.75rem; }
 }
 .start-here-body { padding-block: 0.25rem 0.5rem; }
 /* 初回は画面幅を問わず閉じる。保存された「開く」とJSなしの場合だけ先に中身を見せる。
    main.js が届かないときは、従来通り25秒後に案内とリンクを利用できるようにする。 */
 @media (scripting: enabled) {
-  html:not([data-start="open"]):not(.js-ready) #start-here > summary {
-    list-style-type: disclosure-closed;
-    animation: hlo-unhide-marker 0s linear 25s forwards;
-  }
   html:not([data-start="open"]):not(.js-ready) #start-here > .start-here-body {
     max-height: 0;
     max-width: 0;
@@ -651,7 +667,6 @@ html[lang="en"] #lang-en {
     animation: hlo-unhide 0s linear 25s forwards;
   }
 }
-@keyframes hlo-unhide-marker { to { list-style-type: disclosure-open; } }
 @keyframes hlo-unhide {
   to {
     max-height: none;
@@ -661,14 +676,6 @@ html[lang="en"] #lang-en {
     visibility: visible;
   }
 }
-
-.start-here-entries {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
 
 .start-here-note {
   margin: 0.3rem 0 0;
@@ -740,8 +747,15 @@ html[lang="en"] #lang-en {
 }
 
 .book-banner-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--book-link);
+  font-size: 0.875rem;
+  text-underline-offset: 0.2em;
 }
+.book-banner-link[data-part="purchase"] { font-weight: 700; }
+.book-banner-meta { scroll-margin-block: 0.75rem; }
 
 .book-banner-clear {
   min-width: 44px;
@@ -2006,9 +2020,9 @@ body { padding-bottom: var(--storage-notice-h, 0px); }
 .book-banner-badge + .book-banner-badge { margin-left: 0.4rem; }
 html[data-filter-start="closed"]:not(.js-ready) #tool-filters { display: none; }
 
-#start-books-heading { font-size: 1.05rem; margin: 1rem 0 0.6rem; }
+#start-books-panel > p { margin: 0.5rem 0; font-size: 0.875rem; }
 .start-first-tools, #start-books-panel { overflow-wrap: anywhere; }
-.start-here-entries button, .start-demo, #start-book-links a {
+.start-demo, #start-book-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -2023,28 +2037,15 @@ html[data-filter-start="closed"]:not(.js-ready) #tool-filters { display: none; }
   font: inherit;
   overflow-wrap: anywhere;
 }
-.start-here-entries button { justify-content: center; cursor: pointer; }
-@media (max-width: 27rem) {
-  .start-here-entries button {
-    flex: 1 1 auto;
-    font-size: 0.875rem;
-    padding-inline: 0.25rem;
-  }
-}
-.start-here-entries button:disabled, .start-demo[aria-disabled="true"] { opacity: 0.65; cursor: default; }
+.start-choices button:disabled, .start-demo[aria-disabled="true"] { opacity: 0.65; cursor: default; }
 #start-book-links a[aria-current="true"] {
   text-decoration-thickness: 0.16em;
   text-underline-offset: 0.2em;
-}
-#start-book-links a[aria-current="true"],
-.start-here-entries button[aria-pressed="true"] {
   background: var(--control-selected-bg);
   color: var(--control-selected-text);
 }
-.start-here-entries button[aria-pressed="true"] > span {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
+#start-book-links .project-label { flex-basis: 100%; color: var(--text-detail); font-size: 0.875rem; }
+#start-books-panel:not([hidden]) ~ #record-location:not(.save-failed) { display: none; }
 .start-genre-control {
   display: grid;
   gap: 0.35rem;
@@ -2114,7 +2115,7 @@ html[data-filter-start="closed"]:not(.js-ready) #tool-filters { display: none; }
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-#start-book-links { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
+#start-book-links { margin-block: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
 #start-book-links li { min-width: 0; max-width: 100%; }
 #start-books-panel[hidden], #start-first-panel[hidden] { display: none; }
 
