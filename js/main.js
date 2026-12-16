@@ -1148,17 +1148,18 @@ function setupHelpModal() {
   // 開いたときにフォーカスを持っていた要素（閉じたらそこへ戻す）
   let returnFocusTo = null;
 
-  const openHelp = () => {
-    // マウスで押してもボタンへフォーカスが移らないブラウザー（Safari など）では body になるので、そのときは ? へ戻す
+  const openHelp = (event) => {
+    // Safari などでクリック前の入力欄にフォーカスが残っていても、押したボタンへ戻す。
     const active = document.activeElement;
-    returnFocusTo = active && active !== document.body ? active : helpButton;
+    returnFocusTo = event?.currentTarget || (active && active !== document.body ? active : helpButton);
     helpModal.hidden = false;
     // 開いているあいだは後ろのページを動かさない（css の html.help-open）。
     // スクロールバーが幅を取っていたときだけ、その幅を残して後ろのページが横にずれないようにする（css の keep-gutter）
     const root = document.documentElement;
     root.classList.toggle("keep-gutter", window.innerWidth - root.clientWidth > 1);
     root.classList.add("help-open");
-    // Focus the named scroll region so Arrow/Page keys can read the help immediately.
+    // Keep native scrolling. Only a pointer opening skips the initial body ring.
+    helpBody?.classList.toggle("is-pointer-open", event?.detail > 0 || !!event?.pointerType);
     (helpBody || helpDialog || helpClose)?.focus({ preventScroll: true });
     if (helpBody) helpBody.scrollTop = 0;
   };
@@ -1166,6 +1167,7 @@ function setupHelpModal() {
   const closeHelp = () => {
     if (helpModal.hidden) return;
     helpModal.hidden = true;
+    helpBody?.classList.remove("is-pointer-open");
     document.documentElement.classList.remove("help-open", "keep-gutter");
     const target = isShown(returnFocusTo) && !returnFocusTo.disabled ? returnFocusTo : helpButton;
     returnFocusTo = null;
@@ -1201,6 +1203,7 @@ function setupHelpModal() {
   // Esc で閉じる。Tab / Shift+Tab はダイアログの中で循環させる（aria-modal）
   document.addEventListener("keydown", (e) => {
     if (helpModal.hidden) return;
+    helpBody?.classList.remove("is-pointer-open");
     if (e.key === "Escape" || e.key === "Esc") {
       e.preventDefault();
       closeHelp();
