@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T22:11:59Z",
+  "generated_at": "2026-12-16T22:46:13Z",
   "tools": [
     {
       "id": "day001",
@@ -5969,6 +5969,48 @@
         }
       },
       "added": "2026-12-09"
+    },
+    {
+      "id": "day136",
+      "slug": "master-keying-explorer",
+      "title": "Master Keying Explorer",
+      "subtitle_ja": "マスターキーシステムのシミュレーター",
+      "subtitle_en": "A master key system simulator",
+      "description_ja": "1つの錠前が何本の鍵で開くか、1本の鍵がどの扉まで開けるかがわかる、マスターキーシステムのシミュレーターです。架空の2階建てのホテル（6部屋と共用の入口）で、支配人の鍵・清掃係の鍵・客の鍵を錠前に差し、マスターピンのどの切れ目がシアラインにそろうかを横と正面からの図で確かめられます。鍵をなくしたときに組み直す錠前と作り直す鍵の数を3本で比べたり、配っていない鍵でも扉が開くことを鍵山の高さの全部の組み合わせのます目の表で見たり、マスターキーを設けると鍵違いがなぜ減るのかを順に数えたりできます。25枚の座学カードと24問の確認問題があります。",
+      "description_en": "A master key system simulator: see how many keys open one lock, and how many doors one key opens. In a fictional two-story hotel with six rooms and a shared entrance, put the manager’s, a cleaner’s, or a guest’s key into a lock and watch which break of the master pins lines up with the shear line, from the side and from the front. Compare how many locks must be rekeyed and keys made again when each key is lost, see in a table of every key that keys nobody was given still open doors, and count step by step why master keys leave fewer key differs. It has 25 learning cards and 24 quiz questions.",
+      "category_ja": [
+        "物理的セキュリティ"
+      ],
+      "category_en": [
+        "Physical Security"
+      ],
+      "tags": [
+        "master-key",
+        "master-keying",
+        "pin-tumbler",
+        "lock-mechanism",
+        "physical-security",
+        "access-control",
+        "interactive-learning"
+      ],
+      "category_ids": [
+        "physical-security"
+      ],
+      "difficulty": 2,
+      "repo_url": "https://github.com/ipusiron/master-keying-explorer",
+      "demo_url": "https://ipusiron.github.io/master-keying-explorer/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use"
+        }
+      },
+      "added": "2026-12-17"
     },
     {
       "id": "day137",
