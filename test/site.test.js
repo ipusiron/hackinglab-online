@@ -237,6 +237,12 @@ test("H11: ヘルプを開いているあいだ後ろのページを動かさず
   assert.match(mainJs, /const closeHelp = \(\) => \{[^}]*classList\.remove\("help-open"[,)]/);
 });
 
+test("H11b: only the initial pointer focus on help can defer to the browser, without changing the inset", () => {
+  assert.match(bodyOf(".modal-content :focus:where(:not(.is-pointer-open))"), /outline:\s*3px solid var\(--focus\)/);
+  assert.match(bodyOf(".modal-body:focus"), /outline-offset:\s*-3px/);
+  assert.doesNotMatch(bodyOf(".modal-content :focus"), /outline\s*:/);
+});
+
 test("H12: 強制カラーでも、選ばれたタブと円グラフ・凡例・進捗の棒を見分けられる", () => {
   const forced = mediaBlocks(/forced-colors:\s*active/).map((b) => b.body).join("\n");
   assert.match(forced, /\.tab-button\[aria-selected="true"\]\s*\{[^}]*border-bottom-color:\s*Highlight/);
@@ -263,7 +269,7 @@ test("H13: 動きを減らす設定では、カードとカードのボタンを
 });
 
 test("H14: ヘルプを閉じたら、開く前にフォーカスがなかったとき（マウスで押した Safari など）も ? へフォーカスを戻す", () => {
-  const open = mainJs.match(/const openHelp = \(\) => \{[\s\S]*?\n {2}\};/);
+  const open = mainJs.match(/const openHelp = \(event\) => \{[\s\S]*?\n {2}\};/);
   assert.ok(open, "openHelp がない");
   assert.match(open[0], /returnFocusTo\s*=\s*[^;]*document\.body[^;]*helpButton/);
 });
@@ -272,7 +278,7 @@ test("H15: ヘルプを開いたとき、スクロールバーの幅を残すの
   // いつも残すと、スクロールバーのない短いページで開いたときに後ろのページが横にずれる
   assert.doesNotMatch(bodyOf("html.help-open"), /scrollbar-gutter/);
   assert.match(bodyOf("html.help-open.keep-gutter"), /scrollbar-gutter\s*:\s*stable/);
-  const open = mainJs.match(/const openHelp = \(\) => \{[\s\S]*?\n {2}\};/);
+  const open = mainJs.match(/const openHelp = \(event\) => \{[\s\S]*?\n {2}\};/);
   assert.ok(open, "openHelp がない");
   assert.match(open[0], /classList\.toggle\("keep-gutter",\s*window\.innerWidth\s*-\s*[\w.]+\.clientWidth\s*>\s*1\)/);
   // keep-gutter を付けてから help-open を付ける（スクロールバーが消える前に測る）

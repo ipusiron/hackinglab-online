@@ -295,6 +295,34 @@ test("SH13: all-tools Forward restores cleared non-URL progress even when no scr
 });
 
 
+test("help keeps the reading region focused and restores keyboard cues after a pointer opening", async () => {
+  const p = await runPage();
+  const opener = el(p, "help-button"), body = el(p, "help-body");
+  const pointerOpen = () => body.classList.contains("is-pointer-open");
+  for (const activation of [{ detail: 1 }, { pointerType: "touch" }]) {
+    opener.dispatch("click", activation);
+    assert.equal(p.document.activeElement, body);
+    assert.equal(pointerOpen(), true);
+    assert.equal(p.document.dispatch("keydown", { key: "PageDown" }).defaultPrevented, false);
+    assert.equal(pointerOpen(), false);
+    p.document.dispatch("keydown", { key: "Escape" });
+    assert.equal(p.document.activeElement, opener);
+  }
+  opener.dispatch("click", { detail: 1 });
+  p.document.dispatch("keydown", { key: "Tab", shiftKey: true });
+  assert.equal(p.document.activeElement, el(p, "help-close"));
+  p.document.dispatch("keydown", { key: "Tab" });
+  assert.equal(p.document.activeElement, body);
+  assert.equal(pointerOpen(), false);
+  el(p, "help-close").click();
+  opener.dispatch("click", { detail: 1 });
+  el(p, "help-close").click();
+  assert.equal(pointerOpen(), false);
+  opener.dispatch("click", { detail: 0 });
+  assert.equal(p.document.activeElement, body);
+  assert.equal(pointerOpen(), false);
+});
+
 test("SH14: every modal Tab moves explicitly, even when native Tab would skip links and leave the dialog", async () => {
   const p=await runPage(), dialog=el(p,"help-dialog"), close=el(p,"help-close"), opener=el(p,"help-button");
   opener.focus();opener.click();
