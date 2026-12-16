@@ -18,7 +18,7 @@ def main():
         page.goto((ROOT / "scripts/social-cards.html").as_uri())
         page.evaluate("document.fonts.ready")
         page.locator("img").evaluate_all("images => Promise.all(images.map(image => image.decode()))")
-        for target, name in [("#home-card", "hackinglab-online.png"), ("#discover-card", "discover.png")]:
+        for target, name in [("#home-card", "hackinglab-online.png"), ("#discover-card", "discover.png"), ("#compare-card", "compare.png")]:
             page.locator(target).screenshot(path=str(output / name))
             print(output / name)
         browser.close()

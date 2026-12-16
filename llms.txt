@@ -8,6 +8,7 @@
 - [Home](https://hackinglab.online/): 検索・絞り込み・進捗の記録ができるツール一覧 / Searchable tool catalog with progress tracking
 - [Tool list without JavaScript](https://hackinglab.online/list.html): 全ツールと書籍ごとの対応表 / All tools and their book chapters
 - [Discover](https://hackinglab.online/discover.html): はじめての3本 / Three tools to start with
+- [QR codes and barcodes](https://hackinglab.online/compare.html) — 一部を隠して読み比べる / Compare partially covered codes
 - [Updates](https://hackinglab.online/updates.html): 追加と更新の記録 / Site updates
 
 ## Author

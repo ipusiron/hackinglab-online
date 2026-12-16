@@ -3,7 +3,7 @@
 // Generate robots.txt, sitemap.xml and llms.txt from the same catalog as list.html.
 // They tell search engines and AI crawlers where the public pages and tools are.
 const SITE = "https://hackinglab.online";
-const PAGES = Object.freeze(["/", "/list.html", "/discover.html", "/updates.html"]);
+const PAGES = Object.freeze(["/", "/list.html", "/discover.html", "/compare.html", "/updates.html"]);
 // IndexNow key. It is public by design: the same value is served as /<key>.txt to prove ownership.
 const INDEXNOW_KEY = "c6c47446fdf595007f607dce7b050441";
 
@@ -46,6 +46,7 @@ function buildLlms(toolsData, booksData) {
     `- [Home](${SITE}/): 検索・絞り込み・進捗の記録ができるツール一覧 / Searchable tool catalog with progress tracking`,
     `- [Tool list without JavaScript](${SITE}/list.html): 全ツールと書籍ごとの対応表 / All tools and their book chapters`,
     `- [Discover](${SITE}/discover.html): はじめての3本 / Three tools to start with`,
+    `- [QR codes and barcodes](${SITE}/compare.html) — 一部を隠して読み比べる / Compare partially covered codes`,
     `- [Updates](${SITE}/updates.html): 追加と更新の記録 / Site updates`, "",
     "## Author", "",
     "- IPUSIRON: セキュリティ技術書作家。著書に『ハッキング・ラボのつくりかた』『暗号技術のすべて』『ハッカーの学校 鍵開けの教科書』など / Author of Japanese security books",

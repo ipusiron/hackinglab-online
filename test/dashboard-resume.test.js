@@ -279,3 +279,57 @@ test("DS6: returning through tab history preserves the current language and refl
   assert.equal(link.href, "https://hackinglab.online/discover.html?lang=en#day023");
   assert.equal(p.document.activeElement, link);
 });
+
+test("Resume promotes only the latest public in-progress history entry and restores catalog order on clear", async () => {
+  const [first, next, last, done] = tools;
+  const p = await runPage({ search: "?tab=dashboard&q=does-not-match", storedValues: {
+    ...stored([first, next, last]), [key(done)]: "2",
+    hlo_recent_tools: JSON.stringify([done.id, last.id, next.id])
+  } });
+  openPanel(p);
+  const link = el(p, "resume-record-" + first.id);
+  link.focus();
+  const labels = () => rows(p).map(row => row.querySelector(".resume-recent-label")).filter(node => !node.hidden);
+  assert.deepEqual(ids(p), [last.id, first.id, next.id]);
+  assert.equal(labels().length, 1);
+  assert.equal(rows(p)[0].querySelector(".resume-recent-label").textContent, "この中で最後に開いたツール");
+  el(p, "lang-en").click();
+  assert.equal(labels()[0].textContent, "Most recently opened");
+  const before = records(p);
+  p.values.set("hlo_recent_tools", JSON.stringify([next.id, last.id]));
+  p.dispatch("storage", { key: "hlo_recent_tools" });
+  await new Promise(resolve => setTimeout(resolve, 150)); await p.flush();
+  assert.deepEqual(ids(p), [next.id, first.id, last.id]);
+  assert.equal(p.document.activeElement, link);
+  assert.equal(el(p, "dashboard-resume").open, true);
+  const open = el(p, "resume-open-" + last.id);
+  const click = p.document.dispatch("click", { target: open, type: "click", button: 0 });
+  assert.equal(click.defaultPrevented, false);
+  await new Promise(resolve => setTimeout(resolve, 10)); await p.flush();
+  assert.deepEqual(ids(p), [last.id, first.id, next.id]);
+  assert.equal(el(p, "resume-open-" + last.id), open);
+  el(p, "recent-tools-clear").click();
+  assert.deepEqual(ids(p), [first.id, next.id, last.id]);
+  assert.equal(labels().length, 0);
+  assert.deepEqual(records(p), before);
+});
+
+test("Recent resume follows progress, ignores malformed history and remains local with unavailable storage", async () => {
+  const [first, second, third] = tools;
+  const p = await runPage({ storedValues: { ...stored([first, second, third]), hlo_recent_tools: "invalid" } });
+  assert.deepEqual(ids(p), [first.id, second.id, third.id]);
+  p.values.set("hlo_recent_tools", JSON.stringify([third.id, second.id]));
+  p.dispatch("pageshow", { persisted: true });
+  assert.deepEqual(ids(p), [third.id, first.id, second.id]);
+  chooseProgress(control(p, third), 3);
+  assert.deepEqual(ids(p), [second.id, first.id]);
+  chooseProgress(control(p, first), 0);
+  assert.deepEqual(ids(p), [second.id]);
+  assert.equal(rows(p)[0].querySelector(".resume-recent-label").hidden, true);
+  const failed = await runPage({ storageFailure: "write", storedValues: stored([first, second]) });
+  const target = el(failed, "resume-open-" + second.id);
+  failed.document.dispatch("auxclick", { type: "auxclick", button: 1, target });
+  await new Promise(resolve => setTimeout(resolve, 10)); await failed.flush();
+  assert.deepEqual(ids(failed), [second.id, first.id]);
+  assert.equal(failed.values.has("hlo_recent_tools"), false);
+});

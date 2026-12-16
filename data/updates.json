@@ -2,6 +2,42 @@
   "schema_version": 1,
   "updates": [
     {
+      "id": "compare-codes",
+      "published_on": "2026-12-16",
+      "title_ja": "QRコードとバーコード、一部を隠しても読める？",
+      "title_en": "Can you still read a partly covered QR code or barcode?",
+      "description_ja": "サンプルを使い、どこを隠すと読み取り結果が変わるかを予想してから試せます。",
+      "description_en": "Predict what happens when you cover different parts of each code, then try the samples.",
+      "href": "./compare.html",
+      "link_ja": "2つのコードを比べる",
+      "link_en": "Compare the codes",
+      "source_ref": "current-release"
+    },
+    {
+      "id": "search-recovery",
+      "published_on": "2026-12-16",
+      "title_ja": "検索結果が0件のときの手がかり",
+      "title_en": "Help when a search returns no results",
+      "description_ja": "「写真の位置情報を消したい」などの検索で、別の検索語や、外すと候補が見つかる条件を検索欄の下に示します。",
+      "description_en": "For some searches with no results, try a suggested phrase or remove just the filters blocking a match.",
+      "href": "./index.html",
+      "link_ja": "ツールを探す",
+      "link_en": "Find a tool",
+      "source_ref": "current-release"
+    },
+    {
+      "id": "continue-learning",
+      "published_on": "2026-12-16",
+      "title_ja": "学習の続きを探しやすくしました",
+      "title_en": "Pick up where you left off",
+      "description_ja": "学習中の一覧では最近開いた1本を先頭に表示します。書籍の「章・節へ移動」では、章ごとに学習中と未着手の本数を確認できます。",
+      "description_en": "The most recently opened tool in progress appears first. Book section links now show how many tools are in progress or not yet started.",
+      "href": "./index.html?tab=dashboard",
+      "link_ja": "学習ダッシュボードを見る",
+      "link_en": "Open the dashboard",
+      "source_ref": "current-release"
+    },
+    {
       "id": "search-reason-self-check",
       "published_on": "2026-11-28",
       "title_ja": "検索結果の補足と文字列比較の確認問題",
@@ -96,6 +132,22 @@
       "link_ja": "難度2までのツールを見る",
       "link_en": "View tools up to difficulty 2",
       "source_url": "https://github.com/ipusiron/hackinglab-online/pull/61"
+    }
+  ],
+  "tool_improvements": [
+    {
+      "id": "day131",
+      "published_on": "2026-12-16",
+      "source_url": "https://github.com/ipusiron/ropework-crossing-trainer/pull/1",
+      "ja": "連続再生中に図からヘルプを開くと再生が止まり、閉じたあとに同じ位置から再開できます。",
+      "en": "Opening Help from a diagram pauses playback. Close Help to return to the diagram and resume when you’re ready."
+    },
+    {
+      "id": "day133",
+      "published_on": "2026-12-16",
+      "source_url": "https://github.com/ipusiron/pin-tumbler-explorer/pull/11",
+      "ja": "確認問題の解説から関連カードをたどっても、元の問題まで順に戻れます。",
+      "en": "Follow related cards from a quiz explanation and retrace your steps to the original question."
     }
   ]
 }

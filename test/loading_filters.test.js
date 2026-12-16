@@ -243,7 +243,7 @@ test("LF14: search announces once at 700ms; category/progress immediately; repea
   await time.advance(49, p); assert.equal(status(p), "");
   el(p, "lang-ja").dispatch("click"); await time.advance(1, p); assert.equal(status(p), "");
   selected(p, "filter-category", "authentication");
-  assert.equal(status(p), "条件に合うツールはありません。");
+  assert.equal(status(p), "条件に合うツールはありません。 検索欄の下に候補があります。");
 });
 
 test("LF15: book, tab, history, language and composition cancel stale search announcements; IME completion announces once", async () => {
@@ -450,4 +450,78 @@ test("LF25: summaries use applied IME queries and render long markup-like search
   input.dispatch("keydown", { key: "Escape" });
   assert.equal(summary.hidden, true); assert.equal(summary.textContent, "");
   assert.match(read("css/style.css"), /\.active-filter-summary\s*\{[^}]*min-width:\s*0[^}]*overflow-wrap:\s*anywhere/s);
+});
+
+test("Search recovery: opt-in wording, original input, history, language and edits", async () => {
+  const p = await runPage({});
+  const input = el(p, "filter-search-input");
+  const box = el(p, "search-recovery");
+  const raw = "２枚の画像を比べたい";
+  assert.equal(box.hidden, true);
+  search(p, raw);
+  assert.equal(cards(p).length, 0);
+  assert.equal(input.value, raw);
+  assert.match(box.textContent, /画像 比較.*Day021/);
+  const apply = () => { box.firstElementChild.focus(); box.firstElementChild.dispatch("click"); };
+  apply();
+  assert.equal(input.value, "画像 比較");
+  assert.equal(p.document.activeElement, input);
+  assert.ok(el(p, "day021"));
+  assert.equal(new URL(p.context.location.href).searchParams.get("q"), input.value);
+  assert.match(box.textContent, /元の検索語/);
+  apply();
+  assert.equal(input.value, raw);
+  assert.equal(cards(p).length, 0);
+  apply();
+  await p.back();
+  assert.equal(input.value, raw);
+  el(p, "lang-en").dispatch("click");
+  assert.match(box.textContent, /Search for.*compare images/);
+  apply();
+  assert.match(box.textContent, /Restore original/);
+  const originalCard = el(p, "day021");
+  search(p, "compare images ");
+  assert.equal(box.hidden, true);
+  assert.equal(el(p, "day021"), originalCard);
+  search(p, "Day023");
+  assert.equal(box.hidden, true);
+  search(p, "Day777");
+  assert.equal(box.hidden, true);
+});
+
+test("Search recovery: offer only filters that block the exact tool and keep private filters off the URL", async () => {
+  const p = await runPage({ search: "?q=day023&cat=authentication&maxDifficulty=1" });
+  const box = el(p, "search-recovery");
+  selected(p, "filter-progress", "0");
+  assert.match(box.textContent, /カテゴリ・難易度/);
+  assert.doesNotMatch(box.textContent, /進捗/);
+  box.firstElementChild.dispatch("click");
+  assert.equal(el(p, "filter-search-input").value, "day023");
+  assert.equal(el(p, "filter-progress").value, "0");
+  assert.equal(el(p, "filter-category").value, "");
+  assert.equal(el(p, "filter-difficulty").value, "");
+  assert.equal(cards(p).length, 1);
+  const later = el(p, "filter-later");
+  later.checked = true; later.dispatch("change");
+  assert.match(box.textContent, /あとで試す/);
+  box.firstElementChild.dispatch("click");
+  assert.equal(later.checked, false);
+  assert.equal(cards(p).length, 1);
+  assert.doesNotMatch(p.context.location.search, /progress|later|cat=|maxDifficulty/);
+});
+
+test("Search recovery: preserve the chosen book unless the reader removes it and never suggest excluded tools", async () => {
+  const p = await runPage({ search: "?book=genai-crypto&lang=en&q=day131" });
+  const box = el(p, "search-recovery");
+  assert.match(box.textContent, /Book or project/);
+  assert.equal(el(p, "filter-book").value, "genai-crypto");
+  search(p, "ロープの結び方");
+  assert.equal(box.hidden, true);
+  search(p, "day131");
+  box.firstElementChild.dispatch("click");
+  assert.equal(el(p, "filter-book").value, "");
+  assert.ok(el(p, "day131"));
+  assert.equal(new URL(p.context.location.href).searchParams.get("book"), null);
+  const set = await runPage({ search: "?tools=3,8&q=compare%20two%20photos" });
+  assert.equal(el(set, "search-recovery").hidden, true);
 });

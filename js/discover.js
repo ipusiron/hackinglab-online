@@ -9,18 +9,25 @@
   var shareText = doc.getElementById("share-description");
   var status = doc.getElementById("copy-status");
   var copyButton = doc.getElementById("copy-description");
-  var titles = {
+  var comparing = !!doc.getElementById("compare-title");
+  var titles = comparing ? {
+    ja: "QRコードとバーコード、一部を隠しても読める？｜ハッキング・ラボ・オンライン",
+    en: "Can you still read a partly covered QR code or barcode? | Hacking Lab Online"
+  } : {
     ja: "見えている文字は、見たままとは限らない｜ハッキング・ラボ・オンライン",
     en: "There is more to text than meets the eye | Hacking Lab Online"
   };
-  var descriptions = {
+  var descriptions = comparing ? {
+    ja: "QRコードの真ん中に線を引く。バーコードの上を隠す。まだ読めるのはどっち？　2つのサンプルで試せます。",
+    en: "Draw a line across a QR code or cover the top of a barcode. Which one can you still read? Try two sample images in your browser."
+  } : {
     ja: "見えない文字を見つける。文字を加工する。目立ち方を変える。無料のブラウザーツール3本で、見た目と中身の違いを確かめる小さな実験。",
     en: "Find invisible characters, distort a word, and change what stands out. Try three free browser tools that reveal differences between appearance and what is really there."
   };
 
   // Only the language is shared. Reading progress, history and incoming query data stay out.
   function publicUrl(lang) {
-    return "https://hackinglab.online/discover.html" + (lang === "en" ? "?lang=en" : "");
+    return "https://hackinglab.online/" + (comparing ? "compare.html" : "discover.html") + (lang === "en" ? "?lang=en" : "");
   }
 
   function savedLanguage() {

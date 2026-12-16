@@ -526,6 +526,34 @@ html[lang="en"] #lang-en {
   background-color: var(--subtle-bg);
 }
 
+#tool-filters:has(#search-recovery:not([hidden])) { align-items: start; }
+#search-recovery:not([hidden]) {
+  display: grid;
+  gap: .4rem;
+  margin-top: .5rem;
+}
+#search-recovery button {
+  min-height: 44px;
+  min-width: 0;
+  border: 1px solid var(--field-border);
+  border-radius: .5rem;
+  padding: .45rem .6rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+  color: var(--tab-accent);
+  background: var(--field-bg);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+#search-recovery button:hover { background: var(--tab-selected-bg); }
+#search-recovery span {
+  display: block;
+  margin-top: .15rem;
+  color: var(--text-detail);
+  font-size: .82rem;
+}
+
 /* 検索欄の案内文。ブラウザーの既定の色は薄い（検索欄の地に Chromium で 4.41:1、WebKit で 2.25:1）ので、
    4.5:1 を超える色にする（4.63:1）。古い Firefox は案内文を opacity で半透明にしていたので、opacity も 1 にする */
 .filter-search input[type="search"]::placeholder {
@@ -755,15 +783,25 @@ html[lang="en"] #lang-en {
   cursor: pointer;
 }
 
-.book-jump-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  max-width: calc(100% - 0.75rem);
-  overflow-wrap: anywhere;
-  margin-right: 0.75rem;
-  color: var(--book-link);
+.book-jump-list {
+  display: grid;
+  margin-top: 0.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.5rem 1rem;
 }
+
+.book-jump-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+  color: var(--book-link);
+  text-decoration: none;
+}
+
+.book-jump-title { text-decoration: underline; }
+.book-jump-progress { color: var(--book-text); font-variant-numeric: tabular-nums; }
 
 /* 章の見出し（グループ） */
 .book-group-heading {
@@ -2075,6 +2113,7 @@ body { padding-bottom: var(--storage-notice-h, 0px); }
 #recent-tools-list a { display: block; min-height: 2.75rem; padding: 0.5rem 0; }
 #dashboard-resume-list { display: grid; gap: 0.75rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
 #dashboard-resume-list li { min-width: 0; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+.resume-recent-label { display: block; color: var(--text-secondary); overflow-wrap: anywhere; }
 .resume-tool-title { display: block; overflow-wrap: anywhere; font-weight: 600; }
 .resume-tool-actions { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
 .resume-tool-actions a { display: inline-flex; align-items: center; min-height: 2.75rem; max-width: 100%; padding: 0.5rem 0; color: var(--link); overflow-wrap: anywhere; }

@@ -1,0 +1,99 @@
+/* Keep sample selection and explanations usable even without JavaScript. */
+.compare .discover-main { max-width: 69rem; gap: 1.75rem; }
+.compare .discover-intro { gap: 0.75rem; padding-block: 0.5rem 0; }
+.compare h1 { font-size: clamp(1.55rem, 4vw, 2.5rem); text-wrap: balance; }
+.compare h1 .label-ja { word-break: keep-all; overflow-wrap: anywhere; }
+.compare .eyebrow, .sample .experiment-number { color: var(--link); letter-spacing: 0.04em; }
+.compare .intro-copy { max-width: 50rem; }
+.compare .share-content label { display: grid; align-items: center; min-height: 44px; }
+.compare-pair { display: grid; gap: 1.25rem; }
+.sample, .reflection {
+  min-width: 0;
+  padding: clamp(1rem, 2.3vw, 1.6rem);
+  background: var(--surface-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+.sample > *, .reflection > * { min-width: 0; }
+.sample .experiment-heading { gap: 0.25rem; align-content: start; }
+.sample .experiment-steps { align-content: start; }
+.sample .experiment-steps li::marker { color: var(--link); font-weight: 700; }
+.preview {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 0.5rem;
+}
+.preview input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.preview label {
+  display: grid;
+  place-content: center;
+  flex: 1 1 auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.35rem 0.5rem;
+  background: var(--surface-bg);
+  border: 1px solid var(--field-border);
+  border-radius: 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+}
+.preview input:checked + label { background: var(--selected-bg); color: var(--selected-text); border-color: var(--selected-bg); }
+.preview input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sample-screen {
+  display: grid;
+  width: 100%;
+  height: 12rem;
+  place-items: center;
+  order: -1;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+.sample-screen > div { display: none; position: relative; }
+#qr-original:checked ~ .sample-screen .original,
+#qr-line:checked ~ .sample-screen .line,
+#nw7-original:checked ~ .sample-screen .original,
+#nw7-top:checked ~ .sample-screen .top,
+#nw7-gap:checked ~ .sample-screen .gap { display: block; }
+.sample-screen .qr { width: min(11rem, 95%); }
+.sample-screen .bars { width: min(26rem, 96%); }
+.sample-screen img { display: block; width: 100%; height: auto; }
+.line::after, .gap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 28%;
+  height: 14%;
+  border: 2px solid #d94600;
+  box-shadow: 0 0 0 1px white;
+  border-radius: 0.25rem;
+}
+.gap::after { width: 10%; height: 76%; }
+@media (min-width: 51rem) {
+  .compare-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  @supports (grid-template-rows: subgrid) {
+    .compare-pair { row-gap: 1rem; }
+    .sample { grid-row: span 5; grid-template-rows: subgrid; align-self: stretch; }
+  }
+}
+@media (forced-colors: active) {
+  .preview input:checked + label { background: Highlight; color: HighlightText; }
+  .preview input:focus-visible + label { outline-color: Highlight; }
+}
+@media (scripting: none) {
+  html[lang="ja"] .compare .label-en { display: block; margin-block-start: 0.25rem; }
+  .compare .primary-link, .compare .text-link { flex-wrap: wrap; }
+}

@@ -22,6 +22,12 @@ h1 { font-size: 53px; line-height: 1.3; letter-spacing: -1px; margin: 23px 0 10p
 .note { font-size: 20px; color: #334155; }
 .discover h1 { margin-top: 20px; font-size: 48px; }
 .discover .subtitle { font-size: 25px; margin-bottom: 24px; }
+.compare-card .previews { grid-template-columns: 2fr 3fr; }
+.compare-card h1 { font-size: 44px; margin: 31px 0; }
+.compare-card .preview { position: relative; }
+.compare-card .preview img { height: 263px; object-fit: contain; object-position: center; }
+.compare-card .preview p { text-align: center; }
+.compare-card .line-marker { position: absolute; top: 112px; left: 50%; transform: translateX(-50%); width: 84px; height: 39px; border-radius: 6px; border: 5px solid #d94600; box-shadow: 0 0 0 2px white; }
 </style>
 <body>
 <section class="card" id="home-card">
@@ -45,6 +51,15 @@ h1 { font-size: 53px; line-height: 1.3; letter-spacing: -1px; margin: 23px 0 10p
     <div class="preview"><img src="../assets/discover/vision.png" alt="視覚の仕組みを試す画面"><p><span class="number">03</span>なぜ見え方が変わる？</p></div>
   </div>
   <div class="foot"><span class="url">hackinglab.online/discover.html</span><span class="note">画像と動画から、実際のツールへ</span></div>
+</section>
+<section class="card compare-card" id="compare-card">
+  <div class="identity"><img src="../favicon/HLO_glitch_hex.png" alt=""><span>ハッキング・ラボ・オンライン</span><span class="kicker">IPUSIRON</span></div>
+  <h1>QRコードとバーコード、一部を隠しても読める？</h1>
+  <div class="previews">
+    <div class="preview"><img src="../assets/discover/qr-line.png" alt="短い線を引いたQRコード"><span class="line-marker"></span><p><span class="number">01</span>中央に短い線を引く</p></div>
+    <div class="preview"><img src="../assets/discover/nw7-top.png" alt="上を隠したバーコード"><p><span class="number">02</span>バーの上を黒く隠す</p></div>
+  </div>
+  <div class="foot"><span class="url">hackinglab.online/compare.html</span><span class="note">2つのサンプルで読み比べる</span></div>
 </section>
 </body>
 </html>
