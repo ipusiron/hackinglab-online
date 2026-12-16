@@ -329,7 +329,7 @@ test("PS4: the same stage guide appears in help and a closed dashboard disclosur
   const guide = p.document.getElementById("progress-guide");
   const help = p.document.getElementById("help-progress").closest("section");
   assert.equal(guide.tagName, "DETAILS"); assert.equal(guide.open, false);
-  assert.equal(guide.parentNode.children[0], guide, "The guide belongs at the top of the dashboard");
+  assert.ok(guide.parentNode.children[0] === guide, "The guide belongs at the top of the dashboard");
   for (const language of ["ja", "en"]) {
     const content = (section) => section.querySelectorAll("p, li").map((el) => el.querySelector(`.label-${language}`).textContent);
     assert.deepEqual(content(guide), content(help));

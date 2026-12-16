@@ -106,26 +106,30 @@ test("P7: standalone recovery page is bilingual, script-free and resolves its re
   }
 });
 
-test("P8: the tab list starts the main landmark and filters have one localized search landmark", async () => {
+test("P8: the tab list starts the main landmark and search and optional filters share one localized search landmark", async () => {
   for(const language of ["ja","en"]){
     const p=await runPage({search:`?lang=${language}`,deferData:true});
     assert.equal(p.document.querySelectorAll("main").length,1);
     assert.equal(el(p,"main-content").firstElementChild.id,"tab-nav");
     assert.equal(el(p,"tab-nav").getAttribute("role"),"tablist");
-    const filters=el(p,"tool-filters");
+    const filters=el(p,"search-row");
+    assert.ok(filters.contains(el(p,"filter-search-input")) && filters.contains(el(p,"tool-filters")));
     assert.equal(p.document.querySelectorAll('[role="search"]').length,1);
     assert.equal(filters.getAttribute("role"),"search");
-    assert.equal(filters.getAttribute("aria-label"),language==="ja"?"絞り込みの条件":"Filters");
+    assert.equal(filters.getAttribute("aria-label"),language==="ja"?"ツール検索":"Find tools");
     await p.releaseData();
     el(p,language==="ja"?"lang-en":"lang-ja").click();
-    assert.equal(filters.getAttribute("aria-label"),language==="ja"?"Filters":"絞り込みの条件");
+    assert.equal(filters.getAttribute("aria-label"),language==="ja"?"Find tools":"ツール検索");
   }
   const book=await runPage({search:"?book=genai-crypto",width:320});
-  assert.equal(el(book,"tool-filters").getClientRects().length,0,"Folded filters must not expose a landmark");
+  assert.ok(el(book,"search-row").getClientRects().length>0);
+  assert.ok(el(book,"filter-search-input").getClientRects().length>0);
+  assert.equal(el(book,"tool-filters").getClientRects().length,0,"Only the additional conditions are folded");
   el(book,"filter-toggle").click();
   assert.ok(el(book,"tool-filters").getClientRects().length>0);
   const set=await runPage({search:"?tools=3,8"});
-  assert.equal(el(set,"tool-filters").getClientRects().length,0,"Sets exclude filters and their landmark");
+  assert.equal(el(set,"search-row").getClientRects().length,0,"Sets exclude filters and their landmark");
+  assert.equal(el(set,"filter-search-input").getClientRects().length,0);
 });
 
 test("P9: title language follows title text in flat, book and set cards while subtitles follow the view", async () => {
@@ -157,4 +161,29 @@ test("P9: title language follows title text in flat, book and set cards while su
       }
     }
   }
+});
+
+test("P10: search precedes one bilingual introduction with a direct first experiment and a comparison inside", async () => {
+  const html = read("index.html");
+  const ids = ['id="search-row"', 'id="filter-search-input"', 'id="search-recovery"', 'id="filter-toggle"',
+    'id="tool-filters"', 'class="start-guide"', 'class="start-discover"', 'id="start-here"',
+    'class="start-compare"', 'id="start-first-button"', 'id="tool-list"'];
+  let previous = -1;
+  for (const id of ids) {
+    const at = html.indexOf(id);
+    assert.ok(at > previous && at === html.lastIndexOf(id), id);
+    previous = at;
+  }
+  const p = await runPage({width: 1366});
+  const guide = el(p, "start-here");
+  assert.equal(guide.open, false);
+  for (const lang of ["ja", "en"]) {
+    for (const [type, path] of [["discover", "discover"], ["compare", "compare"]]) {
+      const area = p.document.querySelector(".start-" + type);
+      const link = Array.from(area.querySelectorAll("a")).find(a => a.classList.contains("label-" + lang));
+      assert.ok(link && link.getAttribute("href") === "./" + path + ".html?lang=" + lang);
+      assert.equal(guide.contains(link), type === "compare");
+    }
+  }
+  assert.doesNotMatch(html, /「はじめ方」|“Start here”|検索・絞り込み/);
 });

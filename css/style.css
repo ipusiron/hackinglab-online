@@ -431,11 +431,18 @@ html[lang="en"] #lang-en {
  * タブ1：フィルター
  * -------------------------------- */
 
+#search-row { margin: 0.875rem 0; }
+.search-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(48%);
+  align-items: start;
+  gap: 0.5rem;
+}
 #tool-filters {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  margin-top: 0.75rem;
   padding: 0.75rem;
   background-color: var(--surface-bg);
   border-radius: 0.75rem;
@@ -510,7 +517,7 @@ html[lang="en"] #lang-en {
 }
 
 #tool-filters select,
-#tool-filters input[type="search"] {
+#search-row input[type="search"] {
   width: 100%;
   padding: 0.35rem 0.5rem;
   border-radius: 0.4rem;
@@ -522,11 +529,13 @@ html[lang="en"] #lang-en {
   background-color: var(--field-bg);
 }
 
-#tool-filters input[type="search"] {
-  background-color: var(--subtle-bg);
+#search-row input[type="search"] {
+  min-width: 0;
+  min-height: 2.875rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.5rem;
+  background-color: var(--field-bg);
 }
-
-#tool-filters:has(#search-recovery:not([hidden])) { align-items: start; }
 #search-recovery:not([hidden]) {
   display: grid;
   gap: .4rem;
@@ -554,10 +563,9 @@ html[lang="en"] #lang-en {
   font-size: .82rem;
 }
 
-/* 検索欄の案内文。ブラウザーの既定の色は薄い（検索欄の地に Chromium で 4.41:1、WebKit で 2.25:1）ので、
-   4.5:1 を超える色にする（4.63:1）。古い Firefox は案内文を opacity で半透明にしていたので、opacity も 1 にする */
+/* ブラウザー既定のプレースホルダー色に頼らず、明暗両方で文字のコントラストを保つ。 */
 .filter-search input[type="search"]::placeholder {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   opacity: 1;
 }
 
@@ -572,89 +580,80 @@ html[lang="en"] #lang-en {
  * はじめ方（Start here）
  * ================================ */
 
-.start-discover {
-  margin: 0 0 0.4rem;
+.start-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.875rem;
+  background-color: var(--surface-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
   overflow-wrap: anywhere;
 }
-.start-discover a {
+.start-discover {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-detail);
+}
+.start-discover a, .start-compare a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
   max-width: 100%;
   color: var(--link);
   text-underline-offset: 0.2em;
+  font-weight: 600;
+  font-size: 0.9375rem;
 }
+.start-compare { margin: 0 0 0.25rem; }
 
-#start-here {
-  margin-bottom: 0.75rem;
-  padding: 0.6rem 0.9rem;
-  background-color: var(--surface-bg);
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-}
-
-/* 開閉の印（▶／▼）を出すため、display は summary の既定（list-item）のままにする。
-   display:flex にすると印が消える。文字を44pxの高さの上下中央に置くのは align-content で行う */
+#start-here { min-width: 0; }
 #start-here > summary {
-  min-height: 44px;
+  min-height: 2.75rem;
   align-content: center;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--heading);
+  font-size: 0.875rem;
+  color: var(--text-detail);
   cursor: pointer;
 }
-
-.start-here-body {
-  padding-top: 0.3rem;
+.start-here-body { padding-block: 0.25rem 0.5rem; }
+@media (max-width: 47.99rem) {
+  #start-here { flex-basis: 100%; border-top: 1px solid var(--border); }
+}
+html.js-ready #start-here[open],
+html[data-start="open"]:not(.js-ready) #start-here[open] {
+  flex-basis: 100%;
+  border-top: 1px solid var(--border);
 }
 
-/* 「はじめ方」は HTML では開いた形（open）で、閉じて始めるときは、main.js が畳んで html に js-ready を付けるまで中身を出さない。
-   開いた形で一度描いてから畳むと、下の絞り込み欄とフッターが上へずれるため。開閉の印も閉じた形（▶）にそろえる。
-   閉じて始めるのは、描く前に js/lang.js が html に data-start="closed" を書いたとき（?book= で来たときと、閉じた形を覚えているとき）と、
-   data-start がなく（覚えた開閉がない、はじめて来た人など）画面が狭いとき（767px まで）。data-start="open"（開いた形を覚えている）
-   なら狭い画面でも開く。狭い画面の式は js/main.js の NARROW_MQ と同じにする。main.js も同じ決め方で開閉を合わせる。
-   JS が動かない環境（scripting: none）では今までどおり開いて見せる。
-   main.js が届かず js-ready が付かないままのときは、25秒後に中身と印を開いた形に戻す（入口のリンクを隠したままにしない） */
+/* 初回は画面幅を問わず閉じる。保存された「開く」とJSなしの場合だけ先に中身を見せる。
+   main.js が届かないときは、従来通り25秒後に案内とリンクを利用できるようにする。 */
 @media (scripting: enabled) {
-  html[data-start="closed"]:not(.js-ready) #start-here > summary {
+  html:not([data-start="open"]):not(.js-ready) #start-here > summary {
     list-style-type: disclosure-closed;
     animation: hlo-unhide-marker 0s linear 25s forwards;
   }
-
-  html[data-start="closed"]:not(.js-ready) #start-here > .start-here-body {
+  html:not([data-start="open"]):not(.js-ready) #start-here > .start-here-body {
     max-height: 0;
-    padding-top: 0;
+    max-width: 0;
+    padding-block: 0;
     overflow: hidden;
     visibility: hidden;
     animation: hlo-unhide 0s linear 25s forwards;
   }
 }
-
-@media (scripting: enabled) and (max-width: 767.98px) {
-  html:not([data-start]):not(.js-ready) #start-here > summary {
-    list-style-type: disclosure-closed;
-    animation: hlo-unhide-marker 0s linear 25s forwards;
-  }
-
-  html:not([data-start]):not(.js-ready) #start-here > .start-here-body {
-    max-height: 0;
-    padding-top: 0;
-    overflow: hidden;
-    visibility: hidden;
-    animation: hlo-unhide 0s linear 25s forwards;
-  }
-}
-
-@keyframes hlo-unhide-marker {
-  to {
-    list-style-type: disclosure-open;
-  }
-}
-
+@keyframes hlo-unhide-marker { to { list-style-type: disclosure-open; } }
 @keyframes hlo-unhide {
   to {
     max-height: none;
-    padding-top: 0.3rem;
+    max-width: none;
+    padding-block: 0.25rem 0.5rem;
     overflow: visible;
     visibility: visible;
   }
@@ -1555,10 +1554,8 @@ html.help-open.keep-gutter {
     align-items: end;
   }
 
-  /* books.json が無いときは従来の3列（書籍フィルターの枠を作らない） */
-  #tool-filters.no-books {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(0, 2fr);
-  }
+  #tool-filters:not(.no-books) .filter-pair { grid-column: 1 / -1; }
+  #tool-filters.no-books { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 
   /* ツールカードのグリッド：PC幅では2〜3列。結果が1件・2件でも列の幅は変えない
      （auto-fit だと空いた列が畳まれ、1件のカードが一覧の横幅いっぱいに伸びる） */
@@ -1598,13 +1595,9 @@ html.help-open.keep-gutter {
 
 @media (min-width: 1024px) {
   #tool-filters {
-    grid-template-columns:
-      minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 2fr);
   }
-
-  #tool-filters.no-books {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(0, 2fr);
-  }
+  #tool-filters:not(.no-books) .filter-pair { grid-column: auto; }
 }
 
 /* ================================
@@ -1717,8 +1710,10 @@ html.help-open.keep-gutter {
 /* 押しても動かない部品を出さない：言語の切り替え（JA・EN）とヘルプ（?）、タブ（ツール一覧・学習ダッシュボード）、
    絞り込み欄。一覧も JS が描くので、読み込み中のための高さも、一覧のための1画面分の高さも取らない */
 @media (scripting: none) {
+  #start-here[open] { flex-basis: 100%; }
   .header-controls,
   #tab-nav,
+  #search-row,
   #tool-filters {
     display: none;
   }
@@ -1805,8 +1800,8 @@ html.help-open.keep-gutter {
   overflow-wrap: anywhere;
 }
 
-/* Loading guidance lives outside the tabs, including an initial dashboard URL. */
-#catalog-loading, #catalog-error, #slow-loading {
+/* Keep loading feedback in each panel. Errors and recovery links work across tabs. */
+#catalog-loading, #dashboard-loading, #catalog-error, #slow-loading {
   margin: 0 0 1rem;
   padding: 0.75rem;
   border: 1px solid var(--field-border);
@@ -1837,7 +1832,7 @@ html.js-ready #slow-loading { display: none; }
 /* A deadline, not motion: this remains enabled with prefers-reduced-motion. */
 @keyframes hlo-slow-loading { to { visibility: visible; position: static; } }
 @media (scripting: none) {
-  #catalog-loading, #slow-loading { display: none; }
+  #catalog-loading, #dashboard-loading, #slow-loading { display: none; }
 }
 #list-summary { margin: 1rem 0; }
 #list-summary h2 { margin: 0 0 0.3rem; font-size: 1.15rem; color: var(--heading); }
@@ -1939,8 +1934,42 @@ body { padding-bottom: var(--storage-notice-h, 0px); }
   .tool-outside-label { right: 0.6rem; max-width: calc(100% - 1.2rem); }
 }
 
-/* Book arrivals reserve their collapsed filter layout before deferred main runs. */
-#filter-toggle,
+#filter-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  min-width: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: 0.5rem;
+  background-color: var(--surface-bg);
+  color: var(--heading);
+  font: inherit;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+#filter-toggle::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-15%) rotate(45deg);
+  flex-shrink: 0;
+}
+#filter-toggle[aria-expanded="true"]::after { transform: translateY(15%) rotate(225deg); }
+#filter-toggle[aria-expanded="true"], #filter-toggle[data-active="true"] {
+  color: var(--heading);
+  border-color: var(--tab-accent);
+  background-color: var(--tab-selected-bg);
+}
+.filter-active-label,
+#filter-toggle[data-active="true"][aria-expanded="false"] .filter-label { display: none; }
+#filter-toggle[data-active="true"][aria-expanded="false"] .filter-active-label { display: inline; }
+
 #back-to-filters {
   min-height: 2.75rem;
   max-width: 100%;
@@ -1980,29 +2009,8 @@ body { padding-bottom: var(--storage-notice-h, 0px); }
 }
 .book-back-to-sections-end { grid-column: 1 / -1; justify-self: start; }
 .book-banner-badge + .book-banner-badge { margin-left: 0.4rem; }
-@media (max-width: 767.98px) {
-  html[data-book-arrival="true"]:not(.js-ready) #tool-filters { display: none; }
-  html[data-book-arrival="true"]:not(.js-ready) #filter-toggle { display: block !important; }
-  html[data-filter-start="closed"]:not(.js-ready) #tool-filters { display: none; }
-  html[data-filter-start="closed"]:not(.js-ready) #filter-toggle { display: block !important; }
-}
+html[data-filter-start="closed"]:not(.js-ready) #tool-filters { display: none; }
 
-/* The summary hint follows the same pre-paint decision as the Start body. */
-.start-closed-hint { display: inline; margin-inline-start: 0.6em; font-weight: normal; }
-#start-here[open] .start-closed-hint { display: none; }
-@media (scripting: enabled) {
-  html[data-start="closed"]:not(.js-ready) #start-here .start-closed-hint {
-    display: inline;
-    animation: hlo-hide-start-hint 0s linear 25s forwards;
-  }
-}
-@media (scripting: enabled) and (max-width: 767.98px) {
-  html:not([data-start]):not(.js-ready) #start-here .start-closed-hint {
-    display: inline;
-    animation: hlo-hide-start-hint 0s linear 25s forwards;
-  }
-}
-@keyframes hlo-hide-start-hint { to { visibility: hidden; font-size: 0; margin-inline-start: 0; } }
 .start-here-body h2 { font-size: 1.05rem; margin: 1rem 0 0.6rem; }
 .start-basic, .start-first-tools, #start-books-panel { overflow-wrap: anywhere; }
 .start-here-entries button, .start-demo, #start-book-links a {
@@ -2020,8 +2028,16 @@ body { padding-bottom: var(--storage-notice-h, 0px); }
   font: inherit;
   overflow-wrap: anywhere;
 }
-.start-here-entries button { cursor: pointer; }
+.start-here-entries button { justify-content: center; cursor: pointer; }
+@media (max-width: 27rem) {
+  .start-here-entries button { flex: 1 1 auto; }
+}
 .start-here-entries button:disabled, .start-demo[aria-disabled="true"] { opacity: 0.65; cursor: default; }
+#start-book-links a[aria-current="true"] {
+  text-decoration-thickness: 0.16em;
+  text-underline-offset: 0.2em;
+}
+#start-book-links a[aria-current="true"],
 .start-here-entries button[aria-pressed="true"] {
   background: var(--control-selected-bg);
   color: var(--control-selected-text);

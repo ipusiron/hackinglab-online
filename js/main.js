@@ -22,7 +22,7 @@ let filters = {
 const HB = typeof HLOBooks !== "undefined" ? HLOBooks : null;
 // いま選択中の本の対象 id 集合（renderToolList / setBookFilter で更新）。
 let bookTargetSet = null;
-let filtersExpanded = true;
+let filtersExpanded = false;
 let filterDisclosureUsed = false;
 const bookJumpStates = new Map();
 // Visit-local disclosure state is separate for repeated cards in different chapters.
@@ -159,9 +159,6 @@ const PROGRESS_LABELS = {
   en: ["Not started", "In progress", "First pass", "Mastered"]
 };
 
-// 狭い画面の境目。css/style.css の、「はじめ方」を描く前に畳む規則（@media）と同じ式にする
-const NARROW_MQ = "(max-width: 767.98px)";
-
 // 一覧を作り直さずに済むかを見るための、前回の表示の鍵と、進捗を変えるたびに増やす版
 let lastListKey = null;
 let progressVersion = 0;
@@ -231,8 +228,8 @@ const LIST_TEXT = {
     "Search"
   ],
   "search_placeholder": [
-    "ツール名・説明・Day番号",
-    "Name, description, Day number"
+    "ツールを検索",
+    "Search tools"
   ],
   "loading": [
     "ツールの一覧を読み込んでいます…",
@@ -838,14 +835,10 @@ function setupStaticUI() {
   const resetBtn = document.getElementById("reset-all-progress");
   resetBtn?.addEventListener("click", handleResetAllProgress);
 
-  // 「はじめ方」の初めの開閉。HTML では開いている。描く前に js/lang.js が html の data-start に書いた形（?book= で来たときは
-  // closed、覚えた開閉があるときはその形）にし、書いていなければ画面の幅で決める（768px 以上は開き、狭い画面は畳む）。
-  // CSS は js-ready が付くまで同じ決め方で中身を隠しているので、ここで畳んでも下の部品は動かない
+  // js/lang.js と初期 CSS に合わせ、保存済みの「開く」だけを画面幅によらず復元する。
   const startHere = document.getElementById("start-here");
   if (startHere) {
-    const decided = document.documentElement.getAttribute("data-start");
-    const narrow = !!(window.matchMedia && window.matchMedia(NARROW_MQ).matches);
-    startHere.open = decided === "open" || (decided !== "closed" && !narrow);
+    startHere.open = document.documentElement.getAttribute("data-start") === "open";
     // 利用者が開閉したら、その形を覚えて次から使う（js/lang.js が読む）。開閉は click の既定の動きで変わるので、そのあとで読む。
     // toggle イベントは使わない（上のように JS で開閉を合わせたときにも出るため）
     startHere.querySelector("summary")?.addEventListener("click", () => {
@@ -1022,33 +1015,33 @@ function updateStartEntries() {
 
 // Disclosure preference belongs to this visit, independently of a set hiding all filters.
 function setupFilterDisclosure() {
-  const collapse = typeof HLOLang !== "undefined" && HLOLang.collapseFilters(location.search, location.hash);
-  filtersExpanded = !collapse;
+  filtersExpanded = typeof HLOLang !== "undefined" && !HLOLang.collapseFilters(location.search);
   document.getElementById("filter-toggle").disabled = false;
   document.getElementById("filter-toggle")?.addEventListener("click", () => {
     filterDisclosureUsed = true;
     filtersExpanded = !filtersExpanded;
     updateFilterVisibility();
   });
-  window.addEventListener("resize", () => {
-    // Never hide the field being edited when crossing into the narrow layout.
-    if (document.activeElement?.closest("#tool-filters")) filtersExpanded = true;
-    updateFilterVisibility();
-  });
   updateFilterVisibility();
 }
 
+function hasDetailFilters() {
+  // Search is always visible, and the book banner already identifies the selected book.
+  return !!(filters.categoryId || filters.fieldId || filters.maxDifficulty || filters.progress !== "all" || filters.later);
+}
+
 function updateFilterVisibility() {
-  const narrow = !!(window.matchMedia && window.matchMedia(NARROW_MQ).matches);
   const setActive = toolSet.ids.length > 0;
-  const expanded = !setActive && (!narrow || filtersExpanded);
+  const expanded = !setActive && filtersExpanded;
+  document.getElementById("search-row").hidden = setActive;
   const controls = document.getElementById("tool-filters");
   const toggle = document.getElementById("filter-toggle");
   if (controls) controls.hidden = !expanded;
   const back = document.getElementById("back-to-filters");
   if (back) back.hidden = loadState !== "ready" || setActive;
   if (toggle) {
-    toggle.hidden = setActive || !narrow;
+    toggle.hidden = setActive;
+    toggle.dataset.active = String(!setActive && hasDetailFilters());
     toggle.setAttribute("aria-expanded", String(expanded));
   }
 }
@@ -1067,9 +1060,10 @@ function backToFilters() {
 }
 
 function revealFilterTarget(target) {
-  if (!target?.closest("#tool-filters")) return target;
+  if (!target?.closest("#search-row")) return target;
   if (toolSet.ids.length) return null;
-  if (target.id === "filter-book" && document.getElementById("filter-book-group").hidden) target = document.getElementById("filter-search-input");
+  if (!target.closest("#tool-filters")) return target;
+  if (target.id === "filter-book" && document.getElementById("filter-book-group").hidden) return document.getElementById("filter-search-input");
   filtersExpanded = true;
   updateFilterVisibility();
   return target;
@@ -1299,6 +1293,7 @@ function setLoadState(state) {
   if (state !== "ready") clearShareFeedback(false);
   document.getElementById("main-content").dataset.loadState = state;
   document.getElementById("catalog-loading").hidden = state !== "loading";
+  document.getElementById("dashboard-loading").hidden = state !== "loading";
   document.getElementById("catalog-error").hidden = state !== "error";
   document.getElementById("load-fallback").hidden = state !== "error";
   document.getElementById("list-summary").hidden = state !== "ready";
@@ -1384,10 +1379,7 @@ async function loadData() {
     if (linkedToolId || linkNotices.includes("unknown")) Object.assign(tidy, { book: filters.book, cat: filters.categoryId, q: filters.search, tab: currentTab, tools: toolSet.ids.length ? toolSet.ids : null });
     const retryHrefUnchanged = focusGuard.href === window.location.href;
     commitUrl(tidy);
-    if (!filterDisclosureUsed && (toolSet.present || linkedToolId || linkNotices.includes("unknown") ||
-        (typeof HLOLang !== "undefined" && !HLOLang.collapseFilters(location.search, location.hash)) ||
-        (filters.search && !(typeof HLOLang !== "undefined" && HLOLang.isBookArrival(location.search, location.hash))) ||
-        filters.progress !== "all" || filters.later)) filtersExpanded = true;
+    if (!filterDisclosureUsed) filtersExpanded = hasDetailFilters();
     updateFilterVisibility();
     urlStateReady = true;
 
@@ -2003,8 +1995,8 @@ function applyHistoryState(view, focusProgress = false) {
     return;
   }
   const next = readUrlState();
-  const filtersEl = document.getElementById("tool-filters");
-  const filtersTop = currentTab === "tools" && filtersEl ? filtersEl.getBoundingClientRect().top : null;
+  const filtersEl = document.getElementById("search-row");
+  const filtersTop = currentTab === "tools" && isShown(filtersEl) ? filtersEl.getBoundingClientRect().top : null;
   if (next.tab !== currentTab) switchTab(next.tab === "dashboard" ? "tab-dashboard" : "tab-tools");
   filters.book = next.book;
   filters.categoryId = next.cat;
@@ -2015,8 +2007,7 @@ function applyHistoryState(view, focusProgress = false) {
   if (searchInput && searchInput.value.trim() !== next.q) searchInput.value = next.q;
   setSearchQuery(next.q);
   applyToolLinks(hasSavedView(view));
-  if (!filterDisclosureUsed && (filters.search || filters.categoryId || filters.fieldId ||
-      filters.maxDifficulty || filters.progress !== "all" || filters.later)) filtersExpanded = true;
+  if (!filterDisclosureUsed) filtersExpanded = hasDetailFilters();
   // Canonicalize the effective category/field/difficulty; unknown book values still drive their notice.
   if (HU) {
     try {
@@ -2187,8 +2178,8 @@ function restoreView(view, filtersTop) {
     }
     return;
   }
-  const filtersEl = document.getElementById("tool-filters");
-  if (filtersTop !== null && currentTab === "tools" && filtersEl) {
+  const filtersEl = document.getElementById("search-row");
+  if (filtersTop !== null && currentTab === "tools" && isShown(filtersEl)) {
     scrollByInstant(filtersEl.getBoundingClientRect().top - filtersTop);
   }
 }
@@ -2406,7 +2397,7 @@ function renderSetBanner() {
     clearOtherFilters();
     setupFilterOptions();
     renderToolList();
-    focusFilter("filter-book", { preventScroll: true });
+    focusFilter("filter-search-input", { preventScroll: true }, true);
   });
   const copy = document.createElement("button");
   copy.type = "button";
@@ -2545,6 +2536,11 @@ function renderToolList(retainedIds, announceBookNotice = true) {
   refreshShareUI();
   removeUnusedCategoryChoices();
   const book = toolSet.ids.length ? null : currentBook();
+  // These links remain focused after a selection, even with the banner off screen.
+  document.querySelectorAll("#start-book-links a[data-book]").forEach((link) => {
+    if (link.dataset.book === book?.slug) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
   renderSetBanner();
   renderLinkStatus();
   updateLinkedTitle();
@@ -2790,6 +2786,8 @@ function appendEmptyState(listEl, book) {
     search.value = "";
     renderToolList(undefined, false);
     focusFilter("filter-search-input", { preventScroll: true }, true);
+    // Forward must not inherit private filters restored by Back before the next scroll.
+    saveViewInHistory();
     announceListCount(0, true);
   });
   box.appendChild(p);

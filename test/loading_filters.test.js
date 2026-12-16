@@ -39,14 +39,18 @@ test("LF1: HTML starts loading with disabled filters; all JSON starts in paralle
   assert.equal(state(p), "loading");
   assert.deepEqual([...p.fetched].sort(), ["data/books.json", "data/categories.json", "data/category_groups.json", "data/tools.json"]);
   for (const id of ["filter-book", "filter-category", "filter-progress", "filter-difficulty", "filter-search-input", "share-on-x", "reset-all-progress"]) assert.equal(el(p, id).disabled, true);
-  assert.equal(el(p, "catalog-loading").hidden, false);
+  for (const [id, panel] of [["catalog-loading", "tab-tools"], ["dashboard-loading", "tab-dashboard"]]) {
+    assert.equal(el(p, id).hidden, false);
+    assert.equal(el(p, id).closest('[role="tabpanel"]').id, panel);
+  }
   el(p, "lang-en").dispatch("click");
   assert.equal(cards(p).length, 0);
   assert.equal(el(p, "clear-filters"), null);
-  assert.equal(el(p, "filter-search-input").placeholder, "Name, description, Day number");
+  assert.equal(el(p, "filter-search-input").placeholder, "Search tools");
   await p.releaseData();
   assert.equal(state(p), "ready");
   assert.equal(el(p, "catalog-loading").hidden, true);
+  assert.equal(el(p, "dashboard-loading").hidden, true);
   assert.equal(el(p, "filter-search-input").disabled, false);
 });
 
@@ -132,6 +136,7 @@ test("LF7: retry reloads only data, keeps listeners single, and works from an in
   const p = await runPage({ search: "?tab=dashboard&lang=en", allowLoadFailure: true,
     fetchResponse: (name, _, attempt) => name === "data/tools.json" && attempt === 1 ? { ok: false, status: 503 } : undefined });
   assert.equal(state(p), "error"); assert.equal(el(p, "tab-dashboard").hidden, false);
+  assert.equal(el(p, "dashboard-loading").hidden, true);
   assert.equal(el(p, "catalog-error").closest('[role="tabpanel"]'), null);
   el(p, "retry-data").focus(); el(p, "retry-data").dispatch("click"); await p.flush();
   assert.equal(state(p), "ready"); assert.equal(p.document.activeElement.id, "tab-dashboard-label");
@@ -462,6 +467,8 @@ test("Search recovery: opt-in wording, original input, history, language and edi
   assert.equal(cards(p).length, 0);
   assert.equal(input.value, raw);
   assert.match(box.textContent, /画像 比較.*Day021/);
+  assert.equal(el(p, "tool-filters").hidden, true);
+  assert.ok(box.firstElementChild.getClientRects().length, "Search suggestions stay usable with details folded");
   const apply = () => { box.firstElementChild.focus(); box.firstElementChild.dispatch("click"); };
   apply();
   assert.equal(input.value, "画像 比較");
@@ -479,6 +486,7 @@ test("Search recovery: opt-in wording, original input, history, language and edi
   assert.match(box.textContent, /Search for.*compare images/);
   apply();
   assert.match(box.textContent, /Restore original/);
+  assert.equal(el(p, "tool-filters").hidden, true);
   const originalCard = el(p, "day021");
   search(p, "compare images ");
   assert.equal(box.hidden, true);
@@ -487,6 +495,34 @@ test("Search recovery: opt-in wording, original input, history, language and edi
   assert.equal(box.hidden, true);
   search(p, "Day777");
   assert.equal(box.hidden, true);
+});
+
+test("Hidden detail indicators track progress and saved tools through clear and history without exposing private filters", async () => {
+  const p = await runPage({ search: "?q=day003" });
+  const toggle = el(p, "filter-toggle"), details = el(p, "tool-filters"), later = el(p, "filter-later");
+  assert.equal(toggle.dataset.active, "false");
+  toggle.click();
+  selected(p, "filter-progress", "0");
+  assert.equal(toggle.dataset.active, "true");
+  selected(p, "filter-progress", "all");
+  assert.equal(toggle.dataset.active, "false");
+  later.checked = true; later.dispatch("change");
+  toggle.click();
+  assert.equal(details.hidden, true);
+  assert.equal(toggle.dataset.active, "true");
+  assert.equal(toggle.getAttribute("aria-expanded"), "false");
+  el(p, "clear-filters").focus(); el(p, "clear-filters").click();
+  assert.equal(toggle.dataset.active, "false");
+  assert.equal(details.hidden, true);
+  assert.equal(p.document.activeElement.id, "filter-search-input");
+  await p.back();
+  assert.equal(later.checked, true);
+  assert.equal(toggle.dataset.active, "true");
+  assert.equal(details.hidden, true);
+  assert.doesNotMatch(p.context.location.search, /progress|later/);
+  await p.forward();
+  assert.equal(toggle.dataset.active, "false");
+  assert.equal(details.hidden, true);
 });
 
 test("Search recovery: offer only filters that block the exact tool and keep private filters off the URL", async () => {

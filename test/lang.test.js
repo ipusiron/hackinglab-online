@@ -13,15 +13,18 @@ const { test } = require("node:test");
 const L = require("../js/lang.js");
 const SRC = fs.readFileSync(path.join(__dirname, "..", "js", "lang.js"), "utf8");
 
-test("LG8: pre-paint filter collapse preserves explicit arrivals and existing book/set precedence", () => {
-  for (const search of ["", "?lang=en", "?utm_source=example", "?book=ALL"]) assert.equal(L.collapseFilters(search, ""), true, search);
-  for (const search of ["?q=test", "?cat=classic-crypto", "?field=web", "?maxDifficulty=2", "?tools=", "?tab=dashboard"]) assert.equal(L.collapseFilters(search, ""), false, search);
-  assert.equal(L.collapseFilters("?book=genai-crypto&q=test", ""), true);
-  assert.equal(L.collapseFilters("?book=genai-crypto&tools=day023", ""), false);
-  assert.equal(L.collapseFilters("", "#%64ay023"), false);
-  assert.equal(L.collapseFilters("", "#%invalid"), false);
-  assert.equal(runInPage("?lang=en", () => null).document.documentElement.getAttribute("data-filter-start"), "closed");
-  assert.equal(runInPage("?q=test", () => null).document.documentElement.getAttribute("data-filter-start"), null);
+test("LG8: pre-paint details are reserved only for requested detail filters", () => {
+  for (const search of ["", "?lang=en", "?utm_source=example", "?book=ALL", "?q=test", "?tab=dashboard",
+    "?book=genai-crypto&q=test", "?cat=%20", "?tools=", "?book=genai-crypto&tools=day023", "?tools=3&cat=test"]) {
+    assert.equal(L.collapseFilters(search), true, search);
+  }
+  for (const search of ["?cat=classic-crypto", "?field=web", "?maxDifficulty=2", "?book=genai-crypto&cat=web"]) {
+    assert.equal(L.collapseFilters(search), false, search);
+  }
+  const marker = search => runInPage(search, () => null).document.documentElement.getAttribute("data-filter-start");
+  assert.equal(marker("?lang=en"), "closed");
+  assert.equal(marker("?q=test"), "closed");
+  assert.equal(marker("?field=web"), null);
 });
 
 test("LG1: 決める順は ?lang=（ja か en）→ 保存した言語 → 日本語。ブラウザーの言語は使わない", () => {
@@ -110,14 +113,14 @@ test("LG3: localStorage を取り出すだけで例外を投げる環境（保�
   assert.equal(runInPage("?lang=en", blocked).document.documentElement.lang, "en");
 });
 
-test("LG4: 「はじめ方」は ?book= で来たら閉じ、なければ覚えた開閉（open か closed）。どちらもなければ決めない（画面の幅で決める）", () => {
+test("LG4: 「はじめ方」は ?book= で来たら閉じ、なければ覚えた開閉（open か closed）。既定は閉じる", () => {
   assert.equal(L.resolveStart("?book=genai-crypto", null), "closed");
   assert.equal(L.resolveStart("?book=genai-crypto", "open"), "closed", "覚えた開閉より ?book= を先にする（本のツールを先に見せる）");
   assert.equal(L.resolveStart("?lang=en&book=%20Security-Tools-100%20", "open"), "closed");
   assert.equal(L.resolveStart("", "closed"), "closed");
   assert.equal(L.resolveStart("", "open"), "open");
   assert.equal(L.resolveStart("?cat=classic-crypto", " OPEN "), "open");
-  assert.equal(L.resolveStart("", null), "", "はじめて来た人は決めない（css と main.js が幅で決める）");
+  assert.equal(L.resolveStart("", null), "", "保存済みの開閉なし。CSS と main.js は閉じた状態にする");
   assert.equal(L.resolveStart("", "yes"), "");
   // 本の指定が空と all のときは、指定なしと同じ
   assert.equal(L.resolveStart("?book=", "open"), "open");
@@ -132,7 +135,7 @@ test("LG4: 「はじめ方」は ?book= で来たら閉じ、なければ覚え�
   const store = { getItem: (k) => ({ hlo_lang: "en", hlo_start_here: "closed" })[k] ?? null };
   assert.equal(L.readSaved(() => store, L.START_KEY), "closed");
   assert.equal(L.readSaved(() => store), "en");
-  // 引数は search と覚えた値だけ（画面の幅は見ない。幅は css と main.js が同じ式で見る）
+  // 引数は search と覚えた値だけ（画面の幅は見ない）
   assert.equal(L.resolveStart.length, 2);
   assert.doesNotMatch(SRC, /matchMedia|innerWidth/);
 });
