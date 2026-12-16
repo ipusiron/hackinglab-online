@@ -931,6 +931,28 @@ test("H37: 「はじめ方」の開閉は、利用者が開閉したらその形
   assert.equal((blankComments(mainJs).match(/setItem\(START_KEY/g) || []).length, 3, "開閉操作、全条件の解除、初回の一覧利用時にだけ開閉を記録する");
 });
 
+test("H35b: Try later shares the action typography and keeps a square in both states", () => {
+  const shared = bodyOf(".tool-footer .tool-button");
+  assert.match(shared, /font-family:\s*inherit/);
+  assert.match(shared, /line-height:\s*inherit/);
+  const toggle = bodyOf(".tool-footer button.tool-button.tool-later-toggle");
+  assert.doesNotMatch(toggle, /(?:font-size|line-height|min-height):/);
+  assert.match(toggle, /flex:\s*0 1 auto/);
+  assert.match(bodyOf(".tool-footer a.tool-button"), /flex:\s*1 1 auto/);
+
+  const square = bodyOf(".tool-later-toggle::before");
+  assert.match(square, /content:\s*""/);
+  assert.match(square, /width:\s*1em/);
+  assert.match(square, /height:\s*1em/);
+  assert.match(square, /border:\s*1px solid/);
+  assert.doesNotMatch(square, /visibility:\s*hidden/);
+  const marked = bodyOf('.tool-later-toggle[aria-pressed="true"]::before');
+  assert.match(marked, /content:\s*"✓"/);
+  assert.doesNotMatch(marked, /(?:width|height|margin|padding):/);
+  const forced = mediaBlocks(/forced-colors:\s*active/).map((b) => b.body).join("\n");
+  assert.match(forced, /\.tool-later-toggle\[aria-pressed="true"\]::before\s*\{[^}]*color:\s*HighlightText/);
+});
+
 test("H35: 構造化データ（JSON-LD）は head に1つだけ置き、人物（IPUSIRON）とサイトを結ぶ。人物の @id はブログと同じ値にする", () => {
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   assert.equal(blocks.length, 1);
