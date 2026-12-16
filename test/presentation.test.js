@@ -163,11 +163,11 @@ test("P9: title language follows title text in flat, book and set cards while su
   }
 });
 
-test("P10: search precedes one bilingual introduction with a direct first experiment and a comparison inside", async () => {
+test("P10: search precedes one bilingual introduction with both experiments outside the picks and books disclosure", async () => {
   const html = read("index.html");
   const ids = ['id="search-row"', 'id="filter-search-input"', 'id="search-recovery"', 'id="filter-toggle"',
-    'id="tool-filters"', 'class="start-guide"', 'class="start-discover"', 'id="start-here"',
-    'class="start-compare"', 'id="start-first-button"', 'id="tool-list"'];
+    'id="tool-filters"', 'class="start-guide"', 'class="start-discover"', 'class="start-compare"',
+    'id="start-here"', 'id="start-first-button"', 'id="tool-list"'];
   let previous = -1;
   for (const id of ids) {
     const at = html.indexOf(id);
@@ -182,8 +182,29 @@ test("P10: search precedes one bilingual introduction with a direct first experi
       const area = p.document.querySelector(".start-" + type);
       const link = Array.from(area.querySelectorAll("a")).find(a => a.classList.contains("label-" + lang));
       assert.ok(link && link.getAttribute("href") === "./" + path + ".html?lang=" + lang);
-      assert.equal(guide.contains(link), type === "compare");
+      assert.equal(guide.contains(link), false);
+      assert.ok(link.closest(".start-experiments"));
     }
   }
-  assert.doesNotMatch(html, /「はじめ方」|“Start here”|検索・絞り込み/);
+  assert.equal(p.document.querySelectorAll(".start-experiments").length, 1);
+  assert.ok(el(p, "start-first-heading").classList.contains("visually-hidden"));
+  assert.equal(el(p, "start-first-panel").getAttribute("aria-labelledby"), "start-first-heading");
+  assert.doesNotMatch(guide.textContent, /暗号やWeb、金庫|カードの「デモ」で試す|Try a “Demo”/);
+  assert.doesNotMatch(html, /「はじめ方」|“Start here”|検索・絞り込み|ほかの体験・おすすめ|More experiments, picks/);
+});
+
+test("P11: the compact guide and help use the same labels in both languages", async () => {
+  const p = await runPage({width: 320});
+  const summary = el(p, "start-here").querySelector("summary");
+  const usage = el(p, "help-usage").closest("section");
+  for (const [lang, title, choice] of [["ja", "おすすめ・書籍から選ぶ", "作者のおすすめ3本"], ["en", "Picks and books", "Author’s top 3"]]) {
+    const text = node => node.querySelector(".label-" + lang).textContent.trim();
+    assert.equal(text(summary), title);
+    assert.equal(text(el(p, "start-first-button")), choice);
+    assert.ok(usage.textContent.includes(title));
+    for (const type of ["discover", "compare"]) {
+      const label = p.document.querySelector(".start-" + type).querySelector("a.label-" + lang).textContent.trim();
+      assert.ok(usage.textContent.includes(label.replace(/ →$/, "")));
+    }
+  }
 });
