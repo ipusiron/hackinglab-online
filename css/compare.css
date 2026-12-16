@@ -63,13 +63,14 @@
 .sample-screen > div { display: none; position: relative; }
 #qr-original:checked ~ .sample-screen .original,
 #qr-line:checked ~ .sample-screen .line,
+#qr-wide:checked ~ .sample-screen .wide,
 #nw7-original:checked ~ .sample-screen .original,
 #nw7-top:checked ~ .sample-screen .top,
 #nw7-gap:checked ~ .sample-screen .gap { display: block; }
 .sample-screen .qr { width: min(11rem, 95%); }
 .sample-screen .bars { width: min(26rem, 96%); }
 .sample-screen img { display: block; width: 100%; height: auto; }
-.line::after, .gap::after {
+.line::after, .wide::after, .gap::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -81,6 +82,7 @@
   box-shadow: 0 0 0 1px white;
   border-radius: 0.25rem;
 }
+.wide::after { width: 96%; height: 17%; }
 .gap::after { width: 10%; height: 76%; }
 @media (min-width: 51rem) {
   .compare-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }

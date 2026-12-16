@@ -57,20 +57,24 @@
             <label for="qr-original"><span class="label-ja" lang="ja">元の画像</span><span class="label-en" lang="en">Original</span></label>
             <input type="radio" name="qr" id="qr-line" checked>
             <label for="qr-line"><span class="label-ja" lang="ja">短い線</span><span class="label-en" lang="en">Short line</span></label>
+            <input type="radio" name="qr" id="qr-wide">
+            <label for="qr-wide"><span class="label-ja" lang="ja">太い線</span><span class="label-en" lang="en">Thick line</span></label>
             <div class="sample-screen">
               <div class="qr original"><img src="./assets/discover/qr-original.png" width="500" height="501" alt="加工前のQRコード" data-alt-ja="加工前のQRコード" data-alt-en="Unmodified QR code"></div>
               <div class="qr line"><img src="./assets/discover/qr-line.png" width="500" height="501" alt="QRコードの中央に短い黒い横線を引いた例" data-alt-ja="QRコードの中央に短い黒い横線を引いた例" data-alt-en="A short horizontal line across the center of the QR code"></div>
+              <div class="qr wide"><img src="./assets/discover/qr-wide.png" width="500" height="501" alt="QRコードの中央を左端から右端まで太い黒線で隠した例" data-alt-ja="QRコードの中央を左端から右端まで太い黒線で隠した例" data-alt-en="A thick black line covers the middle of the QR code from edge to edge."></div>
             </div>
           </fieldset>
           <ol class="experiment-steps">
             <li><span class="label-ja" lang="ja">「サンプル1（URL）」を選び、「復号データ」に表示されるURLを確認します。</span><span class="label-en" lang="en">Choose “Sample 1 (URL)” and check the URL under “Decoded data”. If the tool opens in Japanese, select “English” first.</span></li>
-            <li><span class="label-ja" lang="ja">「ペン」で中央に短い横線を引きます。「読み取り結果」に同じURLが出ますか？</span><span class="label-en" lang="en">Use “Pen” to draw a short line across the center. Do you still get the same URL?</span></li>
+            <li><span class="label-ja" lang="ja">「ペン」（20px）で中央に短い横線を引きます。同じURLが読めますか？</span><span class="label-en" lang="en">Use “Pen” at 20 px to draw a short line in the center. Do you still get the same URL?</span></li>
+            <li><span class="label-ja" lang="ja">「ダメージをリセット」を押し、「ブラシサイズ」を60pxにします。中央に左端から右端まで横線を引くと、今度はどうなりますか？</span><span class="label-en" lang="en">Choose “Reset Damage” and set “Brush size” to 60 px. What happens if you draw a line through the middle from edge to edge?</span></li>
           </ol>
           <a class="primary-link" data-demo-link href="https://ipusiron.github.io/qrcrashtest/" target="_blank" rel="noopener"><span class="label-ja" lang="ja">QRコードで試す</span><span class="label-en" lang="en">Try the QR code</span> <span aria-hidden="true">↗</span></a>
           <details class="experiment-check" id="check-day102">
-            <summary><span class="label-ja" lang="ja">線を引いた結果を見る</span><span class="label-en" lang="en">See the result with the line</span></summary>
-            <p><span class="label-ja" lang="ja">上の短い線では元のURLを読み取れました。QRコードには、データの一部が欠けても復元できるように、誤り訂正用の情報が入っています。</span><span class="label-en" lang="en">With the short line shown here, the tool read the original URL. A QR code includes error correction information that can help recover missing data.</span></p>
-            <p><span class="label-ja" lang="ja">「ダメージをリセット」を押して、線の位置や長さを変えてみましょう。</span><span class="label-en" lang="en">Choose “Reset Damage” and try moving the line or changing its length.</span></p>
+            <summary><span class="label-ja" lang="ja">2本の線の結果を比べる</span><span class="label-en" lang="en">Compare the two QR results</span></summary>
+            <p><span class="label-ja" lang="ja"><strong>短い線</strong>では元のURLを読み取れました。<strong>太い線</strong>で中央を端から端まで隠すと、このサンプルでは「FAIL（読み取り不可）」になりました。</span><span class="label-en" lang="en">With the <strong>short line</strong>, the reader returned the original URL. With the <strong>thick line</strong> across this sample, it reported “FAIL (cannot decode)”.</span></p>
+            <p><span class="label-ja" lang="ja">QRコードの誤り訂正で補えるデータの量には限りがあります。今度は線の長さをそろえて、太さだけを変えてみましょう。</span><span class="label-en" lang="en">QR error correction can recover only a limited amount of missing data. Now try keeping the length the same and changing just the thickness.</span></p>
           </details>
         </article>
 
