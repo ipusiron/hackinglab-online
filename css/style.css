@@ -160,10 +160,10 @@
 }
 
 /* ボタン・リンク・入力欄・summary・移動先の見出し・ダイアログで共通の枠を使う。 */
-/* ヘルプの手動Tab移動は必ず枠を出す。ポインターで開いた直後の本文だけは :focus-visible に従う。 */
+/* 履歴の空結果とヘルプ内の手動Tab移動は、入力方式の判定によらず操作位置を示す。 */
 :focus-visible,
 .modal-content:focus,
-.modal-content :focus:where(:not(.is-pointer-open)),
+.modal-content :focus,
 #clear-filters:focus,
 .filter-guide-button:focus,
 .help-difficulty summary:focus,
@@ -1649,6 +1649,14 @@ html.help-open.keep-gutter {
 .modal-content:focus,
 .modal-body:focus {
   outline-offset: -3px;
+}
+
+/* Esc で「?」に戻ってクリックすると、本文に :focus-visible が引き継がれる場合もある。
+   ポインターで開いた直後の本文だけ枠を出さない。最初のキー入力でクラスが外れる。 */
+@media (forced-colors: none) {
+  .modal-body.is-pointer-open:focus {
+    outline-style: none;
+  }
 }
 
 .modal-close {

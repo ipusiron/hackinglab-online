@@ -237,10 +237,11 @@ test("H11: ヘルプを開いているあいだ後ろのページを動かさず
   assert.match(mainJs, /const closeHelp = \(\) => \{[^}]*classList\.remove\("help-open"[,)]/);
 });
 
-test("H11b: only the initial pointer focus on help can defer to the browser, without changing the inset", () => {
-  assert.match(bodyOf(".modal-content :focus:where(:not(.is-pointer-open))"), /outline:\s*3px solid var\(--focus\)/);
+test("H11b: reopening help with a pointer suppresses the inherited body ring only until keyboard input", () => {
+  assert.match(bodyOf(".modal-content :focus"), /outline:\s*3px solid var\(--focus\)/);
   assert.match(bodyOf(".modal-body:focus"), /outline-offset:\s*-3px/);
-  assert.doesNotMatch(bodyOf(".modal-content :focus"), /outline\s*:/);
+  const plain = mediaBlocks(/forced-colors:\s*none/).map((b) => b.body).join("\n");
+  assert.match(plain, /\.modal-body\.is-pointer-open:focus\s*\{\s*outline-style:\s*none;\s*\}/);
 });
 
 test("H12: 強制カラーでも、選ばれたタブと円グラフ・凡例・進捗の棒を見分けられる", () => {
