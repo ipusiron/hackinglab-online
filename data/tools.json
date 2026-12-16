@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T13:42:27Z",
+  "generated_at": "2026-12-16T22:11:59Z",
   "tools": [
     {
       "id": "day001",
@@ -5969,6 +5969,53 @@
         }
       },
       "added": "2026-12-09"
+    },
+    {
+      "id": "day137",
+      "slug": "hlo-cipher-mill",
+      "title": "HLO Cipher Mill",
+      "subtitle_ja": "手回し式紙テープ暗号機でXORと復号の仕組みを確かめる",
+      "subtitle_en": "Explore XOR and decryption with a hand-cranked paper tape cipher machine",
+      "description_ja": "段ボールの3D暗号機を回し、紙テープの穴と鍵ピンを比べてXORの仕組みを試せます。ピンを1本変え、二進数と文字がどう変わるかを追い、出力テープを同じ鍵で復号できます。",
+      "description_en": "Turn a 3D cardboard cipher machine and compare paper tape holes with key pins to see XOR in action. Flip a pin, trace the bits back to a letter and feed the output tape through again to recover your message.",
+      "category_ja": [
+        "古典暗号",
+        "データ表現",
+        "可視化"
+      ],
+      "category_en": [
+        "Classical Cryptography",
+        "Data Representation",
+        "Visualization"
+      ],
+      "tags": [
+        "xor",
+        "paper-tape",
+        "binary",
+        "cipher-machine",
+        "symmetric-key",
+        "interactive-learning"
+      ],
+      "category_ids": [
+        "classic-crypto",
+        "data-representation",
+        "visualization"
+      ],
+      "difficulty": 2,
+      "repo_url": "https://github.com/ipusiron/hlo-cipher-mill",
+      "demo_url": "https://ipusiron.github.io/hlo-cipher-mill/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use"
+        }
+      },
+      "added": "2026-12-17"
     }
   ]
 }

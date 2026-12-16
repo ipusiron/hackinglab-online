@@ -167,3 +167,4 @@
 - [Day133 Pin Tumbler Explorer](https://ipusiron.github.io/pin-tumbler-explorer/): 錠前の仕組みと解錠を動かして学ぶシミュレーター / Simulate how a lock works and how it is opened
 - [Day134 Disc Detainer Explorer](https://ipusiron.github.io/disc-detainer-explorer/): 鍵とディスクの動きでわかるディスクディテイナー錠の仕組み / Explore how keys and rotating discs operate a disc-detainer lock
 - [Day135 Wafer Tumbler Explorer](https://ipusiron.github.io/wafer-tumbler-explorer/): 鍵と板の動きでわかるディスクタンブラー錠の仕組み / How a key moves the wafers in a lock
+- [Day137 HLO Cipher Mill](https://ipusiron.github.io/hlo-cipher-mill/): 手回し式紙テープ暗号機でXORと復号の仕組みを確かめる / Explore XOR and decryption with a hand-cranked paper tape cipher machine
