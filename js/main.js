@@ -442,6 +442,7 @@ function updateRecordsUI() {
   if (status && status.textContent !== message) status.textContent = message;
   const note = document.getElementById("record-location");
   if (note) {
+    note.classList.toggle("save-failed", storageWarningSeen);
     const copy = RECORDS_TEXT[storageWarningSeen ? "record_location_failed" : "record_location"];
     note.querySelector(".label-ja").textContent = copy[0];
     note.querySelector(".label-en").textContent = copy[1];
@@ -714,8 +715,7 @@ function setupStaticUI() {
   const difficultySelect = document.getElementById("filter-difficulty");
   const searchInput = document.getElementById("filter-search-input");
 
-  // 絞り込みを変えると、上にある本のバナーが出入りしたり、バナーの件数や「章へ移動」の行の数が変わったりして、
-  // いま操作した欄が動く（本を選ぶと、バナーの高さの分だけ下へずれ、結果のカードが画面の外へ出る）。
+  // セットから一覧に戻る場合など、操作欄より上の表示が増減することがある。
   // 操作した欄が画面の同じ高さに残るように、動いた分だけすぐにスクロールで戻す（なめらかに動かすと、
   // 欄がいったん下がってから戻って見える）。ページの先頭より上へは戻せないので、先頭でバナーが消えたときなどは欄が上へ動く
   const keepInPlace = (el, update) => {
@@ -835,16 +835,8 @@ function setupStaticUI() {
   const resetBtn = document.getElementById("reset-all-progress");
   resetBtn?.addEventListener("click", handleResetAllProgress);
 
-  // js/lang.js と初期 CSS に合わせ、保存済みの「開く」だけを画面幅によらず復元する。
-  const startHere = document.getElementById("start-here");
-  if (startHere) {
-    startHere.open = document.documentElement.getAttribute("data-start") === "open";
-    // 利用者が開閉したら、その形を覚えて次から使う（js/lang.js が読む）。開閉は click の既定の動きで変わるので、そのあとで読む。
-    // toggle イベントは使わない（上のように JS で開閉を合わせたときにも出るため）
-    startHere.querySelector("summary")?.addEventListener("click", () => {
-      setTimeout(() => progressStore.setItem(START_KEY, startHere.open ? "open" : "closed"), 0);
-    });
-  }
+  // Only the recommendation panel is remembered. Book and set arrivals start compact.
+  showStartPanel(document.documentElement.getAttribute("data-start") === "open" ? "first" : "");
   document.documentElement.classList.add("js-ready");
   reserveBookBanner();
 
@@ -896,6 +888,15 @@ function updateStartGenre() {
   if (status.textContent !== message) status.textContent = message;
 }
 
+function showStartPanel(panel) {
+  document.getElementById("start-here").hidden = !panel;
+  ["first", "books"].forEach((name) => {
+    const expanded = name === panel;
+    document.getElementById("start-" + name + "-button").setAttribute("aria-expanded", String(expanded));
+    document.getElementById("start-" + name + "-panel").hidden = !expanded;
+  });
+}
+
 function setupStartEntries(keepInPlace) {
   const genre = document.getElementById("start-genre");
   genre?.addEventListener("change", () => {
@@ -912,31 +913,28 @@ function setupStartEntries(keepInPlace) {
       updateStartGenre();
     });
   });
-  const choose = (panel, button) => {
-    if (loadState !== "ready") return;
-    markStartSeen();
-    keepInPlace(button, () => {
-      ["first", "books"].forEach((name) => {
-        document.getElementById(`start-${name}-panel`).hidden = name !== panel;
-        document.getElementById(`start-${name}-button`).setAttribute("aria-expanded", String(name === panel));
-      });
-      ["first", "books", "all"].forEach((name) => {
-        document.getElementById(`start-${name}-button`).setAttribute("aria-pressed", String(name === panel));
-      });
-      if (panel === "all") openStartEntry("");
-    });
-  };
   ["first", "books"].forEach((name) => {
-    const button = document.getElementById(`start-${name}-button`);
+    const button = document.getElementById("start-" + name + "-button");
     button.addEventListener("click", () => {
-      if (!button.disabled) choose(name, button);
+      if (loadState !== "ready" || button.disabled) return;
+      const next = button.getAttribute("aria-expanded") === "true" ? "" : name;
+      keepInPlace(button, () => showStartPanel(next));
+      progressStore.setItem(START_KEY, next === "first" ? "open" : "closed");
     });
   });
   const all = document.getElementById("start-all-button");
   all.addEventListener("click", () => {
     if (loadState !== "ready") return;
-    choose("all", all);
-    // The pushed entry needs the cleared, non-URL progress condition even if no scroll follows.
+    const first = document.getElementById("start-first-button");
+    const returnTo = document.getElementById("start-books-button").getAttribute("aria-expanded") === "true"
+      ? document.getElementById("start-books-button") : first;
+    keepInPlace(returnTo, () => {
+      showStartPanel("");
+      openStartEntry("");
+    });
+    progressStore.setItem(START_KEY, "closed");
+    // The reset action disappears when all tools are visible.
+    returnTo.focus({ preventScroll: true });
     saveViewInHistory();
   });
   document.querySelectorAll(".start-demo").forEach((link) => {
@@ -966,6 +964,14 @@ function setupStartEntries(keepInPlace) {
     if (loadState !== "ready" || !books.some((book) => book.slug === link.dataset.book)) return;
     e.preventDefault();
     keepInPlace(link, () => openStartEntry(link.dataset.book));
+    // Show the selected title and actions without scrolling through the chapter notes.
+    const meta = document.querySelector("#book-banner .book-banner-meta");
+    if (!meta) return;
+    meta.scrollIntoView({ block: "nearest" });
+    // When the list is taller than the screen, keep keyboard focus in view.
+    if (document.activeElement === link && link.getBoundingClientRect().bottom < readingTop(document.getElementById("site-header"))) {
+      document.getElementById("book-banner-title").focus({ preventScroll: true });
+    }
   });
 }
 
@@ -996,7 +1002,14 @@ function updateStartEntries() {
   if (startBooksSource !== books) {
     startBooksSource = books;
     list.innerHTML = "";
+    let projectsStarted = false;
     if (HB) books.forEach((book) => {
+      if (book.kind === "series" && !projectsStarted) {
+        projectsStarted = true;
+        const label = document.createElement("li");
+        label.className = "project-label";
+        list.appendChild(label);
+      }
       const item = document.createElement("li");
       const link = document.createElement("a");
       link.dataset.book = book.slug;
@@ -1004,6 +1017,8 @@ function updateStartEntries() {
       list.appendChild(item);
     });
   }
+  const projects = list.querySelector(".project-label");
+  if (projects) projects.textContent = currentLang === "ja" ? "プロジェクト" : "Projects";
   list.querySelectorAll("a[data-book]").forEach((link) => {
     const book = books.find((item) => item.slug === link.dataset.book);
     link.textContent = HB.bookLabel(book, currentLang);
@@ -2536,7 +2551,8 @@ function renderToolList(retainedIds, announceBookNotice = true) {
   refreshShareUI();
   removeUnusedCategoryChoices();
   const book = toolSet.ids.length ? null : currentBook();
-  // These links remain focused after a selection, even with the banner off screen.
+  // A book alone already has a reset in the banner. Extra conditions need a separate full reset.
+  document.getElementById("start-all-button").hidden = !hasDetailFilters() && !filters.search && !toolSet.ids.length;
   document.querySelectorAll("#start-book-links a[data-book]").forEach((link) => {
     if (link.dataset.book === book?.slug) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
@@ -2795,6 +2811,26 @@ function appendEmptyState(listEl, book) {
   listEl.appendChild(box);
 }
 
+// The contents and the body both contain the same heading. Match the following
+// words too, and keep the current heading ID for browsers without text fragments.
+const PURCHASE_SECTIONS = new Map([
+  ["genai-crypto", [10, "2026年10月16日"]],
+  ["claudecode-cryptanalysis", [6, "選択肢は複数ありますので、"]],
+  ["security-tools-100-book", [4, "選択肢は複数ありますので、"]],
+  ["cyber-ninja", [3, "サイバー忍者入門"]],
+  ["airgap-input", [11, "選択肢は複数ありますので、"]],
+  ["airgap-output", [11, "選択肢は複数ありますので、"]],
+  ["ango-gijutsu-no-subete", [8, "全国の書店、"]],
+  ["kagiake-no-kyokasho", [7, "全国の書店、"]]
+]);
+
+function bookPurchaseUrl(book) {
+  const section = PURCHASE_SECTIONS.get(book.slug);
+  if (book.kind !== "book" || !section || !/^https:\/\/akademeia\.info\/\?page_id=\d+$/.test(book.url)) return "";
+  const [id, suffix] = section;
+  return book.url + "#i-" + id + ":~:text=" + encodeURIComponent("購入したい方へ") + ",-" + encodeURIComponent(suffix);
+}
+
 // 選択中の本のバナー（札・書名・件数・リンク・解除・注記・章ジャンプ）。
 function renderBookBanner(book, shownCount, displayGroups) {
   const banner = document.getElementById("book-banner");
@@ -2854,6 +2890,7 @@ function renderBookBanner(book, shownCount, displayGroups) {
   meta.appendChild(count);
 
   // リンク・解除・章へ移動の data-part は、バナーを作り直したあとに同じ部品へフォーカスを戻すための目印（focusKey）
+  const purchaseUrl = bookPurchaseUrl(book);
   if (isHttpUrl(book.url)) {
     const link = document.createElement("a");
     link.className = "book-banner-link";
@@ -2861,21 +2898,45 @@ function renderBookBanner(book, shownCount, displayGroups) {
     link.href = book.url;
     link.rel = "noopener";
     link.target = "_blank";
-    link.textContent = isJa
-      ? (book.url_label_ja || "紹介ページを開く") + "（新しいタブ）"
-      : (book.url_label_en || "Open book page") + " (new tab)";
+    let label = isJa ? (book.url_label_ja || "紹介ページを開く") : (book.url_label_en || "Open book page");
+    if (purchaseUrl) {
+      const support = book.url_label_ja === "サポートページを開く";
+      label = support ? (isJa ? "サポート" : "Support") : (isJa ? "書籍紹介" : "Book details");
+    }
+    const accessibleLabel = label + (isJa ? "（新しいタブ）" : " (new tab)");
+    link.textContent = purchaseUrl ? label + " ↗" : accessibleLabel;
+    if (purchaseUrl) link.setAttribute("aria-label", accessibleLabel);
     meta.appendChild(link);
+  }
+
+  if (purchaseUrl) {
+    const purchase = document.createElement("a");
+    purchase.className = "book-banner-link";
+    purchase.dataset.part = "purchase";
+    purchase.href = purchaseUrl;
+    purchase.target = "_blank";
+    purchase.rel = "noopener noreferrer";
+    purchase.hreflang = "ja";
+    purchase.textContent = isJa ? "購入先を見る ↗" : "Where to buy ↗";
+    purchase.setAttribute("aria-label", isJa ? "購入先を見る（新しいタブ）" : "Where to buy (Japanese, new tab)");
+    meta.appendChild(purchase);
   }
 
   const clearBtn = document.createElement("button");
   clearBtn.type = "button";
   clearBtn.className = "book-banner-clear";
   clearBtn.dataset.part = "clear";
-  clearBtn.textContent = isJa ? "解除" : "Clear";
-  clearBtn.setAttribute("aria-label", isJa ? "書籍・プロジェクトの絞り込みを解除" : "Clear book or project filter");
+  const onlyBook = !hasDetailFilters() && !filters.search;
+  clearBtn.textContent = onlyBook ? (isJa ? "すべて見る" : "See all tools") : (isJa ? "解除" : "Clear");
+  clearBtn.setAttribute("aria-label", onlyBook
+    ? (isJa ? "すべて見る（書籍・プロジェクトの絞り込みを解除）" : "See all tools (clear book or project filter)")
+    : (isJa ? "書籍・プロジェクトの絞り込みを解除" : "Clear book or project filter"));
   clearBtn.addEventListener("click", () => {
+    const browse = document.getElementById("start-books-button");
+    const fromBooks = browse.getAttribute("aria-expanded") === "true";
     setBookFilter("", { cleared: true, history: "push" });
-    focusFilter("filter-book");
+    if (fromBooks) browse.focus();
+    else focusFilter("filter-book");
   });
   meta.appendChild(clearBtn);
 

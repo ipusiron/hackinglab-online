@@ -196,9 +196,6 @@
         role="tabpanel"
         aria-labelledby="tab-tools-label"
       >
-        <!-- 選択中の書籍・プロジェクトのバナー（JSで中身を挿入） -->
-        <section id="book-banner" aria-labelledby="book-banner-title" hidden></section>
-        <p id="book-status" class="visually-hidden" role="status"></p>
         <p id="link-status" role="status" hidden></p>
         <section id="set-banner" aria-labelledby="set-banner-title" hidden></section>
 
@@ -287,27 +284,28 @@
 
         <div class="start-guide">
           <div class="start-experiments">
-            <strong><span class="label-ja">まずは体験</span><span class="label-en">Try it</span></strong>
-            <p class="start-discover">
-              <a class="label-ja" href="./discover.html?lang=ja">見えない文字を探す →</a>
-              <a class="label-en" href="./discover.html?lang=en">Find invisible characters →</a>
-            </p>
-            <p class="start-compare">
-              <a class="label-ja" href="./compare.html?lang=ja">QRコードとバーコードを比べる →</a>
-              <a class="label-en" href="./compare.html?lang=en">Compare a QR code and a barcode →</a>
-            </p>
+            <strong><span class="label-ja">体験する</span><span class="label-en">Try it</span></strong>
+            <div class="start-choices">
+              <p class="start-discover">
+                <a class="label-ja" href="./discover.html?lang=ja">見えない文字を探す →</a>
+                <a class="label-en" href="./discover.html?lang=en">Find invisible characters →</a>
+              </p>
+              <p class="start-compare">
+                <a class="label-ja" href="./compare.html?lang=ja">QRコードとバーコードを比べる →</a>
+                <a class="label-en" href="./compare.html?lang=en">Compare a QR code and a barcode →</a>
+              </p>
+            </div>
           </div>
-          <details id="start-here" open>
-            <summary>
-              <span class="label-ja">おすすめ・書籍から選ぶ</span>
-              <span class="label-en">Picks and books</span>
-            </summary>
+          <div class="start-here-entries">
+            <strong><span class="label-ja">探す</span><span class="label-en">Browse</span></strong>
+            <div class="start-choices">
+              <button id="start-first-button" type="button" aria-controls="start-first-panel" aria-expanded="false" disabled><span class="label-ja">作者のおすすめ3本</span><span class="label-en">Author’s top 3</span></button>
+              <button id="start-books-button" type="button" aria-controls="start-books-panel" aria-expanded="false" disabled><span class="label-ja">書籍から探す</span><span class="label-en">Browse by book</span></button>
+              <button id="start-all-button" type="button" hidden disabled><span class="label-ja">すべて見る</span><span class="label-en">See all tools</span></button>
+            </div>
+          </div>
+          <div id="start-here">
             <div class="start-here-body">
-              <div class="start-here-entries">
-                <button id="start-first-button" type="button" aria-controls="start-first-panel" aria-expanded="true" aria-pressed="true" disabled><span class="label-ja">作者のおすすめ3本</span><span class="label-en">Author’s top 3</span></button>
-                <button id="start-books-button" type="button" aria-controls="start-books-panel" aria-expanded="false" aria-pressed="false" disabled><span class="label-ja">書籍から探す</span><span class="label-en">Browse by book</span></button>
-                <button id="start-all-button" type="button" aria-pressed="false" disabled><span class="label-ja">すべて見る</span><span class="label-en">See all tools</span></button>
-              </div>
               <section id="start-first-panel" aria-labelledby="start-first-heading">
                 <h2 id="start-first-heading" class="visually-hidden"><span class="label-ja">作者が選んだ、最初に試す3本</span><span class="label-en">Three tools to try first, picked by the author</span></h2>
                 <div class="start-genre-control">
@@ -440,14 +438,18 @@
                 </div>
               </section>
               <section id="start-books-panel" aria-labelledby="start-books-heading" hidden>
-                <h2 id="start-books-heading"><span class="label-ja">書籍／プロジェクト</span><span class="label-en">Books / Projects</span></h2>
-                <p><span class="label-ja">書籍やプロジェクトを選ぶと、それに関係するツールだけを並べます。</span><span class="label-en">Pick a book or project to list only the tools related to it.</span></p>
+                <h2 id="start-books-heading" class="visually-hidden"><span class="label-ja">書籍／プロジェクト</span><span class="label-en">Books / Projects</span></h2>
+                <p><span class="label-ja">書名を選ぶと、関連ツールと購入先が表示されます。</span><span class="label-en">Choose a book to see related tools and where to buy it.</span></p>
                 <ul id="start-book-links"></ul>
               </section>
               <p id="record-location" class="start-here-note start-here-nocompare"><span class="label-ja">進捗と「あとで試す」はこのブラウザーの中にだけ保存し、サーバーには送りません。ランキングも、他人との比較もありません。</span><span class="label-en">Your progress and Try later list are saved only in this browser and are never sent to a server. No rankings, no comparing yourself with others.</span></p>
             </div>
-          </details>
+          </div>
         </div>
+
+        <!-- 選択中の書籍・プロジェクトのバナー（JSで中身を挿入） -->
+        <section id="book-banner" aria-labelledby="book-banner-title" hidden></section>
+        <p id="book-status" class="visually-hidden" role="status"></p>
 
         <div id="catalog-loading" role="status"><span class="label-ja">ツールの一覧を読み込んでいます…</span><span class="label-en">Loading the tool list…</span></div>
         <details id="recent-tools" class="discovery-panel" hidden>
@@ -688,7 +690,7 @@
           <p><span class="label-ja">「生成AIで作るセキュリティツール」プロジェクトのツールを探して試し、進捗を記録できるサイトです。暗号やWeb、金庫の仕組みを、ツールを動かしながら確かめられます。</span><span class="label-en">On this site you can find and try the tools from the “Security Tools with Generative AI” project and keep track of your progress. Explore how ciphers, websites and safe locks work by trying the tools.</span></p>
         <section aria-labelledby="help-usage">
           <h3 id="help-usage" tabindex="-1"><span class="label-ja">サイトの使い方</span><span class="label-en">How to use this site</span></h3>
-          <p><span class="label-ja">「まずは体験」から「見えない文字を探す」か「QRコードとバーコードを比べる」を選ぶと、実験の手順と見本が開きます。「おすすめ・書籍から選ぶ」では、ジャンル別に作者が選んだ3本や、書籍に対応するツールを探せます。</span><span class="label-en">Under “Try it”, choose “Find invisible characters” or “Compare a QR code and a barcode” for examples and instructions. Open “Picks and books” to see the author’s top three tools for each topic or browse by book.</span></p>
+          <p><span class="label-ja">「体験する」から「見えない文字を探す」か「QRコードとバーコードを比べる」を選ぶと、実験の手順と見本が開きます。「探す」では「作者のおすすめ3本」か「書籍から探す」を選べます。書名で絞り込むと「購入先を見る」から著者の購入案内を開けます。</span><span class="label-en">Under “Try it”, choose “Find invisible characters” or “Compare a QR code and a barcode” for examples and instructions. Under “Browse”, choose “Author’s top 3” or “Browse by book”. Select a book and follow “Where to buy” for purchase options on the author’s site.</span></p>
           <p><span class="label-ja">基本の手順：①カードの「デモ」で試す→②「進捗」で段階を選ぶ→③「学習ダッシュボード」で見返す。1本ごとの区切りは、READMEの使い方をひととおり試した「一周完了」が目安です。</span><span class="label-en">Basic steps: 1. Try a tool with “Demo” → 2. Choose its stage in “Progress” → 3. Review your progress on the “Dashboard” tab. For each tool, “First pass” (you have worked through the usage steps in the README once) is a good place to stop.</span></p>
           <p><span class="label-ja">「デモ」はツールをブラウザーで開きます。「使い方」は、使い方の説明（README）を開きます。どちらも新しいタブで開きます。デモがないツールやGoogle Colabで動くツールは、READMEに動かし方があります。</span><span class="label-en">“Demo” opens the tool in your browser. “Usage” opens its README (how to use it). Both open in a new tab. For the few tools that have no demo or that run in Google Colab, the README explains how to run them.</span></p>
           <p><span class="label-ja">一覧の上で「絞り込み」を押すと、書籍・カテゴリ・進捗・難易度などを選べます。検索欄では、ツール名・説明・タグ・カテゴリ名・Day番号（例：Day50）で探せます。</span><span class="label-en">Select “Filters” above the list to narrow it down by book, category, progress or difficulty. The search box finds tools by name, description, tag, category name, or Day number (for example, Day50).</span></p>
@@ -742,7 +744,7 @@
           <p><span class="label-ja">サイトのデータの保存を止めている設定や、保存の容量がいっぱいのときは、ページを閉じると進捗と「あとで試す」が消えます（そのときは画面の下に知らせが出ます）。</span><span class="label-en">If your browser blocks site data or its storage is full, your progress and Try later changes are lost when you close the page (a notice appears at the bottom of the screen).</span></p>
           <p><span class="label-ja">iPhone・iPad・MacのSafariは、「サイト越えトラッキングを防ぐ」がオン（初期設定）のとき、Safariを使った日で数えて7日のあいだ、このサイトで1回もクリック・タップ・文字入力をしないと、進捗と「あとで試す」を消すことがあります。</span><span class="label-en">Safari on iPhone, iPad, and Mac may erase your progress and Try later list if you don&#x27;t click, tap, or type anything on this site over 7 days of using Safari, while “Prevent Cross-Site Tracking” is on (it is on by default).</span></p>
           <p><span class="label-ja">学習ダッシュボードの「記録をファイルに保存」で控えのファイルを作っておくと、別のブラウザーや端末でも「ファイルから戻す」で記録を戻せます。ファイルはこの端末に保存するだけで、どこにも送りません。</span><span class="label-en">On the Dashboard tab, “Save records to a file” makes a backup file, and “Restore from a file” brings your records back, even in another browser or on another device. The file is only saved on your device and is never sent anywhere.</span></p>
-          <p><span class="label-ja">「おすすめ・書籍から選ぶ」を開いたか閉じたかも、このブラウザーにだけ残ります。</span><span class="label-en">Whether “Picks and books” is open or closed is also saved only in this browser.</span></p>
+          <p><span class="label-ja">「作者のおすすめ3本」を開いたか閉じたかも、このブラウザーにだけ残ります。</span><span class="label-en">Whether “Author’s top 3” is open or closed is also saved only in this browser.</span></p>
         </section>
 
         <section aria-labelledby="help-list">

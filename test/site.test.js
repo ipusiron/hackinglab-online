@@ -903,12 +903,8 @@ test("H37: 「はじめ方」の開閉は、利用者が開閉したらその形
   // 覚えるキーは js/lang.js と同じ（lang.js が描く前に読む）
   assert.match(mainJs, /const START_KEY = typeof HLOLang !== "undefined" && HLOLang\.START_KEY \? HLOLang\.START_KEY : "hlo_start_here";/);
   const setup = fnBody("setupStaticUI");
-  // 開閉の見出しを押したら（キーボードの Enter・Space も click になる）、開閉が変わったあとに今の形を覚える
-  assert.match(
-    setup,
-    /startHere\.querySelector\("summary"\)\?\.addEventListener\("click", \(\) => \{\s*setTimeout\(\(\) => progressStore\.setItem\(START_KEY, startHere\.open \? "open" : "closed"\), 0\);\s*\}\);/,
-    "利用者が開閉した形を覚えていない（次に来たときに、閉じたのに開く・開いたのに閉じる）"
-  );
+  // Only the recommendation button restores an open panel on a later visit.
+  assert.match(fnBody("setupStartEntries"), /progressStore\.setItem\(START_KEY, next === "first" \? "open" : "closed"\)/);
   // toggle は JS で開閉を合わせたときにも出るので、覚えるのに使わない
   assert.doesNotMatch(blankComments(setup), /addEventListener\("toggle"/);
   // はじめて来た人が一覧を使い始めたら閉じた形を残す。利用者が開閉を選んだあと（覚えた形があるとき）は変えない
@@ -924,8 +920,8 @@ test("H37: 「はじめ方」の開閉は、利用者が開閉したらその形
   const click = card.slice(card.indexOf('progressSelect.addEventListener("change"'));
   assert.match(click.slice(0, click.indexOf("\n  });")), /setProgress\(tool\.slug, level\);\s*markStartSeen\(\);/, "進捗を付けても残していない");
   // 開いただけ・見ただけでは残さない（開いて見せた「はじめ方」が、読む前に次から閉じてしまわない）
-  assert.equal((blankComments(mainJs).match(/markStartSeen\(\)/g) || []).length, 8 + 1, "Genre, shared panel/all, demo, starter progress and book entries plus existing book/dashboard/progress actions and declaration");
-  assert.equal((blankComments(mainJs).match(/setItem\(START_KEY/g) || []).length, 2, "開閉を覚えるのは、開閉の見出しを押したときと markStartSeen の2か所だけ");
+  assert.equal((blankComments(mainJs).match(/markStartSeen\(\)/g) || []).length, 7 + 1, "Genre, demo, starter progress and book entries plus existing book/dashboard/progress actions and declaration");
+  assert.equal((blankComments(mainJs).match(/setItem\(START_KEY/g) || []).length, 3, "開閉操作、全条件の解除、初回の一覧利用時にだけ開閉を記録する");
 });
 
 test("H35: 構造化データ（JSON-LD）は head に1つだけ置き、人物（IPUSIRON）とサイトを結ぶ。人物の @id はブログと同じ値にする", () => {
