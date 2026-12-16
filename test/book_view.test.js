@@ -30,26 +30,26 @@ test("BV1: optional chapter titles affect headings only, with validated bilingua
   assert.equal(p.document.querySelector("#tool-list img"), null);
 });
 
-test("BV2: narrow book arrival collapses once; resize, language, deliberate expansion and focus remain independent", async () => {
+test("BV2: book arrivals fold details at every width; resize, language, deliberate expansion and focus remain independent", async () => {
   const p = await runPage({ search: "?book=genai-crypto", width: 320 });
   assert.equal(el(p, "tool-filters").hidden, true);
   assert.equal(el(p, "filter-toggle").hidden, false);
   assert.equal(el(p, "filter-toggle").getAttribute("aria-expanded"), "false");
-  p.resize(1280); assert.equal(el(p, "tool-filters").hidden, false); assert.equal(el(p, "filter-toggle").hidden, true);
+  p.resize(1280); assert.equal(el(p, "tool-filters").hidden, true); assert.equal(el(p, "filter-toggle").hidden, false);
   p.resize(320); assert.equal(el(p, "tool-filters").hidden, true);
   el(p, "filter-toggle").click(); el(p, "lang-en").click();
   assert.equal(el(p, "tool-filters").hidden, false);
   p.resize(1280); p.resize(320); assert.equal(el(p, "tool-filters").hidden, false);
   el(p, "filter-toggle").click(); p.resize(1280);
   el(p, "filter-search-input").focus(); p.resize(320);
-  assert.equal(el(p, "tool-filters").hidden, false); assert.equal(p.document.activeElement, el(p, "filter-search-input"));
+  assert.equal(el(p, "tool-filters").hidden, true); assert.equal(p.document.activeElement, el(p, "filter-search-input"));
   for (const query of ["", "?book=", "?book=ALL", "?book=&book=genai-crypto"]) {
     const ordinary = await runPage({ search: query, width: 320 });
     assert.equal(el(ordinary, "tool-filters").hidden, true, query);
   }
 });
 
-test("BV19: plain mobile arrivals show tools first, while explicit searches, edits and history retain usable filters", async () => {
+test("BV19: search stays visible; only effective detail filters expand automatically, independently of deliberate clicks", async () => {
   const p = await runPage({ width: 320 });
   assert.equal(el(p, "tool-filters").hidden, true);
   const before = p.context.location.href, length = p.context.history.length;
@@ -61,15 +61,27 @@ test("BV19: plain mobile arrivals show tools first, while explicit searches, edi
   el(p, "lang-en").click(); assert.equal(el(p, "tool-filters").hidden, false);
   await p.back(); assert.equal(el(p, "tool-filters").hidden, false);
   await p.forward(); assert.equal(el(p, "tool-filters").hidden, false);
-  for (const query of ["?q=day023", "?cat=classic-crypto", "?field=crypto", "?maxDifficulty=2"]) {
+  for (const query of ["?cat=classic-crypto", "?field=cryptography", "?maxDifficulty=2", "?book=genai-crypto&maxDifficulty=2"]) {
     const explicit = await runPage({ search: query, width: 320 });
     assert.equal(el(explicit, "tool-filters").hidden, false, query);
+    assert.equal(el(explicit, "filter-toggle").dataset.active, "true", query);
+    el(explicit, "filter-toggle").click();
+    el(explicit, "lang-en").click();
+    assert.equal(el(explicit, "tool-filters").hidden, true);
+    assert.equal(el(explicit, "filter-toggle").dataset.active, "true");
   }
-  const wide = await runPage({ width: 1280 });
-  assert.equal(el(wide, "tool-filters").hidden, false);
-  el(wide, "filter-search-input").focus(); wide.resize(320);
-  assert.equal(el(wide, "tool-filters").hidden, false);
-  assert.equal(wide.document.activeElement, el(wide, "filter-search-input"));
+  for (const query of ["", "?q=day023", "?field=missing", "?maxDifficulty=5", "?book=genai-crypto&q=day003"]) {
+    const wide = await runPage({ width: 1280, search: query });
+    const input = el(wide, "filter-search-input"), toggle = el(wide, "filter-toggle");
+    assert.equal(el(wide, "tool-filters").hidden, true, query);
+    assert.equal(toggle.hidden, false);
+    assert.equal(toggle.dataset.active, "false");
+    assert.equal(input.placeholder, "ツールを検索");
+    assert.ok(input.getClientRects().length);
+    input.focus(); wide.resize(320);
+    assert.equal(el(wide, "tool-filters").hidden, true);
+    assert.equal(wide.document.activeElement, input);
+  }
 });
 
 test("BV3: filter reveal precedes clear, empty-result, retry and saved-history focus, with unavailable-book fallback", async () => {
@@ -79,24 +91,24 @@ test("BV3: filter reveal precedes clear, empty-result, retry and saved-history f
   assert.equal(el(p, "book-status").textContent, "書籍・プロジェクトの絞り込みを解除しました。");
   change(p, "filter-book", "genai-crypto"); search(p, "zz-no-matching-tool"); el(p, "filter-toggle").click();
   el(p, "clear-filters").click();
-  assert.equal(el(p, "tool-filters").hidden, false); assert.equal(el(p, "filter-book").value, "genai-crypto");
+  assert.equal(el(p, "tool-filters").hidden, true); assert.equal(el(p, "filter-book").value, "genai-crypto");
   assert.equal(p.document.activeElement, el(p, "filter-search-input"));
-  el(p, "filter-toggle").click();
   p.evaluate('restoreFocus({focus: "#filter-category"})');
   assert.equal(el(p, "tool-filters").hidden, false); assert.equal(p.document.activeElement, el(p, "filter-category"));
   const q = await runPage({ search: "?book=genai-crypto", width: 320, dataFailures: { "data/books.json": 503 }, fetchResponse: (name, _, attempt) => name === "data/tools.json" && attempt === 1 ? { ok: false, status: 503 } : undefined, allowLoadFailure: true });
   el(q, "retry-data").focus(); await q.evaluate("loadData()");
-  assert.equal(el(q, "tool-filters").hidden, false); assert.equal(q.document.activeElement, el(q, "filter-search-input"));
+  assert.equal(el(q, "tool-filters").hidden, true); assert.equal(q.document.activeElement, el(q, "filter-search-input"));
   q.evaluate('focusFilter("filter-book")'); assert.equal(q.document.activeElement, el(q, "filter-search-input"));
 });
 
-test("BV4: valid sets exclusively hide filters and clear reveals them without a stale book notice", async () => {
+test("BV4: valid sets hide search and filters; clear restores search without a stale book notice", async () => {
   const p = await runPage({ search: "?book=unknown&tools=day003,day001", width: 320 });
   assert.equal(el(p, "tool-filters").hidden, true); assert.equal(el(p, "filter-toggle").hidden, true);
   assert.equal(notice(p).hidden, true); p.resize(1280); assert.equal(el(p, "tool-filters").hidden, true);
   p.resize(320); el(p, "set-banner-clear").click();
-  assert.equal(el(p, "tool-filters").hidden, false); assert.equal(notice(p).hidden, true);
-  assert.equal(p.document.activeElement, el(p, "filter-book"));
+  assert.equal(el(p, "tool-filters").hidden, true); assert.equal(notice(p).hidden, true);
+  assert.equal(el(p, "search-row").hidden, false);
+  assert.equal(p.document.activeElement, el(p, "filter-search-input"));
 });
 
 test("BV5: jump is closed at every width; back links open and focus it without changing history; state survives rebuild", async () => {
@@ -189,7 +201,8 @@ test("BV10: tools and single hashes have priority over book notices, including e
     for (const failure of [false,true]) {
       const p = await runPage({ search: "?book=missing" + suffix, width: 320, dataFailures: failure ? { "data/books.json": 503 } : {} });
       assert.equal(notice(p).hidden, true, suffix);
-      assert.equal(el(p, "tool-filters").hidden, suffix === "&tools=day003", suffix);
+      assert.equal(el(p, "search-row").hidden, suffix === "&tools=day003", suffix);
+      assert.equal(el(p, "tool-filters").hidden, true, suffix);
       p.evaluate("renderToolList(); refreshProgressViews()"); assert.equal(notice(p).hidden, true, suffix);
     }
   }
@@ -270,8 +283,8 @@ test("BV14: static headings use long titles while reference chips keep short lab
   for (const book of books) for (const chapter of book.chapters || []) for (const lang of ["ja", "en"]) {
     if (chapter["title_" + lang]) assert.ok(html.includes(escapeHtml(chapter["title_" + lang])));
   }
-  assert.match(read("css/style.css"), /html\[data-book-arrival="true"\]:not\(\.js-ready\) #tool-filters \{ display: none;/);
-  assert.match(read("index.html"), /id="filter-toggle"[^>]+aria-expanded="false"[^>]+disabled hidden/);
+  assert.match(read("css/style.css"), /html\[data-filter-start="closed"\]:not\(\.js-ready\) #tool-filters \{ display: none;/);
+  assert.match(read("index.html"), /id="filter-toggle"[^>]+aria-expanded="false"[^>]+disabled/);
 });
 
 test("BV15: the end button opens filters and focuses the first usable field without changing URL/history or chapter jump", async () => {
@@ -305,8 +318,11 @@ test("BV16: return-to-filters stays hidden during load/error and a valid set, th
   const active = p.document.activeElement; button.click();
   assert.equal(el(p, "tool-filters").hidden, true); assert.equal(p.document.activeElement, active);
   el(p, "set-banner-clear").click(); assert.equal(button.hidden, false);
+  assert.equal(el(p, "search-row").hidden, false);
   await p.back(); assert.equal(button.hidden, true); assert.equal(el(p, "tool-filters").hidden, true);
+  assert.equal(el(p, "search-row").hidden, true);
   await p.forward(); assert.equal(button.hidden, false);
+  assert.equal(el(p, "search-row").hidden, false);
 });
 
 test("BV17: empty-result clear scrolls the revealed search into view, without altering history focus restoration", async () => {

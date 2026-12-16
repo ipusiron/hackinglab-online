@@ -8,10 +8,10 @@
 // ブラウザーの言語では切り替えない。保存するのは JA・EN を押したときだけ（js/main.js）で、?lang= で開いただけでは保存しない。
 //
 // 「はじめ方」：?book= または ?tools= で来たときは閉じる（本のツールを先に見せる）→ この端末に覚えた開閉（"open" か "closed"）→
-// どちらもなければ書かない（css と js/main.js が画面の幅で決める。768px 以上は開き、狭い画面は閉じる）。
+// どちらもなければ書かない（CSS と js/main.js は画面幅にかかわらず閉じる）。
 // 覚えるのは js/main.js で、利用者が開閉したときはその形を、覚えた開閉のない人が一覧を使い始めたとき（入口・本を選ぶ・
 // 進捗を付ける）は "closed" を残す（次に開いたときからは閉じて始める。開いただけ・見ただけでは残さない）。
-// css は data-start が "closed" のとき、main.js が開閉を合わせるまで中身を出さない（開いた形で一度描いてから閉じると、
+// CSS は data-start が "open" でないとき、main.js が開閉を合わせるまで中身を出さない（開いた形で一度描いてから閉じると、
 // 下の部品が上へずれるため）。
 //
 // ブラウザーでは globalThis.HLOLang に公開し、Node のテストでは module.exports から読む。
@@ -60,7 +60,7 @@
     }
   }
 
-  // 「はじめ方」を開いて始めるか（?book= → 覚えた開閉）。"open" / "closed"、決まらなければ ""（画面の幅で決める）
+  // 「はじめ方」を開いて始めるか（?book= → 覚えた開閉）。"open" / "closed"、決まらなければ ""（閉じる）
   function resolveStart(search, saved) {
     if (hasBookParam(search)) return "closed";
     try {
@@ -72,7 +72,7 @@
   }
 
   // 保存した値を読む（key を省くと言語）。getStorage は localStorage を返す関数（取り出すだけで例外を投げる環境があるため関数で受ける）。
-  // 保存できない・読めない環境では null（そのときは ?lang= か日本語で、「はじめ方」は ?book= か画面の幅で決まる）
+  // 保存できない・読めない環境では null（そのときは ?lang= か日本語で、「はじめ方」は閉じる）
   function readSaved(getStorage, key) {
     try {
       var s = getStorage();
@@ -94,19 +94,16 @@
     } catch (_) { return false; }
   }
 
-  // On narrow screens, a plain arrival starts with the tools in view. Explicit
-  // searches, sets and Day links keep their existing arrival behavior.
-  function collapseFilters(search, hash) {
-    if (isBookArrival(search, hash)) return true;
+  // The search field is visible even with details closed. Only actual detail
+  // parameters need room before the catalog can validate them.
+  function collapseFilters(search) {
     try {
       var params = new URLSearchParams(search || "");
-      if (params.has("tools")) return false;
-      if (["q", "cat", "field", "maxDifficulty", "tab"].some(function (key) {
+      if (params.has("tools")) return true;
+      return !["cat", "field", "maxDifficulty"].some(function (key) {
         return String(params.get(key) || "").trim() !== "";
-      })) return false;
-      var fragment = decodeURIComponent(String(hash || "").replace(/^#/, ""));
-      return !/^day/i.test(fragment);
-    } catch (_) { return false; }
+      });
+    } catch (_) { return true; }
   }
 
   var api = {
@@ -138,10 +135,10 @@
   }
   try {
     if (isBookArrival(root.location.search, root.location.hash)) root.document.documentElement.setAttribute("data-book-arrival", "true");
-    if (collapseFilters(root.location.search, root.location.hash)) root.document.documentElement.setAttribute("data-filter-start", "closed");
+    if (collapseFilters(root.location.search)) root.document.documentElement.setAttribute("data-filter-start", "closed");
     var start = resolveStart(root.location.search, readSaved(getStorage, START_KEY));
     if (start) root.document.documentElement.setAttribute("data-start", start);
   } catch (e) {
-    /* 決められないときは書かない（css と js/main.js が画面の幅で決める） */
+    /* 決められないときは書かない（初期状態は閉じる） */
   }
 })(typeof globalThis !== "undefined" ? globalThis : this);

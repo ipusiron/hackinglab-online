@@ -60,7 +60,7 @@ test("starter progress hides during loading and preserves effective failed write
 });
 
 test("SH1: initial and saved Start decisions stay independent of the visit-local first panel", async () => {
-  for (const [width, search, saved, open] of [[1280,"",null,true],[320,"",null,false],[1280,"?book=genai-crypto",null,false],[1280,"?tools=3,8",null,false],[320,"","open",true],[1280,"","closed",false]]) {
+  for (const [width, search, saved, open] of [[1280,"",null,false],[320,"",null,false],[1280,"","open",true],[1280,"?book=genai-crypto","open",false],[1280,"?book=genai-crypto",null,false],[1280,"?tools=3,8",null,false],[320,"","open",true],[1280,"","closed",false]]) {
     const p=await runPage({width,search,storedValues:saved ? {hlo_start_here:saved}: {}});
     assert.equal(el(p,"start-here").open,open);
     assert.equal(el(p,"start-first-panel").hidden,false); assert.equal(el(p,"start-books-panel").hidden,true);
@@ -69,22 +69,27 @@ test("SH1: initial and saved Start decisions stay independent of the visit-local
 });
 
 test("SH2: panel choice keeps the current Start open, URL/history and focused controls; language keeps chosen panel", async () => {
-  const p=await runPage(); const href=p.context.location.href, length=p.context.history.length;
+  const time=clock(), p=await runPage({clock:time}); const href=p.context.location.href, length=p.context.history.length;
+  const summary=el(p,"start-here").querySelector("summary");
+  summary.click(); await time.advance(0,p);
   const book=el(p,"start-books-button"); book.focus(); book.click();
   assert.equal(el(p,"start-first-heading").parentElement,el(p,"start-first-panel"));
   assert.equal(el(p,"start-here").open,true); assert.equal(el(p,"start-first-panel").hidden,true); assert.equal(el(p,"start-books-panel").hidden,false);
   assert.equal(book.getAttribute("aria-expanded"),"true"); assert.equal(p.document.activeElement,book);
-  assert.equal(p.values.get("hlo_start_here"),"closed");
+  assert.equal(p.values.get("hlo_start_here"),"open");
   const bookLinks=el(p,"start-book-links").querySelectorAll("a"); bookLinks[0].focus(); p.evaluate('currentLang="en"; updateLanguageUI()');
   assert.deepEqual(el(p,"start-book-links").querySelectorAll("a"),bookLinks); assert.equal(p.document.activeElement,bookLinks[0]);
   assert.equal(el(p,"start-books-panel").hidden,false);
   const first=el(p,"start-first-button"); first.focus(); first.click();
   assert.equal(el(p,"start-first-panel").hidden,false); assert.equal(el(p,"start-books-panel").hidden,true);
   assert.equal(p.document.activeElement,first); assert.equal(p.context.location.href,href); assert.equal(p.context.history.length,length);
+  summary.click(); await time.advance(0,p);
+  assert.equal(p.values.get("hlo_start_here"),"closed");
 });
 
 test("Start entry selection includes all tools, closes both guides and survives language changes", async () => {
   const p=await runPage(), demos=links(p);
+  el(p,"start-here").open=true;
   const selected = name => {
     for (const item of ["first", "books", "all"]) {
       const button=el(p,`start-${item}-button`);
@@ -200,6 +205,30 @@ test("SH7: book links use all existing short names, language-safe URLs and modif
   assert.equal(el(p,"filter-book").value,books[0].slug); assert.equal(p.document.activeElement,entries[0]); assert.equal(el(p,"filter-search-input").value,"day003");
 });
 
+test("Book shortcuts mark only the current book and keep links through language, history and clear", async () => {
+  const p = await runPage({ search: "?book=" + books[0].slug });
+  el(p,"start-here").open = true;
+  el(p,"start-books-button").click();
+  const list = el(p,"start-book-links"), links = list.querySelectorAll("a");
+  const check = index => {
+    const current = list.querySelectorAll("a");
+    assert.ok(current.every((a, i) => a === links[i]));
+    assert.deepEqual(current.map(a => a.getAttribute("aria-current")), links.map((_,i) => i === index ? "true" : null));
+  };
+  check(0);
+  links[1].focus(); chooseBook(p,links[1]);
+  check(1);
+  assert.equal(p.document.activeElement, links[1]);
+  el(p,"lang-en").click();
+  check(1);
+  assert.equal(new URL(links[1].href).searchParams.get("lang"), "en");
+  await p.back(); check(0);
+  await p.forward(); check(1);
+  p.document.querySelector(".book-banner-clear").click();
+  check(-1);
+  await p.back(); check(1);
+});
+
 test("SH8: all-tools clears book/category/search/progress/set/hash with one push and Back restores the preceding view", async () => {
   for(const search of ["?book=genai-crypto&cat=classic-crypto&q=day003&lang=en","?tools=3,8&lang=en#day003"]) {
     const p=await runPage({search}); el(p,"start-here").open=true;
@@ -237,7 +266,7 @@ test("SH11: help has nine ordered sections, retains progress/storage deep links,
   assert.deepEqual(dialog.querySelectorAll("h3").map(n=>n.id),["help-usage","help-stuck","help-progress","help-later","help-storage","help-list","help-keyboard","help-approach","help-admin"]);
   el(p,"help-button").focus();el(p,"help-button").click(); assert.equal(el(p,"help-modal").hidden,false);assert.equal(p.document.activeElement,el(p,"help-body"));
   p.document.dispatch("keydown",{key:"Escape"});assert.equal(el(p,"help-modal").hidden,true);assert.equal(p.document.activeElement,el(p,"help-button"));
-  assert.match(el(p,"help-storage").closest("section").textContent,/click, tap, or type/);assert.match(el(p,"help-storage").closest("section").textContent,/Start here.*open or closed/);
+  assert.match(el(p,"help-storage").closest("section").textContent,/click, tap, or type/);assert.match(el(p,"help-storage").closest("section").textContent,/More experiments, picks and books.*open or closed/);
   assert.match(el(p,"help-approach").closest("section").textContent,/Most tools live on GitHub Pages/);
   assert.match(el(p,"help-list").closest("section").textContent,/They do not show a learning order/);
 });
@@ -372,6 +401,7 @@ test("SH17: genre selection preserves focused select, open panel, list filters, 
 
 test("SH18: genre and demo focus survive language and panel changes, and a fresh visit restores the saved genre", async () => {
   const p=await runPage(), select=el(p,"start-genre");
+  el(p,"start-here").open=true;
   assert.match(el(p,"start-genre-status").textContent,/おすすめ（分野横断）/);
   assert.equal(el(p,"start-genre-status").classList.contains("visually-hidden"),false);
   select.focus();chooseGenre(p,"physical");
@@ -802,6 +832,7 @@ test("SH38: difficulty guide opens at the explanation and each close path return
 test("SH39: closing the guide rescues focus when its filter opener becomes unavailable", async () => {
   for (const unavailable of ["hidden", "disabled", "removed"]) {
     const p = await runPage(), opener = el(p, "filter-difficulty-help");
+    el(p,"filter-toggle").click();
     opener.click();
     if (unavailable === "hidden") el(p, "tool-filters").hidden = true;
     else if (unavailable === "disabled") opener.disabled = true;

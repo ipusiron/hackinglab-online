@@ -20,6 +20,8 @@ for (const lang of ["ja", "en"]) {
     const h=title(p,"day003");
     assert.equal(h.tagName,"H3"); assert.equal(h.getAttribute("tabindex"),"-1");
     assert.equal(p.document.activeElement,h);
+    assert.equal(p.document.getElementById("search-row").hidden,false);
+    assert.equal(p.document.getElementById("tool-filters").hidden,true);
     assert.equal(p.document.scrollCalls.length,1);
     assert.match(p.document.title,lang==="ja" ? /（Day003）｜ハッキング/ : /\(Day003\) \| Hacking/);
     const before=p.document.scrollCalls.length;
@@ -32,6 +34,7 @@ for (const lang of ["ja", "en"]) {
     assert.deepEqual(ids(p),requested.slice(0,12));
     assert.equal(p.document.getElementById("book-banner").hidden,true);
     assert.equal(p.document.getElementById("tool-filters").hidden,true);
+    assert.equal(p.document.getElementById("search-row").hidden,true);
     assert.equal(p.document.getElementById("filter-book").value,"");
     assert.equal(p.document.getElementById("filter-search-input").value,"");
     assert.match(status(p),lang==="ja" ? /見つからない.*最初の12本/ : /could not be found.*first 12/);
@@ -103,8 +106,10 @@ test("N7: Clear pushes once; Back/Forward restores set and saved view without re
   const p=await runPage({search:"?tools=3,8#day008"});
   const clear=p.document.getElementById("set-banner-clear");clear.focus();
   p.context.scrollY=456;
-  const initialJumps=p.document.scrollCalls.length;
   clear.dispatch("click");
+  assert.equal(p.document.activeElement.id,"filter-search-input");
+  const initialJumps=p.document.scrollCalls.length;
+  assert.equal(p.document.scrollCalls.at(-1).element.id,"filter-search-input");
   assert.equal(p.context.history.length,2);
   assert.equal(cards(p).length,visible.length);
   await p.back();

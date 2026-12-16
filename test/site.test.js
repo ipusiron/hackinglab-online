@@ -472,17 +472,18 @@ test("H23: 明暗とも検索欄の案内文は4.5:1以上、入力欄の枠線�
       assert.ok(m, `${scheme}: 解決できない色 ${resolved}`);
       return m[0].length === 4 ? "#" + [...m[0].slice(1)].map(c => c + c).join("") : m[0];
     };
-    const fieldBg = color(declaration(bodyOf('#tool-filters input[type="search"]'), "background-color"));
+    const fieldBg = color(declaration(bodyOf('#search-row input[type="search"]'), "background-color"));
     const boxBg = color(declaration(bodyOf("#tool-filters"), "background-color"));
+    const pageBg = color(palette["--page-bg"]);
     const ph = bodyOf('.filter-search input[type="search"]::placeholder');
     const phColor = color(declaration(ph, "color"));
     assert.match(ph, /opacity:\s*1\s*(?:;|$)/);
     const r = contrastRatio(phColor, fieldBg);
     assert.ok(r >= 4.5, `${scheme}: 案内文 ${phColor} / ${fieldBg} = ${r.toFixed(2)}:1`);
-    for (const sel of ["#tool-filters select", '#tool-filters input[type="search"]']) {
+    for (const sel of ["#tool-filters select", '#search-row input[type="search"]']) {
       const border = color(declaration(bodyOf(sel), "border"));
       const controlBg = color(declaration(bodyOf(sel), "background-color"));
-      for (const bg of [boxBg, controlBg]) {
+      for (const bg of [sel.startsWith("#search-row") ? pageBg : boxBg, controlBg]) {
         const rb = contrastRatio(border, bg);
         assert.ok(rb >= 3, `${scheme}: ${sel} の枠線 ${border} / ${bg} = ${rb.toFixed(2)}:1`);
       }
