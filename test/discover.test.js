@@ -9,32 +9,34 @@ const read = file => fs.readFileSync(path.join(ROOT, file), "utf8");
 const decode = value => value.replaceAll("&amp;", "&");
 
 test("DC1: discovery assets, downloads and local links exist in the public deployment", () => {
-  const html = read("discover.html");
-  const origin = "https://hackinglab.online/discover.html";
+  const origin = "https://hackinglab.online/";
   const deploy = read(".github/workflows/deploy-pages.yml");
-  const publicFiles = new Set(["index.html", "list.html", "discover.html", "updates.html", "print.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "CNAME"]);
+  const publicFiles = new Set(["index.html", "list.html", "discover.html", "compare.html", "updates.html", "print.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "CNAME"]);
   const publicDirs = new Set(["css", "js", "data", "favicon", "assets"]);
   const publicIds = new Set(JSON.parse(read("data/tools.json")).tools.filter(tool => tool.hub !== false).map(tool => tool.id));
-  for (const [, value] of html.matchAll(/\b(?:href|src|poster)="([^"]+)"/g)) {
-    const url = new URL(decode(value), origin);
-    if (url.origin !== new URL(origin).origin) continue;
-    const file = decodeURIComponent(url.pathname).replace(/^\//, "") || "index.html";
-    assert.ok(publicFiles.has(file) || publicDirs.has(file.split("/")[0]), `Not in deployment: ${file}`);
-    assert.ok(fs.existsSync(path.join(ROOT, file)), `Missing local resource: ${file}`);
-    if (file === "discover.html" && url.hash) assert.ok(html.includes(`id="${url.hash.slice(1)}"`), `Missing section: ${url.hash}`);
-    if (file === "index.html" && url.searchParams.has("tools")) {
-      const ids = url.searchParams.get("tools").split(",");
-      for (const id of ids) assert.ok(publicIds.has(id), `Unknown collection tool: ${id}`);
-      if (url.hash) assert.ok(ids.includes(url.hash.slice(1)), `Focused tool is outside its collection: ${url.hash}`);
+  for (const page of ["discover.html", "compare.html"]) {
+    const html = read(page);
+    for (const [, value] of html.matchAll(/\b(?:href|src|poster)="([^"]+)"/g)) {
+      const url = new URL(decode(value), origin + page);
+      if (url.origin !== new URL(origin).origin) continue;
+      const file = decodeURIComponent(url.pathname).replace(/^\//, "") || "index.html";
+      assert.ok(publicFiles.has(file) || publicDirs.has(file.split("/")[0]), `Not in deployment: ${file}`);
+      assert.ok(fs.existsSync(path.join(ROOT, file)), `Missing local resource: ${file}`);
+      if (file === page && url.hash) assert.ok(html.includes(`id="${url.hash.slice(1)}"`), `Missing section: ${url.hash}`);
+      if (file === "index.html" && url.searchParams.has("tools")) {
+        const ids = url.searchParams.get("tools").split(",");
+        for (const id of ids) assert.ok(publicIds.has(id), `Unknown collection tool: ${id}`);
+        if (url.hash) assert.ok(ids.includes(url.hash.slice(1)), `Focused tool is outside its collection: ${url.hash}`);
+      }
     }
   }
-  assert.match(deploy, /cp index\.html list\.html discover\.html updates\.html print\.html 404\.html robots\.txt sitemap\.xml llms\.txt [0-9a-f]{32}\.txt CNAME _site\//);
+  assert.match(deploy, /cp index\.html list\.html discover\.html compare\.html updates\.html print\.html 404\.html robots\.txt sitemap\.xml llms\.txt [0-9a-f]{32}\.txt CNAME _site\//);
   assert.match(deploy, /cp -R css js data favicon assets _site\//);
-  assert.match(deploy, /find index\.html list\.html discover\.html updates\.html print\.html 404\.html robots\.txt sitemap\.xml llms\.txt [0-9a-f]{32}\.txt CNAME css js data favicon assets -type l/);
+  assert.match(deploy, /find index\.html list\.html discover\.html compare\.html updates\.html print\.html 404\.html robots\.txt sitemap\.xml llms\.txt [0-9a-f]{32}\.txt CNAME css js data favicon assets -type l/);
 });
 
 test("DC2: public social previews are real 1200 by 630 PNG files", () => {
-  for (const file of ["index.html", "discover.html"]) {
+  for (const file of ["index.html", "discover.html", "compare.html"]) {
     const html = read(file);
     const raw = html.match(/<meta property="og:image" content="([^"]+)"/);
     assert.ok(raw, file);
@@ -97,4 +99,38 @@ test("DC4: self-checks are optional bilingual disclosures with onward progress l
     const followup = article.slice(article.indexOf(checks[0][0]) + checks[0][0].length);
     assert.match(followup, new RegExp(`id="record-${id}"[^>]*href="\\./index\\.html\\?tools=${id}#${id}"`));
   }
+});
+
+test("DC5: comparison uses two public demos, local sample images and native controls", () => {
+  const html = read("compare.html").replace(AN.TAG, "");
+  const origin = "https://hackinglab.online/compare.html";
+  assert.ok(read("discover.html").includes('data-hub-link href="./compare.html"'));
+  assert.ok(AN.PAGES.includes("compare.html"));
+  assert.ok(read("sitemap.xml").includes("<loc>" + origin + "</loc>"));
+  assert.ok(read("llms.txt").includes("(" + origin + ")"));
+  assert.ok(html.includes('rel="canonical" href="' + origin + '"'));
+  assert.doesNotMatch(html, /unsafe-inline|\son\w+\s*=|\sstyle\s*=|<form\b|<iframe\b/i);
+  const catalog = JSON.parse(read("data/tools.json")).tools;
+  const articles = [...html.matchAll(/<article class="sample" aria-labelledby="(day\d+)">([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(articles.map(m => m[1]), ["day102", "day116"]);
+  for (const [, id, article] of articles) {
+    const tool = catalog.find(tool => tool.id === id && tool.hub !== false);
+    assert.ok(tool && article.includes(tool.title));
+    assert.ok(article.includes('data-demo-link href="' + tool.demo_url + '" target="_blank" rel="noopener"'));
+    assert.ok(article.includes('<details class="experiment-check" id="check-' + id + '">'));
+    const options = [...article.matchAll(/<input type="radio" name="(\w+)" id="([\w-]+)"( checked)?>/g)];
+    assert.equal(options.length, id === "day102" ? 2 : 3);
+    assert.equal(options.filter(option => option[3]).length, 1);
+    assert.equal(new Set(options.map(option => option[1])).size, 1);
+    for (const [, , name] of options) {
+      assert.ok(article.includes('<label for="' + name + '">'));
+      const src = "./assets/discover/" + name + ".png";
+      const png = fs.readFileSync(path.join(ROOT, src));
+      assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+      assert.ok(article.includes(`src="${src}" width="${png.readUInt32BE(16)}" height="${png.readUInt32BE(20)}"`));
+      assert.ok(read("css/compare.css").includes("#" + name + ":checked ~ .sample-screen"));
+    }
+    for (const lang of ["ja", "en"]) assert.ok(article.includes('data-alt-' + lang + '="'));
+  }
+  assert.ok(html.includes('href="./index.html?tools=day102,day116"'));
 });

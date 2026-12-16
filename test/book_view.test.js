@@ -348,3 +348,39 @@ test("BV18: explicit progress changes announce count/zero results ahead of unkno
     assert.match(status.textContent, unavailable ? /Couldn't load the book list/ : /Book not found/);
   }
 });
+
+test("Chapter links count retained cards per section and keep the whole-book total unique", async () => {
+  const book = books.find(b => b.slug === "genai-crypto");
+  const tool = tools.find(t => t.id === "day003"); // Listed in two sections.
+  const p = await runPage({ search: "?book=" + book.slug, storedValues: { ["progress_" + tool.slug]: "1" } });
+  const links = () => el(p, "book-banner").querySelectorAll(".book-jump-link");
+  const stats = () => links().map(a => a.querySelector(".book-jump-progress").textContent);
+  const expected = lang => links().map(a => {
+    const group = a.dataset.part.slice(5);
+    const levels = cards(p).filter(c => c.dataset.group === group).map(c => c.querySelector(".tool-progress-select").value);
+    const n = value => levels.filter(v => v === value).length;
+    return lang === "ja" ? "学習中 " + n("1") + "本・未着手 " + n("0") + "本" : n("1") + " in progress · " + n("0") + " not started";
+  });
+  assert.ok(links().length >= 2);
+  assert.deepEqual(stats(), expected("ja"));
+  assert.ok(stats().filter(s => s.includes("学習中 1本")).length >= 2);
+  assert.equal(p.evaluate("bookTargetSet.size"), HB.expandTargetIds(book, tools).size);
+  const first = links()[0];
+  const control = cards(p).find(c => c.dataset.toolId === tool.id).querySelector(".tool-progress-select");
+  control.focus(); chooseProgress(control, 2);
+  assert.equal(links()[0], first);
+  assert.equal(p.document.activeElement, control);
+  assert.deepEqual(stats(), expected("ja"));
+  p.values.set("progress_" + tool.slug, "1");
+  p.dispatch("pageshow", { persisted: true });
+  assert.deepEqual(stats(), expected("ja"));
+  el(p, "lang-en").click();
+  assert.deepEqual(stats(), expected("en"));
+  search(p, tool.id);
+  assert.ok(links().length >= 2);
+  assert.ok(stats().every(s => s === "1 in progress · 0 not started"));
+  change(p, "filter-progress", "1");
+  chooseProgress(cards(p)[0].querySelector(".tool-progress-select"), 0);
+  assert.ok(stats().every(s => s === "0 in progress · 1 not started"));
+  assert.equal(new Set(cards(p).map(c => c.dataset.toolId)).size, 1);
+});

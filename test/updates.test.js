@@ -43,7 +43,8 @@ test("updates: public listing dates and bilingual curated release records remain
       assert.ok(html.includes(item[`description_${lang}`]));
     }
   }
-  assert.equal(validateUpdates(updates)[0].id, "search-reason-self-check");
+  assert.equal(validateUpdates(updates)[0].id, "compare-codes");
+  assert.ok(validateUpdates(updates).some(item => item.id === "search-reason-self-check"));
 });
 
 test("updates: malformed records and unsafe destinations fail before generation", () => {
@@ -131,4 +132,23 @@ test("updates: generation and deployment include updates and the companion print
   assert.match(deploy, /cp index\.html[^\n]*updates\.html[^\n]*print\.html/);
   const update = fs.readFileSync(path.join(root, ".github/workflows/update-tools.yml"), "utf8");
   for (const line of update.split(/\r?\n/).filter(line => /git (diff|add)/.test(line))) assert.ok(line.includes("updates.html"));
+});
+
+test("updates: curated tool changes use verified repository links and public cards", () => {
+  assert.ok(html.includes('id="tool-improvements"'));
+  const notes = updates.tool_improvements;
+  for (const note of notes) {
+    for (const lang of ["ja", "en"]) {
+      assert.ok(html.includes(note[lang]));
+      assert.ok(html.includes("?tools=" + note.id + "&amp;lang=" + lang + "#" + note.id));
+    }
+  }
+  const missing = { ...tools, tools: tools.tools.filter(t => !notes.some(n => n.id === t.id)) };
+  assert.ok(!buildUpdatesPage(missing, updates).includes('id="tool-improvements"'));
+  for (const edit of [{ source_url: "https://example.org/" }, { published_on: "2026-02-30" },
+    { source_url: "https://github.com/ipusiron/wrong-tool/pull/1" }, { en: " " }]) {
+    const bad = copy(updates);
+    Object.assign(bad.tool_improvements[0], edit);
+    assert.throws(() => buildUpdatesPage(tools, bad), /tool improvement/);
+  }
 });

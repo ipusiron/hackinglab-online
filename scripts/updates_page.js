@@ -33,7 +33,7 @@ function validateUpdates(data) {
       if (typeof item[field] !== "string" || !item[field].trim()) throw new Error("Missing update field: " + field);
     }
     // These are deliberate destinations, not arbitrary external links.
-    if (!/^\.\/(?:index\.html(?:\?(?:tab=dashboard|maxDifficulty=[1-4]|tools=day\d{3,}(?:,day\d{3,}){0,11}))?|discover\.html)$/.test(item.href)) throw new Error("Invalid update destination");
+    if (!/^\.\/(?:index\.html(?:\?(?:tab=dashboard|maxDifficulty=[1-4]|tools=day\d{3,}(?:,day\d{3,}){0,11}))?|(?:discover|compare)\.html)$/.test(item.href)) throw new Error("Invalid update destination");
     const publishedSource = /^https:\/\/github\.com\/ipusiron\/hackinglab-online\/pull\/[1-9]\d*$/.test(item.source_url) && item.source_ref === undefined;
     const sameRelease = item.source_ref === "current-release" && item.source_url === undefined;
     if (!publishedSource && !sameRelease) throw new Error("Missing published update source or current-release reference");
@@ -51,6 +51,39 @@ function localLink(href, ja, en, className = "text-link") {
   };
   return make("ja", ja) + make("en", en);
 }
+// Editorial notes refer to a released tool PR. Fall back to hiding notes
+// whose tool is no longer public instead of linking to a stale catalog card.
+function improvementSection(toolsData, data) {
+  const notes = data.tool_improvements ?? [];
+  if (!Array.isArray(notes)) throw new Error("Invalid tool improvements");
+  const catalog = new Map(toolsData.tools.filter(t => t.hub !== false).map(t => [t.id, t]));
+  const lines = [];
+  const seen = new Set();
+  for (const note of notes) {
+    const { id, published_on: date, source_url: source } = note;
+    if (!/^day\d{3,}$/.test(id) || !validDate(date) || seen.has(source) ||
+        !/^https:\/\/github\.com\/ipusiron\/[a-z0-9-]+\/pull\/[1-9]\d*$/.test(source) ||
+        !["ja", "en"].every(lang => typeof note[lang] === "string" && note[lang].trim())) {
+      throw new Error("Invalid tool improvement");
+    }
+    seen.add(source);
+    const tool = catalog.get(id);
+    if (!tool) continue;
+    if (source.split("/")[4] !== tool.slug) throw new Error("Unexpected tool improvement source");
+    const label = "Day" + id.slice(3) + " · " + tool.title;
+    lines.push(`          <li><time datetime="${date}">${date}</time>`,
+      `            <h3>${escapeHtml(label)}</h3>`,
+      `            <p>${bilingual(note.ja, note.en)}</p>`,
+      `            <div class="entry-links">${localLink("./index.html?tools=" + id + "#" + id, "このツールを見る", "View this tool")}</div>`,
+      "          </li>");
+  }
+  return lines.length ? [
+    '      <section aria-labelledby="tool-improvements">',
+    `        <h2 id="tool-improvements">${bilingual("使いやすくなったツール", "Improved tools")}</h2>`,
+    '        <ol class="update-list">', ...lines, '        </ol>', '      </section>'
+  ] : [];
+}
+
 function buildUpdatesPage(toolsData, updatesData) {
   const updates = validateUpdates(updatesData);
   const tools = recentTools(toolsData);
@@ -73,7 +106,7 @@ function buildUpdatesPage(toolsData, updatesData) {
     '        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN<span class="visually-hidden"> English</span></button>',
     '      </nav>', '    </header>', '    <main id="main-content" tabindex="-1">',
     `      <h1>${bilingual("更新情報", "What’s new")}</h1>`,
-    `      <p class="intro">${bilingual("サイトの主な改良と、新しく掲載されたツールを紹介します。", "See notable site improvements and newly listed tools.")}</p>`,
+    `      <p class="intro">${bilingual("サイトの主な改良、使いやすくなったツール、新しく掲載されたツールを紹介します。", "Explore site changes, improvements to existing tools and new additions.")}</p>`,
     '      <section aria-labelledby="site-improvements">',
     `        <h2 id="site-improvements">${bilingual("サイトの主な改良", "Site improvements")}</h2>`,
     '        <ol class="update-list">'
@@ -84,7 +117,8 @@ function buildUpdatesPage(toolsData, updatesData) {
       `            <p>${bilingual(item.description_ja, item.description_en)}</p>`,
       `            <div class="entry-links">${localLink(item.href, item.link_ja, item.link_en)}</div>`, "          </li>");
   }
-  lines.push('        </ol>', '      </section>', '      <section aria-labelledby="recent-tools">',
+  lines.push('        </ol>', '      </section>', ...improvementSection(toolsData, updatesData),
+    '      <section aria-labelledby="recent-tools">',
     `        <h2 id="recent-tools">${bilingual("最近追加されたツール", "Recently added tools")}</h2>`,
     `        <p class="section-note">${bilingual("この一覧への初掲載日が新しい10本です。ツール自体の更新日ではありません。同じ日のツールはDay順に表示します。", "The 10 tools most recently listed in this catalog. Dates show first listing, not tool updates. Tools listed on the same day appear in Day order.")}</p>`,
     '        <ol class="tool-list">');

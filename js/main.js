@@ -363,6 +363,9 @@ function announceListCount(delay = 0, userInitiated = false) {
   if (!counts.shown) {
     const book = currentBook();
     message = emptyListText(book);
+    const recovery = document.getElementById("search-recovery");
+    if (recovery && !recovery.hidden) message += currentLang === "ja"
+      ? " 検索欄の下に候補があります。" : " Suggestions are available below the search box.";
   } else if (counts.shown === counts.total && !counts.outside) {
     message = currentLang === "ja" ? `全${counts.total}本を表示しています。` : `Showing all ${counts.total} tools.`;
   } else message = listText("count_announcement", counts);
@@ -2558,6 +2561,8 @@ function renderToolList(retainedIds, announceBookNotice = true) {
   const byId = new Map(tools.filter((t) => t.hub !== false).map((t) => [t.id, t]));
   const matched = toolSet.ids.length ? toolSet.ids.map((id) => byId.get(id)).filter(Boolean) : retainedIds ? tools.filter((t) => t.hub !== false && retainedIds.has(t.id)) : tools.filter(baseMatch);
 
+  renderSearchRecovery(matched, byId);
+
   // 出すものが前回と同じなら作り直さない（検索の1文字ごとに全部のカードを作り直すと、遅い端末で固まる）。
   // 言語・本・進捗が変わったときは、同じツールの並びでも文字・掲載箇所・進捗の表示が変わるので作り直す
   const listKey = [
@@ -2653,6 +2658,108 @@ function renderToolList(retainedIds, announceBookNotice = true) {
 function emptyListText(book) {
   if (filters.later && !getRecordTools().some((tool) => getTryLater(tool.id))) return listText("empty_later");
   return listText(book ? "empty_book" : "empty", { book: book && HB ? HB.bookLabel(book, currentLang) : "" });
+}
+
+// Only an explicit choice changes the query or filters. Keep the previous
+// wording in memory for one undo, never in the saved progress or a share URL.
+let searchUndo = null;
+
+function changeSearchWording(value, offerUndo) {
+  const input = document.getElementById("filter-search-input");
+  const previous = input.value;
+  clearToolHashForFilter();
+  commitUrl({ q: value }, "push");
+  input.value = value;
+  setSearchQuery(value);
+  if (offerUndo) searchUndo = previous;
+  finishSearchRecovery();
+}
+
+function finishSearchRecovery() {
+  renderToolList(undefined, false);
+  focusFilter("filter-search-input", { preventScroll: true }, true);
+  announceListCount(0, true);
+}
+
+// Find minimal sets of blockers. Dropping these filters is guaranteed to
+// restore at least one matching public tool without relaxing the query.
+function searchBlockers(matching) {
+  const conditions = [
+    [filterByBook, "書籍・プロジェクト", "Book or project", { book: "" }, { book: "", hash: "" }],
+    [filterByCategory, "カテゴリ", "Category", { categoryId: "", fieldId: "" }, { cat: "", field: "" }],
+    [filterByDifficulty, "難易度", "Difficulty", { maxDifficulty: "" }, { maxDifficulty: "" }],
+    [filterByProgress, "進捗", "Progress", { progress: "all" }, {}],
+    [filterByTryLater, "あとで試す", "Try later", { later: false }, {}]
+  ];
+  const options = [];
+  for (const tool of matching) {
+    const blocked = conditions.filter(([accept]) => !accept(tool));
+    if (!blocked.length) return [];
+    if (!options.some(row => row.length === blocked.length && row.every((c, i) => c === blocked[i]))) {
+      options.push(blocked);
+    }
+  }
+  return options.filter(row => !options.some(other =>
+    other.length < row.length && other.every(c => row.includes(c))
+  )).sort((a, b) => a.length - b.length).slice(0, 3);
+}
+
+function clearSearchBlockers(row) {
+  clearToolHashForFilter();
+  commitUrl(Object.assign({}, ...row.map(c => c[4])), "push");
+  Object.assign(filters, ...row.map(c => c[3]));
+  document.getElementById("filter-later").checked = filters.later;
+  setupFilterOptions();
+  finishSearchRecovery();
+  saveViewInHistory();
+}
+
+function renderSearchRecovery(matched, byId) {
+  const box = document.getElementById("search-recovery");
+  if (!box) return;
+  const hadFocus = box.contains(document.activeElement);
+  box.replaceChildren();
+  const ja = currentLang === "ja";
+  const add = (label, action, detail) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    if (detail) {
+      const name = document.createElement("span");
+      name.textContent = "Day" + detail.id.slice(3) + " · " + detail.title;
+      button.appendChild(name);
+    }
+    button.addEventListener("click", action);
+    box.appendChild(button);
+    return button;
+  };
+  if (filters.search && !toolSet.ids.length) {
+    if (!matched.length) {
+      const exact = Array.from(byId.values()).filter(filterBySearch);
+      if (exact.length) {
+        for (const row of searchBlockers(exact)) {
+          const names = row.map(c => c[ja ? 1 : 2]).join(ja ? "・" : " + ");
+          add(ja ? names + "の条件を外す" : "Remove filter: " + names, () => clearSearchBlockers(row));
+        }
+      } else if (HS?.suggestQueries) {
+        for (const { id, query } of HS.suggestQueries(filters.search, currentLang)) {
+          const tool = byId.get(id);
+          if (!tool || !filterByBook(tool) || !filterByCategory(tool) || !filterByDifficulty(tool) ||
+              !filterByProgress(tool) || !filterByTryLater(tool) ||
+              !HS.matches(getSearchEntry(tool), HS.parseQuery(query))) continue;
+          add(ja ? "「" + query + "」で探す" : "Search for “" + query + "”",
+            () => changeSearchWording(query, true), tool);
+          if (box.childNodes.length === 3) break;
+        }
+      }
+    }
+    if (searchUndo !== null) {
+      const undo = add(ja ? "元の検索語に戻す" : "Restore original search", () => changeSearchWording(searchUndo, false));
+      undo.id = "search-restore";
+    }
+  }
+  box.hidden = !box.childNodes.length;
+  if (hadFocus) focusFilter("filter-search-input", { preventScroll: true });
 }
 
 function appendEmptyState(listEl, book) {
@@ -2813,13 +2920,22 @@ function renderBookBanner(book, shownCount, displayGroups) {
     summary.id = "book-jump-summary";
     summary.textContent = isJa ? "章・節へ移動" : "Jump to section";
     details.appendChild(summary);
+    const links = document.createElement("div");
+    links.className = "book-jump-list";
     displayGroups.forEach((g) => {
       const a = document.createElement("a");
       a.className = "book-jump-link";
       a.dataset.part = "jump:" + g.key;
       a.href = `#book-group-${g.key}`;
       const label = HB.chapterTitle(book, g.key, currentLang);
-      a.textContent = `${label}${countSuffix(g.items.length)}`;
+      const title = document.createElement("span");
+      title.className = "book-jump-title";
+      title.textContent = label + countSuffix(g.items.length);
+      const counts = document.createElement("span");
+      counts.className = "book-jump-progress";
+      counts.dataset.group = g.key;
+      a.appendChild(title);
+      a.appendChild(counts);
       a.addEventListener("click", (e) => {
         e.preventDefault();
         const target = document.getElementById(`book-group-${g.key}`);
@@ -2838,8 +2954,9 @@ function renderBookBanner(book, shownCount, displayGroups) {
           /* 無視 */
         }
       });
-      details.appendChild(a);
+      links.appendChild(a);
     });
+    details.appendChild(links);
     banner.appendChild(details);
   }
 }
@@ -2860,6 +2977,29 @@ function createBackToSections(atEnd = false) {
   return link;
 }
 
+// buildGroups places a tool once in each related section. Count only displayed
+// cards, including retained cards that have since changed progress.
+function updateChapterProgress(cards) {
+  const labels = document.querySelectorAll("#book-banner .book-jump-progress");
+  if (!labels.length) return;
+  const sections = new Map();
+  for (const card of cards) {
+    const group = card.dataset.group;
+    if (!sections.has(group)) sections.set(group, { learning: 0, newTools: 0 });
+    const counts = sections.get(group);
+    const level = getProgress(card.dataset.slug);
+    if (level === 1) counts.learning++;
+    if (level === 0) counts.newTools++;
+  }
+  labels.forEach(label => {
+    const { learning, newTools } = sections.get(label.dataset.group);
+    const value = currentLang === "ja"
+      ? `学習中 ${learning}本・未着手 ${newTools}本`
+      : `${learning} in progress · ${newTools} not started`;
+    if (label.textContent !== value) label.textContent = value;
+  });
+}
+
 // Count retained DOM cards, including those now outside the progress condition.
 // Updating this metadata never replaces the focused card or banner controls.
 function updateBookViewMetadata(announceNotice = true) {
@@ -2867,6 +3007,7 @@ function updateBookViewMetadata(announceNotice = true) {
   const cards = Array.from(document.querySelectorAll("#tool-list .tool-card"));
   const unique = new Set(cards.map((card) => card.dataset.toolId)).size;
   if (note) {
+    updateChapterProgress(cards);
     const duplicate = cards.length > unique;
     note.hidden = !duplicate;
     const text = !duplicate ? "" : currentLang === "ja"
@@ -2973,6 +3114,7 @@ function filterBySearch(tool) {
 
 // 検索欄の値を検索語にして filters に入れる（描き直しはしない）。
 function setSearchQuery(raw) {
+  searchUndo = null;
   if (HS) {
     searchTerms = HS.parseQuery(raw);
     filters.search = searchTerms.join(" ");
@@ -2987,7 +3129,14 @@ function applySearch(raw) {
   clearToolHashForFilter();
   commitUrl({ q: raw });
   const before = filters.search;
+  // Editing dismisses undo even if whitespace or IME normalization leaves the list unchanged.
+  const undo = document.getElementById("search-restore");
   setSearchQuery(raw);
+  if (undo && filters.search === before) {
+    const box = undo.parentNode;
+    undo.remove();
+    box.hidden = !box.childNodes.length;
+  }
   if (filters.search === before) return;
   renderToolList(undefined, false);
   announceListCount(700, true);
@@ -3517,6 +3666,12 @@ function updateDashboardResume() {
   if (summary.textContent !== text) summary.textContent = text;
   panel.hidden = !candidates.length;
   const ids = new Set(candidates.map((tool) => tool.id));
+  // Promote one eligible recent tool, keeping the others in catalog order.
+  const latest = candidates.length > 1 ? readRecentTools().find(id => ids.has(id)) : null;
+  if (latest) {
+    const index = candidates.findIndex(tool => tool.id === latest);
+    if (index > 0) candidates.unshift(candidates.splice(index, 1)[0]);
+  }
   Array.from(list.children).forEach((row) => { if (!ids.has(row.dataset.toolId)) row.remove(); });
   const rows = new Map(Array.from(list.children).map((row) => [row.dataset.toolId, row]));
   candidates.forEach((tool) => {
@@ -3525,6 +3680,9 @@ function updateDashboardResume() {
       row = document.createElement("li");
       row.id = `resume-tool-${tool.id}`;
       row.dataset.toolId = tool.id;
+      const recent = document.createElement("small");
+      recent.className = "resume-recent-label";
+      row.appendChild(recent);
       const title = document.createElement("span");
       title.className = "resume-tool-title";
       const actions = document.createElement("div");
@@ -3549,6 +3707,10 @@ function updateDashboardResume() {
       row.appendChild(title); row.appendChild(actions);
       rows.set(tool.id, row);
     }
+    const recent = row.querySelector(".resume-recent-label");
+    recent.hidden = tool.id !== latest;
+    const recentText = recent.hidden ? "" : (isJa ? "この中で最後に開いたツール" : "Most recently opened");
+    if (recent.textContent !== recentText) recent.textContent = recentText;
     const title = row.querySelector(".resume-tool-title");
     const name = `${tool.title} (Day${tool.id.slice(3)})`;
     if (title.textContent !== name) title.textContent = name;
@@ -3579,7 +3741,7 @@ function updateDashboardResume() {
     if (record.textContent !== recordText) record.textContent = recordText;
     record.setAttribute("aria-label", isJa ? `記録を開く（${tool.title}の進捗欄へ移動）` : `Open progress (Go to progress for ${tool.title})`);
   });
-  // Reorder only when membership changed. Existing rows and native links survive redraws.
+  // Keep existing rows and native links when the order or membership changes.
   if (Array.from(list.children).map((row) => row.dataset.toolId).join(",") !== candidates.map((tool) => tool.id).join(",")) {
     candidates.forEach((tool) => list.appendChild(rows.get(tool.id)));
   }
@@ -4058,6 +4220,9 @@ function rememberOpenedTool(event) {
   const ids = [id, ...readRecentTools().filter((old) => old !== id)].slice(0, 5);
   recentStorageFailed = !progressStore.setItem(RECENT_TOOLS_KEY, JSON.stringify(ids));
   updateRecentTools();
+  // Let the browser follow a native demo link before moving its row.
+  if (link.closest("#dashboard-resume")) setTimeout(updateDashboardResume, 0);
+  else updateDashboardResume();
 }
 
 function focusToolsTab() {
@@ -4224,6 +4389,7 @@ function setupDiscoveryUI() {
   document.getElementById("recent-tools-clear")?.addEventListener("click", () => {
     recentStorageFailed = !progressStore.setItem(RECENT_TOOLS_KEY, "[]");
     updateRecentTools();
+    updateDashboardResume();
   });
   document.getElementById("later-share-copy")?.addEventListener("click", copyLaterSelection);
   document.getElementById("later-share")?.addEventListener("toggle", () => { laterShareGeneration++; });

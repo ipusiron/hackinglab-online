@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QRコードとバーコード、一部を隠しても読める？｜ハッキング・ラボ・オンライン</title>
+    <meta name="description" content="QRコードの真ん中に線を引く。バーコードの上を隠す。まだ読めるのはどっち？　2つのサンプルで試せます。">
+    <link rel="canonical" href="https://hackinglab.online/compare.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="QRコードとバーコード、一部を隠しても読める？">
+    <meta property="og:description" content="QRコードの真ん中に線を引く。バーコードの上を隠す。まだ読めるのはどっち？　2つのサンプルで試せます。">
+    <meta property="og:site_name" content="ハッキング・ラボ・オンライン（Hacking Lab Online）">
+    <meta property="og:url" content="https://hackinglab.online/compare.html">
+    <meta property="og:image" content="https://hackinglab.online/assets/social/compare.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="中央に線を引いたQRコードと、上部を黒く隠したバーコード">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://hackinglab.online/assets/social/compare.png">
+    <meta name="twitter:image:alt" content="中央に線を引いたQRコードと、上部を黒く隠したバーコード">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; media-src 'self'; connect-src https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <link rel="icon" href="./favicon/HLO.ico" sizes="any">
+    <link rel="stylesheet" href="./css/discover.css">
+    <link rel="stylesheet" href="./css/compare.css">
+    <script src="./js/lang.js"></script>
+    <script src="./js/discover.js" defer></script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcabd0c28fc54bf09726ad356da60f3e"}'></script>
+  </head>
+  <body class="compare">
+    <a class="skip-link" href="#main-content"><span class="label-ja" lang="ja">本文へ</span><span class="label-en" lang="en">Skip to content</span></a>
+    <header class="discover-header">
+      <a class="discover-brand" data-hub-link href="./index.html"><img src="./favicon/HLO_32.png" alt="" width="32" height="32"><span><span class="label-ja" lang="ja">ハッキング・ラボ・オンライン</span><span class="label-en" lang="en">Hacking Lab Online</span></span></a>
+      <nav class="language-controls" aria-label="言語 / Language" hidden>
+        <button type="button" data-lang="ja" aria-pressed="true" lang="ja">JA<span class="visually-hidden"> 日本語</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN<span class="visually-hidden"> English</span></button>
+      </nav>
+    </header>
+    <main class="discover-main" id="main-content" tabindex="-1">
+      <section class="discover-intro" aria-labelledby="compare-title">
+        <p class="eyebrow"><span class="label-ja" lang="ja">身近な仕組みを比べる実験</span><span class="label-en" lang="en">An experiment with everyday codes</span></p>
+        <h1 id="compare-title"><span class="label-ja" lang="ja">QRコードとバーコード、<wbr>一部を隠しても読める？</span><span class="label-en" lang="en">Can you still read a partly covered QR code or barcode?</span></h1>
+        <p class="intro-copy"><span class="label-ja" lang="ja">画像を切り替えて、どれが読めそうか予想してみましょう。2つのツールで同じサンプルを使って確かめられます。</span><span class="label-en" lang="en">Switch between the images and predict which ones will still scan. Then test the same samples in the two tools.</span></p>
+        <p class="intro-note"><span class="label-ja" lang="ja">登録も写真の用意も不要です。ツールは新しいタブで開きます。</span><span class="label-en" lang="en">No account or personal photos needed. Both tools open in a new tab.</span></p>
+      </section>
+      <noscript><p class="noscript-note"><span class="label-ja" lang="ja">このページで画像の切り替えと結果の確認ができます。ツールの操作にはJavaScriptが必要です。</span><span class="label-en" lang="en">You can switch images and check the results here. The tools themselves require JavaScript.</span></p></noscript>
+
+      <div class="compare-pair">
+        <article class="sample" aria-labelledby="day102">
+          <div class="experiment-heading">
+            <p class="experiment-number" lang="en">Day102 · QRCrashTest</p>
+            <h2 id="day102"><span class="label-ja" lang="ja">真ん中に線を引いたら？</span><span class="label-en" lang="en">A line across the middle?</span></h2>
+          </div>
+          <fieldset class="preview">
+            <legend class="visually-hidden"><span class="label-ja" lang="ja">QRコードの画像</span><span class="label-en" lang="en">QR code image</span></legend>
+            <input type="radio" name="qr" id="qr-original">
+            <label for="qr-original"><span class="label-ja" lang="ja">元の画像</span><span class="label-en" lang="en">Original</span></label>
+            <input type="radio" name="qr" id="qr-line" checked>
+            <label for="qr-line"><span class="label-ja" lang="ja">短い線</span><span class="label-en" lang="en">Short line</span></label>
+            <div class="sample-screen">
+              <div class="qr original"><img src="./assets/discover/qr-original.png" width="500" height="501" alt="加工前のQRコード" data-alt-ja="加工前のQRコード" data-alt-en="Unmodified QR code"></div>
+              <div class="qr line"><img src="./assets/discover/qr-line.png" width="500" height="501" alt="QRコードの中央に短い黒い横線を引いた例" data-alt-ja="QRコードの中央に短い黒い横線を引いた例" data-alt-en="A short horizontal line across the center of the QR code"></div>
+            </div>
+          </fieldset>
+          <ol class="experiment-steps">
+            <li><span class="label-ja" lang="ja">「サンプル1（URL）」を選び、「復号データ」に表示されるURLを確認します。</span><span class="label-en" lang="en">Choose “Sample 1 (URL)” and check the URL under “Decoded data”. If the tool opens in Japanese, select “English” first.</span></li>
+            <li><span class="label-ja" lang="ja">「ペン」で中央に短い横線を引きます。「読み取り結果」に同じURLが出ますか？</span><span class="label-en" lang="en">Use “Pen” to draw a short line across the center. Do you still get the same URL?</span></li>
+          </ol>
+          <a class="primary-link" data-demo-link href="https://ipusiron.github.io/qrcrashtest/" target="_blank" rel="noopener"><span class="label-ja" lang="ja">QRコードで試す</span><span class="label-en" lang="en">Try the QR code</span> <span aria-hidden="true">↗</span></a>
+          <details class="experiment-check" id="check-day102">
+            <summary><span class="label-ja" lang="ja">線を引いた結果を見る</span><span class="label-en" lang="en">See the result with the line</span></summary>
+            <p><span class="label-ja" lang="ja">上の短い線では元のURLを読み取れました。QRコードには、データの一部が欠けても復元できるように、誤り訂正用の情報が入っています。</span><span class="label-en" lang="en">With the short line shown here, the tool read the original URL. A QR code includes error correction information that can help recover missing data.</span></p>
+            <p><span class="label-ja" lang="ja">「ダメージをリセット」を押して、線の位置や長さを変えてみましょう。</span><span class="label-en" lang="en">Choose “Reset Damage” and try moving the line or changing its length.</span></p>
+          </details>
+        </article>
+
+        <article class="sample" aria-labelledby="day116">
+          <div class="experiment-heading">
+            <p class="experiment-number" lang="en">Day116 · Codabar Lens</p>
+            <h2 id="day116"><span class="label-ja" lang="ja">バーの上を隠したら？</span><span class="label-en" lang="en">What if you cover the top?</span></h2>
+          </div>
+          <fieldset class="preview">
+            <legend class="visually-hidden"><span class="label-ja" lang="ja">バーコードの画像</span><span class="label-en" lang="en">Barcode image</span></legend>
+            <input type="radio" name="bars" id="nw7-original">
+            <label for="nw7-original"><span class="label-ja" lang="ja">元の画像</span><span class="label-en" lang="en">Original</span></label>
+            <input type="radio" name="bars" id="nw7-top" checked>
+            <label for="nw7-top"><span class="label-ja" lang="ja">上を隠す</span><span class="label-en" lang="en">Top covered</span></label>
+            <input type="radio" name="bars" id="nw7-gap">
+            <label for="nw7-gap"><span class="label-ja" lang="ja">1文字消す</span><span class="label-en" lang="en">One erased</span></label>
+            <div class="sample-screen">
+              <div class="bars original"><img src="./assets/discover/nw7-original.png" width="1048" height="391" alt="加工前のバーコード" data-alt-ja="加工前のバーコード" data-alt-en="Unmodified barcode"></div>
+              <div class="bars top"><img src="./assets/discover/nw7-top.png" width="1048" height="391" alt="上を黒く隠し、下にバーの並びが残った画像" data-alt-ja="上を黒く隠し、下にバーの並びが残った画像" data-alt-en="A black strip covers the top. The bars remain visible below it."></div>
+              <div class="bars gap"><img src="./assets/discover/nw7-gap.png" width="1048" height="391" alt="中央で1文字分のバーを縦に消した画像" data-alt-ja="中央で1文字分のバーを縦に消した画像" data-alt-en="One whole character is erased near the middle of the barcode."></div>
+            </div>
+          </fieldset>
+          <ol class="experiment-steps">
+            <li><span class="label-ja" lang="ja">「数字の例」で「このサンプルを画像実験へ」を押します。</span><span class="label-en" lang="en">Select “Digits” and choose “Use this sample in Image lab”.</span></li>
+            <li><span class="label-ja" lang="ja">「上の部分を黒く隠す」と「中央付近の1文字を白く隠す」を順に選びます。どちらも番号が読めますか？</span><span class="label-en" lang="en">Try “Cover the upper part in black”, then “Erase one middle character in white”. Can the reader still get the number in both cases?</span></li>
+          </ol>
+          <a class="primary-link" data-demo-link href="https://ipusiron.github.io/codabar-lens/" target="_blank" rel="noopener"><span class="label-ja" lang="ja">バーコードで試す</span><span class="label-en" lang="en">Try the barcode</span> <span aria-hidden="true">↗</span></a>
+          <details class="experiment-check" id="check-day116">
+            <summary><span class="label-ja" lang="ja">2通りの結果を見る</span><span class="label-en" lang="en">See both barcode results</span></summary>
+            <p><span class="label-ja" lang="ja">上を隠しても、下にはバーと隙間の幅の並びが残ります。この例では <code>123456</code> と読めました。</span><span class="label-en" lang="en">Covering the top leaves the pattern of bars and spaces intact along the bottom. The reader returned <code>123456</code>.</span></p>
+            <p><span class="label-ja" lang="ja">1文字分を上から下まで消すと、その並びが途中で欠けます。この読取器では番号を読み取れませんでした。</span><span class="label-en" lang="en">Erasing a whole character from top to bottom leaves a gap in that pattern. This reader could no longer read the number.</span></p>
+          </details>
+        </article>
+      </div>
+
+      <section class="reflection" aria-labelledby="compare-end">
+        <h2 id="compare-end"><span class="label-ja" lang="ja">何が残っていれば読めた？</span><span class="label-en" lang="en">What information was left?</span></h2>
+        <p><span class="label-ja" lang="ja">QRコードとバーコードで、隠れたところをどう補えたか、自分の言葉で説明してみましょう。</span><span class="label-en" lang="en">In your own words, how could each reader recover the message even when part of the image was hidden?</span></p>
+        <p class="intro-note"><span class="label-ja" lang="ja">結果はこのサンプルと読取器での一例です。隠す場所や範囲、使う読取器で変わります。</span><span class="label-en" lang="en">These results apply to the samples and readers used here. They can change with the position and size of the mark or the reader used.</span></p>
+        <div class="experiment-links">
+          <a class="text-link" data-hub-link href="./index.html?tools=day102,day116"><span class="label-ja" lang="ja">2本のカードを開いて進捗を記録</span><span class="label-en" lang="en">Open both tool cards to record progress</span></a>
+          <a class="text-link" data-hub-link href="./discover.html"><span class="label-ja" lang="ja">見えない文字の実験へ</span><span class="label-en" lang="en">Try the invisible text experiment</span></a>
+        </div>
+      </section>
+      <details class="share-materials" id="share-materials">
+        <summary><span class="label-ja" lang="ja">この体験を紹介する</span><span class="label-en" lang="en">Share these experiments</span></summary>
+        <div class="share-content">
+          <p><span class="label-ja" lang="ja">下の文と紹介画像を、授業や記事で使えます。</span><span class="label-en" lang="en">Use the description and image in your class or article.</span></p>
+          <label for="share-description"><span class="label-ja" lang="ja">紹介文とページのリンク</span><span class="label-en" lang="en">Description and page link</span></label>
+          <textarea id="share-description" rows="5" readonly spellcheck="false">QRコードの真ん中に線を引く。バーコードの上を隠す。まだ読めるのはどっち？　2つのサンプルで試せます。
+https://hackinglab.online/compare.html</textarea>
+          <button class="copy-button" id="copy-description" type="button" hidden><span class="label-ja" lang="ja">紹介文をコピー</span><span class="label-en" lang="en">Copy description</span></button>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          <ul class="download-links"><li><a href="./assets/social/compare.png" download><span class="label-ja" lang="ja">この実験の紹介画像（PNG・1200×630）</span><span class="label-en" lang="en">Download the experiment image (PNG, 1200×630)</span></a></li></ul>
+        </div>
+      </details>
+    </main>
+    <footer class="discover-footer"><a data-hub-link href="./index.html"><span class="label-ja" lang="ja">ハッキング・ラボ・オンライン</span><span class="label-en" lang="en">Hacking Lab Online</span></a><span>Created by IPUSIRON</span></footer>
+  </body>
+</html>

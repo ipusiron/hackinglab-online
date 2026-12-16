@@ -423,3 +423,46 @@ test("QD5: カテゴリー名（日英）と別名で探すと、そのカテゴ
   }
   assert.ok(checked > 0, "ツールのあるカテゴリーが1つもない");
 });
+
+test("Purpose suggestions point to a real matching tool in each language without changing matches", () => {
+  for (const [id, ja, en] of [
+    ["day007", "写真の位置情報を消したい", "remove location data from a photo"],
+    ["day023", "同じに見えるのに文字が違う", "two strings look identical"],
+    ["day021", "2枚の画像を比べたい", "show differences between two screenshots"],
+    ["day131", "ロープの結び方", "how to tie a knot"],
+    ["day001", "パスワードが強いか", "how strong is my password"],
+    ["day039", "リンクの追跡情報を取りたい", "strip tracking from a URL"],
+    ["day040", "ファイルの本当の種類を知りたい", "check the file type"],
+    ["day077", "ブラウザーの指紋を知りたい", "show my browser fingerprint"],
+    ["day102", "ＱＲコードが汚れたら読める？", "try a damaged QR code"]
+  ]) {
+    for (const [lang, raw] of [["ja", ja], ["en", en]]) {
+      const before = find(raw);
+      const candidate = S.suggestQueries(raw, lang).find(x => x.id === id);
+      assert.ok(candidate, raw);
+      assert.ok(find(candidate.query).includes(id), candidate.query);
+      assert.deepEqual(find(raw), before);
+    }
+  }
+});
+
+test("Purpose suggestions skip unsupported tasks, pasted URLs, oversized text and explicit Day numbers", () => {
+  for (const q of ["", "Day 777 compare images", "Ｄａｙ０２１ 画像を比較", "靴紐の結び方",
+    "写真で地図の場所を知りたい", "パスワードを生成したい", "convert the file type",
+    "https://example.org/compare-images", "an image".repeat(50) + " compare"]) {
+    assert.deepEqual(S.suggestQueries(q, "ja"), [], q);
+  }
+});
+
+test("Purpose suggestions distinguish adding metadata from removing it and rope crossings from speed", () => {
+  for (const q of ["How do I add GPS coordinates to a photo?", "位置情報を写真に付与する", "リンクに追跡情報を追加",
+    "append tracking to URLs", "Convert 10 knots to miles per hour", "速度の単位をノットに変換"]) {
+    assert.deepEqual(S.suggestQueries(q, "en"), []);
+  }
+  assert.equal(S.suggestQueries("which strand goes over in a bowline?", "en")[0].id, "day131");
+  for (const lang of ["ja", "en"]) {
+    const [choice] = S.suggestQueries("where was my picture taken?", lang);
+    assert.deepEqual(find(choice.query), ["day007"]);
+    assert.doesNotMatch(choice.query, /消す|removal/);
+  }
+});
