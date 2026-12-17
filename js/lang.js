@@ -6,6 +6,8 @@
 // 言語：CSS が .label-ja / .label-en をこの lang で出し分けるので、保存した言語が英語でも、最初の描画から英語になる。
 // 決める順は、URL の ?lang=（ja か en。大文字・前後の空白は直し、ほかの値は無視）→ この端末に保存した言語 → 日本語。
 // ブラウザーの言語では切り替えない。保存するのは JA・EN を押したときだけ（js/main.js）で、?lang= で開いただけでは保存しない。
+// 英語の案内：?lang= も保存した言語もなく、ブラウザーの第一言語が日本語でないときだけ <html data-lang-suggest="en"> を書く。
+// 表示は日本語のまま、CSS が英語版への案内の帯（#lang-suggest）を最初の描画から出す（検索ロボットにも日本語のページとして読ませるため）。
 //
 // 「はじめ方」：?book= または ?tools= で来たときは閉じる（本のツールを先に見せる）→ この端末に覚えた開閉（"open" か "closed"）→
 // どちらもなければ書かない（CSS と js/main.js は画面幅にかかわらず閉じる）。
@@ -41,6 +43,23 @@
   // 表示の言語を決める（?lang= → 保存した言語 → 日本語）
   function resolveLang(search, saved) {
     return langFromSearch(search) || normalizeLang(saved) || "ja";
+  }
+
+  // 英語版を案内するか。?lang= も保存した言語もなく、ブラウザーの第一言語（browserLang）が分かっていて日本語でないとき true
+  function suggestEnglish(search, saved, browserLang) {
+    if (langFromSearch(search) || normalizeLang(saved)) return false;
+    var b = String(browserLang == null ? "" : browserLang).trim().toLowerCase();
+    return b !== "" && !/^ja(?:-|$)/.test(b);
+  }
+
+  // ブラウザーの第一言語（navigator.languages の先頭、なければ navigator.language）。読めなければ ""
+  function browserLanguage(nav) {
+    try {
+      var list = nav && nav.languages;
+      return String((list && list.length ? list[0] : nav && nav.language) || "");
+    } catch (e) {
+      return "";
+    }
   }
 
   // "open" か "closed" に直す。どちらでもなければ ""
@@ -112,6 +131,8 @@
     normalizeLang: normalizeLang,
     langFromSearch: langFromSearch,
     resolveLang: resolveLang,
+    suggestEnglish: suggestEnglish,
+    browserLanguage: browserLanguage,
     normalizeStart: normalizeStart,
     hasBookParam: hasBookParam,
     isBookArrival: isBookArrival,
@@ -132,6 +153,11 @@
     root.document.documentElement.lang = resolveLang(root.location.search, readSaved(getStorage));
   } catch (e) {
     /* 決められないときは index.html の lang="ja" のまま */
+  }
+  try {
+    if (suggestEnglish(root.location.search, readSaved(getStorage), browserLanguage(root.navigator))) root.document.documentElement.setAttribute("data-lang-suggest", "en");
+  } catch (e) {
+    /* 決められないときは案内しない */
   }
   try {
     if (isBookArrival(root.location.search, root.location.hash)) root.document.documentElement.setAttribute("data-book-arrival", "true");

@@ -670,6 +670,7 @@ function setupStaticUI() {
     const focused = document.activeElement;
     const focusedKey = focusKey(focused);
     currentLang = lang;
+    document.documentElement.removeAttribute("data-lang-suggest"); // 言語を選んだら英語版の案内は出さない
     // 選んだ言語を覚え（再読み込みや、新しいタブで開いたときも同じ言語で始める）、URL の ?lang= も合わせる。
     // 保存は進捗と同じ安全なラッパー（js/storage.js）を通すので、保存できない環境でも、このページの中では切り替わる
     progressStore.setItem(LANG_KEY, lang);
@@ -682,6 +683,18 @@ function setupStaticUI() {
   };
   langJaBtn?.addEventListener("click", () => setLanguage("ja"));
   langEnBtn?.addEventListener("click", () => setLanguage("en"));
+
+  // 英語版の案内（#lang-suggest）。英語にする・日本語のままにする、のどちらも JA・EN を押したのと同じく言語を保存して帯を閉じる。
+  // 押したボタンが消えるので、フォーカスはヘッダーの同じ言語のボタンへ移す
+  document.getElementById("lang-suggest-en")?.addEventListener("click", () => {
+    setLanguage("en");
+    langEnBtn?.focus();
+  });
+  document.getElementById("lang-suggest-keep")?.addEventListener("click", () => {
+    progressStore.setItem(LANG_KEY, "ja");
+    document.documentElement.removeAttribute("data-lang-suggest");
+    langJaBtn?.focus();
+  });
 
   // タブ切替（クリック、および ←/→/Home/End のキーボード操作）。開いたタブは URL の ?tab= に残す。
   // 押して切り替えたときは履歴を積み（戻るで前のタブへ戻る）、キーで切り替えたときは積まずに書き換える
