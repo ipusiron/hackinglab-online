@@ -140,3 +140,4 @@ https://github.com/ipusiron/disc-detainer-explorer
 https://github.com/ipusiron/wafer-tumbler-explorer
 https://github.com/ipusiron/master-keying-explorer
 https://github.com/ipusiron/hlo-cipher-mill
+https://github.com/ipusiron/hlo-parity-station
