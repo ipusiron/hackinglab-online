@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T22:46:13Z",
+  "generated_at": "2026-12-17T04:13:51Z",
   "tools": [
     {
       "id": "day001",
@@ -6046,6 +6046,53 @@
       "difficulty": 2,
       "repo_url": "https://github.com/ipusiron/hlo-cipher-mill",
       "demo_url": "https://ipusiron.github.io/hlo-cipher-mill/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use"
+        }
+      },
+      "added": "2026-12-17"
+    },
+    {
+      "id": "day138",
+      "slug": "hlo-parity-station",
+      "title": "HLO Parity Station",
+      "subtitle_ja": "発車標で学ぶ誤り検出",
+      "subtitle_en": "Find errors on a station sign",
+      "description_ja": "発車標の板を裏返し、行と列のパリティで1枚の誤りを直します。4枚変えると「2」が「5」に変わっても検査を通る理由を、XORで確かめられます。",
+      "description_en": "Flip dots on a station sign and use row and column parity to fix a single error. Use XOR to see why flipping four dots can turn a 2 into a 5 and still pass every check.",
+      "category_ja": [
+        "通信技術",
+        "データ表現",
+        "可視化"
+      ],
+      "category_en": [
+        "Communication Technologies",
+        "Data Representation",
+        "Visualization"
+      ],
+      "tags": [
+        "parity",
+        "xor",
+        "error-detection",
+        "error-correction",
+        "binary",
+        "interactive-learning"
+      ],
+      "category_ids": [
+        "communication-tech",
+        "data-representation",
+        "visualization"
+      ],
+      "difficulty": 2,
+      "repo_url": "https://github.com/ipusiron/hlo-parity-station",
+      "demo_url": "https://ipusiron.github.io/hlo-parity-station/",
       "hub": true,
       "readme_usage": {
         "ja": {
