@@ -134,6 +134,15 @@
       </div>
     </header>
 
+    <!-- 英語版の案内：ブラウザーの第一言語が日本語でない初めての人にだけ出す（出す条件は js/lang.js、表示は CSS） -->
+    <aside id="lang-suggest" class="lang-suggest" lang="en" aria-label="Language">
+      <p class="lang-suggest-text">This site is also available in English.</p>
+      <div class="lang-suggest-actions">
+        <button type="button" id="lang-suggest-en">Switch to English</button>
+        <button type="button" id="lang-suggest-keep">Keep Japanese</button>
+      </div>
+    </aside>
+
     <main id="main-content" data-load-state="loading">
     <!-- タブナビゲーション -->
     <nav

@@ -2321,3 +2321,24 @@ html[data-filter-start="closed"]:not(.js-ready) #tool-filters { display: none; }
 .later-share-order { margin-inline-end: 0.35em; font-weight: 700; font-variant-numeric: tabular-nums; }
 #later-share-output label { display: block; margin: 0.5rem 0; }
 #later-share-url { display: block; width: 100%; min-width: 0; min-height: 2.75rem; margin: 0.5rem 0; font: inherit; }
+
+/* 英語版の案内（#lang-suggest）。js/lang.js が data-lang-suggest="en" を書いたときだけ、日本語表示の間に出す */
+.lang-suggest { display: none; }
+html[data-lang-suggest="en"][lang="ja"] .lang-suggest {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1rem;
+  padding: .5rem max(.75rem, env(safe-area-inset-right)) .5rem max(.75rem, env(safe-area-inset-left));
+  color: var(--text); background-color: var(--surface-bg);
+  border-bottom: 1px solid var(--field-border); overflow-wrap: anywhere;
+}
+.lang-suggest-text { margin: 0; }
+.lang-suggest-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+#lang-suggest-en, #lang-suggest-keep {
+  min-height: 2.75rem; min-width: 2.75rem; max-width: 100%;
+  padding: .5rem .8rem; font: inherit; overflow-wrap: anywhere;
+  color: var(--text); background-color: var(--field-bg);
+  border: 1px solid var(--field-border); border-radius: .5rem; cursor: pointer;
+}
+@media (forced-colors: active) {
+  html[data-lang-suggest="en"][lang="ja"] .lang-suggest, #lang-suggest-en, #lang-suggest-keep { border-color: CanvasText; }
+}
+@media print { .lang-suggest { display: none !important; } }
