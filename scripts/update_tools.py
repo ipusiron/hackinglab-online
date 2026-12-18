@@ -345,6 +345,12 @@ def check_demo(tool: dict, timeout: float) -> str:
         if exc.code == 401:
             raise UnauthorizedError("HTTP 401 checking demo: " + tool["id"]) from exc
         return "HTTP " + str(exc.code)
+    except UnauthorizedError:
+        raise
+    except CatalogError:
+        # The redirect is still refused; a report-only check must not stop
+        # regeneration of every other tool.
+        return "Unsafe redirect"
     except (URLError, OSError, HTTPException) as exc:
         return type(exc).__name__
 
@@ -453,6 +459,8 @@ def regenerate(root: Path, *, timeout: float = 20, check_demos: bool = False,
             # Keep the complete prior tool when the required Japanese source is
             # unavailable; never mix it with a newly fetched English heading.
             entry = copy.deepcopy(old)
+            # Retained metadata still follows the current category definitions.
+            entry["category_ids"] = normalized_entry(old, repo, maps)["category_ids"]
             report.retained.append((repo, str(exc)))
             print("WARNING: retaining " + repo + ": " + str(exc), file=sys.stderr)
         else:
@@ -525,6 +533,12 @@ def main(argv=None) -> int:
         print("ERROR: " + str(exc), file=sys.stderr)
         return 1
     summary = report.markdown()
+    try:
+        # Windows consoles and redirects may default to cp932; the summary has
+        # non-ASCII text and outputs are already written at this point.
+        sys.stdout.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
     print(summary)
     if args.summary:
         try:

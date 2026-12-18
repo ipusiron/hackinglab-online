@@ -33,7 +33,9 @@
       });
     });
     root.addEventListener("popstate", function (event) {
-      render(language.normalizeLang(event.state && event.state.hloUpdatesLang) || language.resolveLang(root.location.search, language.readSaved(function () { return root.localStorage; })));
+      // In-page # links create entries without our state; keep the current language.
+      var previous = language.normalizeLang(event.state && event.state.hloUpdatesLang);
+      if (previous) render(previous);
     });
     if (controls) controls.hidden = false;
   }

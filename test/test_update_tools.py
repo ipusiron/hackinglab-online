@@ -410,6 +410,28 @@ class RegenerationTests(unittest.TestCase):
                 self.assertEqual(report.demos[0][2], type(failure).__name__)
                 self.assertEqual(self.outputs(), before)
 
+    def test_unsafe_demo_redirect_is_reported_without_stopping_regeneration(self):
+        serve = self.serve()
+        for failure in ("raise", "final-url"):
+            def request(req, **kwargs):
+                if req.full_url.startswith("https://example.github.io"):
+                    if failure == "raise":
+                        raise catalog.CatalogError("Refusing a redirect to a non-HTTPS or unsafe URL")
+                    return Response("http://example.github.io/one/")
+                return serve(req, **kwargs)
+
+            with self.subTest(failure=failure):
+                report, _ = self.regenerate(request, check_demos=True)
+                self.assertEqual(report.demos[0][2], "Unsafe redirect")
+                self.assertEqual(len(report.retained), 0)
+
+    def test_retained_tool_follows_current_category_definitions(self):
+        self.write("data/categories.json", [{"id": "renamed", "ja": "最初", "en": "First"}, {"id": "a-second", "ja": "次", "en": "Second"}])
+        self.write("data/category_groups.json", {"schema_version": 1, "groups": [{"id": "example", "ja": "例", "en": "Example", "description_ja": "説明", "description_en": "Description", "category_ids": ["renamed", "a-second"]}], "category_descriptions": [], "ignored_raw_names": []})
+        report, _ = self.regenerate(HTTPError("https://example.com", 503, "Unavailable", {}, None))
+        self.assertEqual(len(report.retained), 1)
+        self.assertEqual(self.data()["tools"][0]["category_ids"], ["renamed"])
+
     def test_explicit_repo_removal_does_not_restore_old_tool_or_remove_date(self):
         self.install([tool(), tool("day002", "two")])
         (self.root / "repos.txt").write_text("https://github.com/example/one\n", encoding="utf-8")

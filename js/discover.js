@@ -94,7 +94,9 @@
 
   window.addEventListener("popstate", function (event) {
     var previous = event.state && event.state.hloDiscoverLang;
-    applyLanguage(previous === "en" || previous === "ja" ? previous : readLanguage());
+    // In-page # links create entries without our state; keep the current
+    // language instead of adopting a preference saved in another tab.
+    if (previous === "en" || previous === "ja") applyLanguage(previous);
   });
 
   // Invalidate an unresolved clipboard request when its disclosure is closed.
