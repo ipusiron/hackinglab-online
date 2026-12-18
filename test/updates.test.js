@@ -94,7 +94,7 @@ function browser({ query = "", saved = null, blocked = false, noHistory = false 
   const context = { document, location, history, URL, HLOLang: require("../js/lang.js"), addEventListener: (event, fn) => { listeners[event] = fn; } };
   Object.defineProperty(context, "localStorage", { get() { if (blocked) throw Error("blocked"); return { getItem: () => saved, setItem: (key, value) => { writes.push([key, value]); saved = value; } }; } });
   vm.runInNewContext(source, context);
-  return { document, controls, buttons, writes, calls, location, back() { const entry = entries[--index]; location.href = entry.url; listeners.popstate({ state: entry.state }); } };
+  return { document, controls, buttons, writes, calls, location, back() { const entry = entries[--index]; location.href = entry.url; listeners.popstate({ state: entry.state }); }, saveElsewhere(value) { saved = value; }, inPageLink() { listeners.popstate({ state: null }); } };
 }
 
 test("updates: explicit language beats saved preference, opening writes no preference", () => {
@@ -115,6 +115,15 @@ test("updates: language switch and Back preserve the initial language, unrelated
   page.buttons[1].click();
   assert.equal(page.calls.filter(call => call === "push").length, 1);
   page.back();
+  assert.equal(page.document.documentElement.lang, "ja");
+  assert.equal(page.buttons[0].attributes["aria-pressed"], "true");
+});
+
+test("updates: an in-page link keeps the shown language even if another tab saved a different one", () => {
+  const page = browser();
+  assert.equal(page.document.documentElement.lang, "ja");
+  page.saveElsewhere("en");
+  page.inPageLink();
   assert.equal(page.document.documentElement.lang, "ja");
   assert.equal(page.buttons[0].attributes["aria-pressed"], "true");
 });

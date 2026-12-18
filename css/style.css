@@ -2060,7 +2060,7 @@ body { padding-bottom: var(--storage-notice-h, 0px); }
   color: var(--disabled-text); background-color: var(--disabled-bg);
   border-color: var(--disabled-border); cursor: default;
 }
-#records-status:empty { display: none; }
+#records-status:empty { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; } /* Keep the empty live region in the accessibility tree so announcements are read, without taking space. */
 .storage-warning {
   position: fixed; z-index: 80; bottom: 0; left: 0; right: 0;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem;
