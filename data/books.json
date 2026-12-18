@@ -1533,7 +1533,8 @@
         "day131",
         "day133",
         "day134",
-        "day135"
+        "day135",
+        "day139"
       ],
       "chapters": [
         {
@@ -1550,6 +1551,11 @@
           "key": "ch08",
           "label_ja": "第8章　ディスクタンブラー錠",
           "label_en": "Ch. 8: Wafer (disc) tumbler locks"
+        },
+        {
+          "key": "ch09",
+          "label_ja": "第9章　ロータリーディスクタンブラー錠",
+          "label_en": "Ch. 9: Rotary disc tumbler locks"
         },
         {
           "key": "ch10",
@@ -1613,6 +1619,12 @@
         "day135": [
           {
             "ch": "ch08",
+            "pages": []
+          }
+        ],
+        "day139": [
+          {
+            "ch": "ch09",
             "pages": []
           }
         ]
