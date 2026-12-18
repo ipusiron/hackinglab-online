@@ -170,3 +170,4 @@
 - [Day136 Master Keying Explorer](https://ipusiron.github.io/master-keying-explorer/): マスターキーシステムのシミュレーター / A master key system simulator
 - [Day137 HLO Cipher Mill](https://ipusiron.github.io/hlo-cipher-mill/): 手回し式紙テープ暗号機でXORと復号の仕組みを確かめる / Explore XOR and decryption with a hand-cranked paper tape cipher machine
 - [Day138 HLO Parity Station](https://ipusiron.github.io/hlo-parity-station/): 発車標で学ぶ誤り検出 / Find errors on a station sign
+- [Day139 Rotary Disc Tumbler Explorer](https://ipusiron.github.io/rotary-disc-tumbler-explorer/): 左右に振れるディスクとロッキングバーでわかるロータリーディスクタンブラー錠の仕組み / How a key swings the discs until the locking bar drops

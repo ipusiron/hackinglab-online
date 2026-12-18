@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T04:13:51Z",
+  "generated_at": "2026-12-18T15:00:02Z",
   "tools": [
     {
       "id": "day001",
@@ -6105,6 +6105,46 @@
         }
       },
       "added": "2026-12-17"
+    },
+    {
+      "id": "day139",
+      "slug": "rotary-disc-tumbler-explorer",
+      "title": "Rotary Disc Tumbler Explorer",
+      "subtitle_ja": "左右に振れるディスクとロッキングバーでわかるロータリーディスクタンブラー錠の仕組み",
+      "subtitle_en": "How a key swings the discs until the locking bar drops",
+      "description_ja": "ロータリーディスクタンブラー錠の仕組みを学ぶシミュレーターです。C字のディスクを立体で観察し、鍵や道具で9枚の切り欠きをそろえて、ロッキングバーが動く条件を確かめます。鍵違いの計算、18枚の解説カード、20問の確認問題もあります。",
+      "description_en": "Explore a rotary disc tumbler lock in 3D. Use a key or tools to line up nine discs and see what lets the locking bar move. Count distinct key patterns, read 18 illustrated lessons, and test your understanding with 20 questions.",
+      "category_ja": [
+        "物理的セキュリティ"
+      ],
+      "category_en": [
+        "Physical Security"
+      ],
+      "tags": [
+        "rotary-disc-tumbler",
+        "locking-bar",
+        "lock-mechanism",
+        "physical-security",
+        "interactive-learning"
+      ],
+      "category_ids": [
+        "physical-security"
+      ],
+      "difficulty": 2,
+      "repo_url": "https://github.com/ipusiron/rotary-disc-tumbler-explorer",
+      "demo_url": "https://ipusiron.github.io/rotary-disc-tumbler-explorer/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use"
+        }
+      },
+      "added": "2026-12-19"
     }
   ]
 }
