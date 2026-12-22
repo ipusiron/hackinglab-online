@@ -171,3 +171,4 @@
 - [Day137 HLO Cipher Mill](https://ipusiron.github.io/hlo-cipher-mill/): 手回し式紙テープ暗号機でXORと復号の仕組みを確かめる / Explore XOR and decryption with a hand-cranked paper tape cipher machine
 - [Day138 HLO Parity Station](https://ipusiron.github.io/hlo-parity-station/): 発車標で学ぶ誤り検出 / Find errors on a station sign
 - [Day139 Rotary Disc Tumbler Explorer](https://ipusiron.github.io/rotary-disc-tumbler-explorer/): 左右に振れるディスクとロッキングバーでわかるロータリーディスクタンブラー錠の仕組み / How a key swings the discs until the locking bar drops
+- [Day140 Zodiac Cipher Solver's Desk](https://ipusiron.github.io/zodiac-cipher-solvers-desk/): 古典暗号の解き方を4つの練習で身につけ、実在のゾディアック暗号を読み解くゲーム / Learn classical cipher-breaking in four practice letters, then read the real Zodiac ciphers
