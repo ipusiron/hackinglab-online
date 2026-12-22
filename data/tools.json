@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T15:00:02Z",
+  "generated_at": "2026-12-22T03:24:45Z",
   "tools": [
     {
       "id": "day001",
@@ -6145,6 +6145,49 @@
         }
       },
       "added": "2026-12-19"
+    },
+    {
+      "id": "day140",
+      "slug": "zodiac-cipher-solvers-desk",
+      "title": "Zodiac Cipher Solver's Desk",
+      "subtitle_ja": "古典暗号の解き方を4つの練習で身につけ、実在のゾディアック暗号を読み解くゲーム",
+      "subtitle_en": "Learn classical cipher-breaking in four practice letters, then read the real Zodiac ciphers",
+      "description_ja": "夜の机に届いた手紙を開き、4通の練習で紙の上の変化を追います。事件編ではゾディアック事件の4つの暗号文と当時の資料を見比べ、最後に自分の調査記録を画像で残せます。",
+      "description_en": "Open four practice letters or start with the case files. Watch the paper change as you play, explore the four historical messages and save your own illustrated record.",
+      "category_ja": [
+        "古典暗号",
+        "可視化"
+      ],
+      "category_en": [
+        "Classical Cryptography",
+        "Visualization"
+      ],
+      "tags": [
+        "zodiac-ciphers",
+        "history",
+        "classical-cryptography",
+        "interactive-story",
+        "visualization"
+      ],
+      "category_ids": [
+        "classic-crypto",
+        "visualization"
+      ],
+      "difficulty": 2,
+      "repo_url": "https://github.com/ipusiron/zodiac-cipher-solvers-desk",
+      "demo_url": "https://ipusiron.github.io/zodiac-cipher-solvers-desk/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use"
+        }
+      },
+      "added": "2026-12-22"
     }
   ]
 }
