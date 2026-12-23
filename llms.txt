@@ -45,7 +45,7 @@
 - [Day011 OSM Infrastructure Viewer](https://ipusiron.github.io/osm-infra-viewer/): OSMインフラ可視化ツール / OpenStreetMap Infrastructure Visualization Tool
 - [Day012 Uesugi Cipher Tool](https://ipusiron.github.io/uesugi-cipher/): 字変四十八方式の上杉暗号を体験 / Experience the Uesugi Cipher with Jihen 48 Method
 - [Day013 WhereShot](https://ipusiron.github.io/whereshot/): 撮影時刻・場所解析ツール / Capture Time & Place Analyzer
-- [Day014 Shinobi Iroha Cipher](https://ipusiron.github.io/shinobi_iroha_cipher/): 『万川集海』に登場する忍者の暗号「忍びいろは暗号」を再現 / Recreating the Ninja Cipher from 'Bansenshukai'
+- [Day014 Shinobi Iroha Cipher Tool](https://ipusiron.github.io/shinobi_iroha_cipher/): 『万川集海』に登場する忍者の暗号「忍びいろは暗号」を再現 / Recreating the Ninja Cipher from 'Bansenshukai'
 - [Day015 DoH Watcher](https://colab.research.google.com/github/ipusiron/doh-watcher/blob/main/doh_watcher.ipynb): DNS over HTTPS の効果を実測して比べる教育ツール / Measure and compare the effect of DNS over HTTPS
 - [Day016 IOC Hunter](https://ipusiron.github.io/ioc-hunter/): ログから侵害の痕跡を自動検出・可視化 / Automatically detect and visualize Indicators of Compromise from logs
 - [Day017 Vigenere Cipher Tool](https://ipusiron.github.io/vigenere-cipher-tool/): 古典暗号を学ぶインタラクティブツール / Interactive tool for learning classical cryptography

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T15:38:36Z",
+  "generated_at": "2026-12-23T16:01:31Z",
   "tools": [
     {
       "id": "day001",
@@ -574,7 +574,7 @@
     {
       "id": "day014",
       "slug": "shinobi_iroha_cipher",
-      "title": "Shinobi Iroha Cipher",
+      "title": "Shinobi Iroha Cipher Tool",
       "subtitle_ja": "『万川集海』に登場する忍者の暗号「忍びいろは暗号」を再現",
       "subtitle_en": "Recreating the Ninja Cipher from 'Bansenshukai'",
       "description_ja": "江戸時代の忍術書『万川集海』に記載された「忍びいろは暗号」を再現したWebツール。ひらがなを漢字の偏と旁の組み合わせで暗号化・復号できます。",
