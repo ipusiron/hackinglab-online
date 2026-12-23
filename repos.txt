@@ -143,3 +143,4 @@ https://github.com/ipusiron/hlo-cipher-mill
 https://github.com/ipusiron/hlo-parity-station
 https://github.com/ipusiron/rotary-disc-tumbler-explorer
 https://github.com/ipusiron/zodiac-cipher-solvers-desk
+https://github.com/ipusiron/montage-forge
