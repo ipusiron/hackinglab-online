@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T03:24:45Z",
+  "generated_at": "2026-12-23T15:38:36Z",
   "tools": [
     {
       "id": "day001",
@@ -6188,6 +6188,49 @@
         }
       },
       "added": "2026-12-22"
+    },
+    {
+      "id": "day142",
+      "slug": "montage-forge",
+      "title": "Montage Forge",
+      "subtitle_ja": "同じ証言から違う顔ができる理由を3Dで探る",
+      "subtitle_en": "Explore why the same clues can lead to different faces in 3D",
+      "description_ja": "架空の人物を3Dで作り、同じ証言に合う顔を見比べます。目や髪型など、覚えている特徴と自分で補った特徴を分けて記録できます。",
+      "description_en": "Build a fictional portrait in 3D, compare faces that fit the same account and mark which details you remember and which you filled in.",
+      "category_ja": [
+        "可視化",
+        "実験ツール"
+      ],
+      "category_en": [
+        "Visualization",
+        "Lab Experiments"
+      ],
+      "tags": [
+        "montage",
+        "3d",
+        "eyewitness-memory",
+        "observation",
+        "visualization"
+      ],
+      "category_ids": [
+        "visualization",
+        "lab-experiment"
+      ],
+      "difficulty": 2,
+      "repo_url": "https://github.com/ipusiron/montage-forge",
+      "demo_url": "https://ipusiron.github.io/montage-forge/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use"
+        }
+      },
+      "added": "2026-12-24"
     }
   ]
 }
