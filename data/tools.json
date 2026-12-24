@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T13:12:35Z",
+  "generated_at": "2026-12-24T17:47:26Z",
   "tools": [
     {
       "id": "day001",
@@ -6274,6 +6274,46 @@
         }
       },
       "added": "2026-12-24"
+    },
+    {
+      "id": "day144",
+      "slug": "masksweep",
+      "title": "MaskSweep",
+      "subtitle_ja": "共有前のマスキング",
+      "subtitle_en": "Redact before you share",
+      "description_ja": "SNS投稿やAIへの相談前に、文章や画像の個人情報を隠せます。入力した内容は端末内で処理します。",
+      "description_en": "Redact personal details in text and images before posting online or asking AI for help. Processing stays on your device.",
+      "category_ja": [
+        "プライバシー"
+      ],
+      "category_en": [
+        "Privacy"
+      ],
+      "tags": [
+        "privacy",
+        "redaction",
+        "ocr",
+        "qr-code",
+        "personal-data"
+      ],
+      "category_ids": [
+        "privacy"
+      ],
+      "difficulty": 1,
+      "repo_url": "https://github.com/ipusiron/masksweep",
+      "demo_url": "https://ipusiron.github.io/masksweep/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use-it"
+        }
+      },
+      "added": "2026-12-25"
     }
   ]
 }
