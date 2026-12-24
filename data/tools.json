@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T16:01:31Z",
+  "generated_at": "2026-12-24T13:12:35Z",
   "tools": [
     {
       "id": "day001",
@@ -6219,6 +6219,49 @@
       "difficulty": 2,
       "repo_url": "https://github.com/ipusiron/montage-forge",
       "demo_url": "https://ipusiron.github.io/montage-forge/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use"
+        }
+      },
+      "added": "2026-12-24"
+    },
+    {
+      "id": "day143",
+      "slug": "blind-spot-replay",
+      "title": "Blind Spot Replay",
+      "subtitle_ja": "映像の空白",
+      "subtitle_en": "The missing moment",
+      "description_ja": "相馬駅の防犯映像を調べる全12問の推理ゲームです。死角での動きを再現し、時刻のずれ、写真の出どころ、撮影間隔を調べて、朝の係に何を報告できるか考えます。",
+      "description_en": "Work the night shift at Sōma Station. In twelve cases, check blind spots, clock offsets, image sources and the gaps between photos. What can you report to the morning shift?",
+      "category_ja": [
+        "可視化",
+        "実験ツール"
+      ],
+      "category_en": [
+        "Visualization",
+        "Lab Experiments"
+      ],
+      "tags": [
+        "observation",
+        "evidence",
+        "reasoning",
+        "physical-security",
+        "game"
+      ],
+      "category_ids": [
+        "visualization",
+        "lab-experiment"
+      ],
+      "difficulty": 1,
+      "repo_url": "https://github.com/ipusiron/blind-spot-replay",
+      "demo_url": "https://ipusiron.github.io/blind-spot-replay/",
       "hub": true,
       "readme_usage": {
         "ja": {
