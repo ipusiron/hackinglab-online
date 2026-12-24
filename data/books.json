@@ -1631,6 +1631,40 @@
       }
     },
     {
+      "slug": "kojin-joho-chosa-no-kyokasho",
+      "kind": "book",
+      "title_ja": "ハッカーの学校　個人情報調査の教科書",
+      "title_en": "Hacker School: A Guide to Researching Personal Information",
+      "label_ja": "個人情報調査の教科書",
+      "label_en": "Personal Information",
+      "url": "https://akademeia.info/?page_id=301",
+      "url_label_ja": "サポートページを開く",
+      "url_label_en": "Open support page",
+      "relation": "related",
+      "note_ja": "写真が3通届いたら、撮ったカメラも3台でしょうか。第1章で扱う情報の照合を体験できるように、著者が本の刊行後に作ったゲームです。",
+      "note_en": "Three messages arrive with photos. How many cameras took them? The author created this game after publication to let you practice checking sources against one another, a topic in Chapter 1.",
+      "ids": [
+        "day143"
+      ],
+      "chapters": [
+        {
+          "key": "ch01",
+          "label_ja": "第1章",
+          "label_en": "Ch. 1",
+          "title_ja": "第1章　個人情報調査とソーシャルエンジニアリング",
+          "title_en": "Chapter 1: Researching Personal Information and Social Engineering"
+        }
+      ],
+      "refs": {
+        "day143": [
+          {
+            "ch": "ch01",
+            "pages": []
+          }
+        ]
+      }
+    },
+    {
       "slug": "security-tools-100",
       "kind": "series",
       "title_ja": "「生成AIで作るセキュリティツール100」プロジェクト",

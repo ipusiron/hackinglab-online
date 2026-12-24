@@ -134,6 +134,13 @@ test("BV5: jump is closed at every width; back links open and focus it without c
   solo.ids = [soloId]; solo.refs = { [soloId]: [soloRef] }; solo.chapters = solo.chapters.filter((c) => c.key === soloRef.ch);
   const soloBooks = { ...data, books: books.map((b) => b.slug === solo.slug ? solo : b) };
   const single = await runPage({ search: "?book=ango-gijutsu-no-subete", dataOverrides: { "data/books.json": soloBooks } });
+  const en = await runPage({ search: "?lang=en", dataOverrides: { "data/books.json": soloBooks } });
+  change(en, "filter-book", solo.slug);
+  assert.equal(el(en, "list-count").textContent, "Showing 1 tool");
+  assert.equal(el(en, "book-status").textContent, "Showing 1 tool.");
+  change(en, "filter-progress", "3");
+  assert.equal(el(en, "list-count").textContent, "Showing 0 of 1 tool");
+  assert.ok(!el(en, "book-status").textContent.includes("1 tools"));
   assert.equal(single.document.querySelector(".book-jump"), null); assert.equal(single.document.querySelector(".book-back-to-sections"), null);
 });
 

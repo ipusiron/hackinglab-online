@@ -295,6 +295,12 @@ function listCounts() {
   return { total, shown: shownToolIds.size, outside: outsideToolIds.size };
 }
 
+function listCountText(counts) {
+  if (counts.outside) return listText("outside_count", counts);
+  if (currentLang === "en" && counts.total === 1) return counts.shown ? "Showing 1 tool" : "Showing 0 of 1 tool";
+  return listText(counts.shown === counts.total ? "all_count" : "filtered_count", counts);
+}
+
 function updateListCount() {
   updateTryLaterCount();
   updateActiveFilterSummary();
@@ -302,7 +308,7 @@ function updateListCount() {
   if (!el || loadState !== "ready") return;
   const counts = listCounts();
   updateCategoryGuidance(counts.shown);
-  el.textContent = listText(counts.outside ? "outside_count" : counts.shown === counts.total ? "all_count" : "filtered_count", counts);
+  el.textContent = listCountText(counts);
   // Reserve the longest possible outside count at the current width/font size.
   // Updating progress must not move the cards below this line.
   const space = document.getElementById("list-count-space");
@@ -364,7 +370,7 @@ function announceListCount(delay = 0, userInitiated = false) {
     if (recovery && !recovery.hidden) message += currentLang === "ja"
       ? " 検索欄の下に候補があります。" : " Suggestions are available below the search box.";
   } else if (counts.shown === counts.total && !counts.outside) {
-    message = currentLang === "ja" ? `全${counts.total}本を表示しています。` : `Showing all ${counts.total} tools.`;
+    message = currentLang === "ja" ? `全${counts.total}本を表示しています。` : listCountText(counts) + ".";
   } else message = listText("count_announcement", counts);
   announceListStatus(message, delay);
 }
@@ -2837,7 +2843,8 @@ const PURCHASE_SECTIONS = new Map([
   ["airgap-input", [11, "選択肢は複数ありますので、"]],
   ["airgap-output", [11, "選択肢は複数ありますので、"]],
   ["ango-gijutsu-no-subete", [8, "全国の書店、"]],
-  ["kagiake-no-kyokasho", [7, "全国の書店、"]]
+  ["kagiake-no-kyokasho", [7, "全国の書店、"]],
+  ["kojin-joho-chosa-no-kyokasho", [7, "初版・第2版の両方とも"]]
 ]);
 
 function bookPurchaseUrl(book) {
