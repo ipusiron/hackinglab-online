@@ -2837,7 +2837,8 @@ const PURCHASE_SECTIONS = new Map([
   ["airgap-input", [11, "選択肢は複数ありますので、"]],
   ["airgap-output", [11, "選択肢は複数ありますので、"]],
   ["ango-gijutsu-no-subete", [8, "全国の書店、"]],
-  ["kagiake-no-kyokasho", [7, "全国の書店、"]]
+  ["kagiake-no-kyokasho", [7, "全国の書店、"]],
+  ["kojin-joho-chosa-no-kyokasho", [7, "初版・第2版の両方とも"]]
 ]);
 
 function bookPurchaseUrl(book) {

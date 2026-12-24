@@ -27,6 +27,7 @@
 - [エアギャップ・ブリッジ 隔離環境のデータ出力技法](https://akademeia.info/?page_id=53554): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-airgap-output
 - [暗号技術のすべて](https://akademeia.info/?page_id=157): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-ango-gijutsu-no-subete
 - [ハッカーの学校 鍵開けの教科書](https://akademeia.info/?page_id=299): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-kagiake-no-kyokasho
+- [ハッカーの学校 個人情報調査の教科書](https://akademeia.info/?page_id=301): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-kojin-joho-chosa-no-kyokasho
 - [「生成AIで作るセキュリティツール100」プロジェクト](https://akademeia.info/?page_id=42163): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-security-tools-100
 - [「生成AIで作るセキュリティツール200」プロジェクト](https://akademeia.info/?page_id=44607): ツール一覧 / Tools: https://hackinglab.online/list.html#sl-book-security-tools-200
 
