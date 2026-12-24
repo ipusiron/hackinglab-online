@@ -145,3 +145,4 @@ https://github.com/ipusiron/rotary-disc-tumbler-explorer
 https://github.com/ipusiron/zodiac-cipher-solvers-desk
 https://github.com/ipusiron/montage-forge
 https://github.com/ipusiron/blind-spot-replay
+https://github.com/ipusiron/masksweep
