@@ -173,3 +173,4 @@
 - [Day139 Rotary Disc Tumbler Explorer](https://ipusiron.github.io/rotary-disc-tumbler-explorer/): 左右に振れるディスクとロッキングバーでわかるロータリーディスクタンブラー錠の仕組み / How a key swings the discs until the locking bar drops
 - [Day140 Zodiac Cipher Solver's Desk](https://ipusiron.github.io/zodiac-cipher-solvers-desk/): 古典暗号の解き方を4つの練習で身につけ、実在のゾディアック暗号を読み解くゲーム / Learn classical cipher-breaking in four practice letters, then read the real Zodiac ciphers
 - [Day142 Montage Forge](https://ipusiron.github.io/montage-forge/): 同じ証言から違う顔ができる理由を3Dで探る / Explore why the same clues can lead to different faces in 3D
+- [Day143 Blind Spot Replay](https://ipusiron.github.io/blind-spot-replay/): 映像の空白 / The missing moment
