@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T17:47:26Z",
+  "generated_at": "2026-12-25T01:43:56Z",
   "tools": [
     {
       "id": "day001",
@@ -6188,6 +6188,49 @@
         }
       },
       "added": "2026-12-22"
+    },
+    {
+      "id": "day141",
+      "slug": "latch-and-deadbolt-explorer",
+      "title": "Latch and Deadbolt Explorer",
+      "subtitle_ja": "閂（かんぬき）の先の形でわかるラッチとデッドボルトの仕組み",
+      "subtitle_en": "How the shape of a bolt's tip explains latches and deadbolts",
+      "description_ja": "玄関やトイレのドアを戸枠に留める棒（閂）の動きを、図を動かして確かめるシミュレーターです。扉をドラッグして開きと勝手を見分け、ラッチボルトとデッドボルトを立体の図で回して形を見てから、レバーハンドル・サムターン・鍵で動かします。鎌錠に使う鎌デッドボルトとまっすぐなデッドボルトを引き戸と開き戸で並べて比べ、トイレの扉の表示錠と非常解錠の手順もたどれます。座学では、デッドラッチ・受座・戸当たりによる防犯の仕組みと、シリンダーの仕組みを扱う関連ツールを紹介します。20問の確認問題もあります。",
+      "description_en": "A simulator for seeing how the bolts that hold a front door or a toilet door shut move. Drag a door to tell how it swings and which hand it is, turn the latch bolt and the deadbolt in 3D to see their shapes, then move them with a lever handle, a thumbturn and a key. Compare a hook bolt with a straight deadbolt on sliding and hinged doors, and follow the steps of a toilet door's privacy lock and emergency release. The lessons cover how a deadlatch, the strike and the door stop guard a door, and point to related tools on lock cylinders. It also has a 20-question quiz.",
+      "category_ja": [
+        "物理的セキュリティ"
+      ],
+      "category_en": [
+        "Physical Security"
+      ],
+      "tags": [
+        "latch-bolt",
+        "deadbolt",
+        "deadlatch",
+        "hook-bolt",
+        "door-hardware",
+        "lock-mechanism",
+        "physical-security",
+        "interactive-learning"
+      ],
+      "category_ids": [
+        "physical-security"
+      ],
+      "difficulty": 2,
+      "repo_url": "https://github.com/ipusiron/latch-and-deadbolt-explorer",
+      "demo_url": "https://ipusiron.github.io/latch-and-deadbolt-explorer/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use"
+        }
+      },
+      "added": "2026-12-25"
     },
     {
       "id": "day142",
