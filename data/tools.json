@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T01:43:56Z",
+  "generated_at": "2026-12-28T03:38:12Z",
   "tools": [
     {
       "id": "day001",
@@ -6357,6 +6357,46 @@
         }
       },
       "added": "2026-12-25"
+    },
+    {
+      "id": "day145",
+      "slug": "csv-privacy-check",
+      "title": "CSV Privacy Check",
+      "subtitle_ja": "CSVから必要な集計だけを作り、個人別のデータを渡さずにAIに相談",
+      "subtitle_en": "Ask AI about your CSV using summary counts instead of individual records",
+      "description_ja": "CSVを端末内で集計し、AIに渡す人数表や割合と依頼文を作ります。名前を消しても回答がわかる理由を、架空の表で体験できます。",
+      "description_en": "Summarize a CSV on your device and prepare counts, rates and a prompt for AI. Use fictional tables to see how a response can still be revealed after names are removed.",
+      "category_ja": [
+        "プライバシー"
+      ],
+      "category_en": [
+        "Privacy"
+      ],
+      "tags": [
+        "privacy",
+        "csv",
+        "data-minimization",
+        "cross-tabulation",
+        "generative-ai"
+      ],
+      "category_ids": [
+        "privacy"
+      ],
+      "difficulty": 1,
+      "repo_url": "https://github.com/ipusiron/csv-privacy-check",
+      "demo_url": "https://ipusiron.github.io/csv-privacy-check/",
+      "hub": true,
+      "readme_usage": {
+        "ja": {
+          "status": "heading",
+          "fragment": "-使い方"
+        },
+        "en": {
+          "status": "heading",
+          "fragment": "-how-to-use"
+        }
+      },
+      "added": "2026-12-28"
     }
   ]
 }

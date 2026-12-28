@@ -177,3 +177,4 @@
 - [Day142 Montage Forge](https://ipusiron.github.io/montage-forge/): 同じ証言から違う顔ができる理由を3Dで探る / Explore why the same clues can lead to different faces in 3D
 - [Day143 Blind Spot Replay](https://ipusiron.github.io/blind-spot-replay/): 映像の空白 / The missing moment
 - [Day144 MaskSweep](https://ipusiron.github.io/masksweep/): 共有前のマスキング / Redact before you share
+- [Day145 CSV Privacy Check](https://ipusiron.github.io/csv-privacy-check/): CSVから必要な集計だけを作り、個人別のデータを渡さずにAIに相談 / Ask AI about your CSV using summary counts instead of individual records
