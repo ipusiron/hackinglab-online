@@ -147,3 +147,4 @@ https://github.com/ipusiron/latch-and-deadbolt-explorer
 https://github.com/ipusiron/montage-forge
 https://github.com/ipusiron/blind-spot-replay
 https://github.com/ipusiron/masksweep
+https://github.com/ipusiron/csv-privacy-check
